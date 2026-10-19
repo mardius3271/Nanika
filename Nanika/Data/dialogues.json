@@ -544,7 +544,7 @@
   ],
   "OnClick_Special_littleSister": [
     {
-      "dialogue": "오빠가 부르면 당연히 오지.",
+      "dialogue": "오빠가 부르면 당연히 오지!",
       "expression": "happy"
     }
   ],

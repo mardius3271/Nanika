@@ -15,6 +15,8 @@ using System.Xml.Linq;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using Windows.Media.Control;
+using System.Windows.Media;
+using System.Windows.Media.Animation;
 
 public enum CharacterEmotion
 {
@@ -43,6 +45,9 @@ namespace Nanika
         private readonly System.Windows.Threading.DispatcherTimer musicSessionTimer = new();
         private bool isCheckingMusicSession = false;
         private string lastAnnouncedTrackKey = "";
+
+        private bool characterImageOverlayIsActive = false;
+        private int characterImageTransitionId = 0;
 
         // 마지막으로 호감도 보상을 받은 시간
         private DateTime lastAffinityRewardTime = DateTime.MinValue;
@@ -125,6 +130,44 @@ namespace Nanika
             double currentOffset = SpeechBubblePopup.HorizontalOffset;
             SpeechBubblePopup.HorizontalOffset = currentOffset + 1;
             SpeechBubblePopup.HorizontalOffset = currentOffset;
+        }
+
+        private void PlaySpeakingPulse()
+        {
+            if (CharacterPulseLayer.RenderTransform is not ScaleTransform scale)
+            {
+                scale = new ScaleTransform(1, 1);
+                CharacterPulseLayer.RenderTransform = scale;
+            }
+
+            var pulseX = new DoubleAnimation
+            {
+                From = 1.0,
+                To = 1.015,
+                Duration = TimeSpan.FromMilliseconds(180),
+                AutoReverse = true,
+                FillBehavior = FillBehavior.Stop,
+                EasingFunction = new SineEase
+                {
+                    EasingMode = EasingMode.EaseInOut
+                }
+            };
+
+            var pulseY = new DoubleAnimation
+            {
+                From = 1.0,
+                To = 1.015,
+                Duration = TimeSpan.FromMilliseconds(180),
+                AutoReverse = true,
+                FillBehavior = FillBehavior.Stop,
+                EasingFunction = new SineEase
+                {
+                    EasingMode = EasingMode.EaseInOut
+                }
+            };
+
+            scale.BeginAnimation(ScaleTransform.ScaleXProperty, pulseX);
+            scale.BeginAnimation(ScaleTransform.ScaleYProperty, pulseY);
         }
 
         private void SendMessageButton_Click(object sender, RoutedEventArgs e)
@@ -480,6 +523,8 @@ namespace Nanika
             lastInteractionTime = now;
 
             return true;
+         
+
         }
         private void SendUserMessage()
         {
@@ -2632,6 +2677,8 @@ namespace Nanika
             musicSessionTimer.Tick += MusicSessionTimer_Tick;
             musicSessionTimer.Start();
         }
+
+        
         private bool TryShowImportantDateGreeting()
         {
             DateTime today = DateTime.Today;
@@ -3536,17 +3583,9 @@ namespace Nanika
             var selected = availableChoices[random.Next(availableChoices.Count)];
             string selectedDialogue = GetDisplayedDialogue(selected);
 
-            // 대사에 지정된 표정은 유지하고, 쓰다듬기 동작은 부끄러운 표정으로 표시합니다.
-            string selectedExpression = selected.expression;
 
-            if (eventType == EventType.OnHeadPat || isPettingGesture)
-            {
-                selectedExpression = "shy";
-            }
-            else if (selectedExpression == "normal")
-            {
-                selectedExpression = memory.CurrentMood;
-            }
+            // 선택된 JSON 대사에 지정된 표정을 그대로 사용합니다.
+            string selectedExpression = selected.expression;
 
             memory.History.Add(new DialogueRecord
             {
@@ -3680,6 +3719,7 @@ namespace Nanika
 
             SpeechText.Text = "";
             SpeechBubblePopup.IsOpen = true;
+            PlaySpeakingPulse();
 
             dialogueTimer.Start();
         }
@@ -3744,9 +3784,14 @@ namespace Nanika
             // 이번 동작은 창 이동이나 캐릭터 클릭에서 시작했습니다.
             isWindowMouseGestureActive = true;
 
-            mouseDownOnCharacterArea =
-                e.OriginalSource is DependencyObject clickedSource &&
-                FindVisualParent<Border>(clickedSource) == CharacterArea;
+            mouseDownOnCharacterArea = false;
+
+            if (e.OriginalSource is DependencyObject clickedSource)
+            {
+                mouseDownOnCharacterArea =
+                    clickedSource == CharacterArea ||
+                    FindVisualParent<Border>(clickedSource) == CharacterArea;
+            }
 
             if (mouseDownOnCharacterArea)
             {
@@ -6130,39 +6175,56 @@ namespace Nanika
         // 캐릭터 이미지 설정
         private void SetCharacterImage(string expression)
         {
-            string imagePath;
+            string? customImagePath = null;
 
             if (memory.CharacterImagePaths != null &&
                 memory.CharacterImagePaths.TryGetValue(
                     expression,
                     out string? selectedImagePath) &&
                 !string.IsNullOrWhiteSpace(selectedImagePath) &&
-                System.IO.File.Exists(selectedImagePath))
+                File.Exists(selectedImagePath))
             {
-                imagePath = selectedImagePath;
-            }
-            else
-            {
-                imagePath = System.IO.Path.Combine(
-                    AppDomain.CurrentDomain.BaseDirectory,
-                    "Images",
-                    expression + ".png");
+                customImagePath = selectedImagePath;
             }
 
-            // 해당 표정 그림이 없으면 기본 그림을 사용합니다.
-            if (!System.IO.File.Exists(imagePath))
+            string imagePath = customImagePath ?? Path.Combine(
+                AppDomain.CurrentDomain.BaseDirectory,
+                "Images",
+                expression + ".png");
+
+            // 요청한 표정 그림이 없으면 기본 그림을 사용합니다.
+            if (!File.Exists(imagePath))
             {
-                imagePath = System.IO.Path.Combine(
+                imagePath = Path.Combine(
                     AppDomain.CurrentDomain.BaseDirectory,
                     "Images",
                     "normal.png");
             }
 
-            // 기본 이미지도 없다면 임시 캐릭터를 표시
-            if (!System.IO.File.Exists(imagePath))
+            // 이전에 진행 중이던 전환을 무효화합니다.
+            int transitionId = ++characterImageTransitionId;
+
+            Image currentImage = characterImageOverlayIsActive
+                ? CharacterImageOverlay
+                : CharacterImage;
+
+            Image nextImage = characterImageOverlayIsActive
+                ? CharacterImage
+                : CharacterImageOverlay;
+
+            currentImage.BeginAnimation(UIElement.OpacityProperty, null);
+            nextImage.BeginAnimation(UIElement.OpacityProperty, null);
+
+            // 기본 이미지도 없다면 임시 캐릭터를 표시합니다.
+            if (!File.Exists(imagePath))
             {
                 CharacterImage.Source = null;
+                CharacterImageOverlay.Source = null;
+
                 CharacterImage.Visibility = Visibility.Collapsed;
+                CharacterImageOverlay.Visibility = Visibility.Collapsed;
+
+                characterImageOverlayIsActive = false;
                 PlaceholderCharacter.Visibility = Visibility.Visible;
                 return;
             }
@@ -6171,17 +6233,156 @@ namespace Nanika
 
             bitmap.BeginInit();
             bitmap.UriSource = new Uri(
-                System.IO.Path.GetFullPath(imagePath),
+                Path.GetFullPath(imagePath),
                 UriKind.Absolute);
             bitmap.CacheOption =
                 System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
             bitmap.EndInit();
             bitmap.Freeze();
 
-            CharacterImage.Source = bitmap;
-            CharacterImage.Visibility = Visibility.Visible;
             PlaceholderCharacter.Visibility = Visibility.Collapsed;
+
+            // 첫 이미지라면 바로 표시합니다.
+            if (currentImage.Source == null)
+            {
+                currentImage.Source = bitmap;
+                currentImage.Opacity = 1;
+                currentImage.Visibility = Visibility.Visible;
+
+                nextImage.Source = null;
+                nextImage.Opacity = 0;
+                nextImage.Visibility = Visibility.Collapsed;
+
+                StartBreathingAnimation();
+                return;
+            }
+
+            // 이미 같은 표정이면 불필요한 전환을 하지 않습니다.
+            if (IsSameCharacterImage(currentImage, imagePath))
+            {
+                currentImage.Opacity = 1;
+                currentImage.Visibility = Visibility.Visible;
+
+                nextImage.Source = null;
+                nextImage.Opacity = 0;
+                nextImage.Visibility = Visibility.Collapsed;
+
+                StartBreathingAnimation();
+                return;
+            }
+
+            // 새 이미지를 위쪽 레이어에 올리고 투명도 전환을 시작합니다.
+            nextImage.Source = bitmap;
+            nextImage.Opacity = 0;
+            nextImage.Visibility = Visibility.Visible;
+
+            currentImage.Opacity = 1;
+            currentImage.Visibility = Visibility.Visible;
+
+            characterImageOverlayIsActive =
+                nextImage == CharacterImageOverlay;
+
+            var fadeOut = new DoubleAnimation
+            {
+                From = 1,
+                To = 0,
+                Duration = new Duration(TimeSpan.FromMilliseconds(180))
+            };
+
+            var fadeIn = new DoubleAnimation
+            {
+                From = 0,
+                To = 1,
+                Duration = new Duration(TimeSpan.FromMilliseconds(180))
+            };
+
+            fadeIn.Completed += (_, _) =>
+            {
+                // 전환 중 더 새로운 표정 요청이 있었다면 이전 마무리는 건너뜁니다.
+                if (transitionId != characterImageTransitionId)
+                {
+                    return;
+                }
+
+                currentImage.BeginAnimation(UIElement.OpacityProperty, null);
+                nextImage.BeginAnimation(UIElement.OpacityProperty, null);
+
+                currentImage.Opacity = 0;
+                currentImage.Visibility = Visibility.Collapsed;
+                currentImage.Source = null;
+
+                nextImage.Opacity = 1;
+                nextImage.Visibility = Visibility.Visible;
+            };
+
+            currentImage.BeginAnimation(UIElement.OpacityProperty, fadeOut);
+            nextImage.BeginAnimation(UIElement.OpacityProperty, fadeIn);
+
+            StartBreathingAnimation();
         }
+
+        private static bool IsSameCharacterImage(Image image, string imagePath)
+        {
+            if (image.Source is not System.Windows.Media.Imaging.BitmapImage bitmap ||
+                bitmap.UriSource == null ||
+                !bitmap.UriSource.IsFile)
+            {
+                return false;
+            }
+
+            return string.Equals(
+                Path.GetFullPath(bitmap.UriSource.LocalPath),
+                Path.GetFullPath(imagePath),
+                StringComparison.OrdinalIgnoreCase);
+        }
+        private void StartBreathingAnimation()
+        {
+            if (CharacterImageLayer.RenderTransform is not TranslateTransform transform)
+            {
+                transform = new TranslateTransform();
+                CharacterImageLayer.RenderTransform = transform;
+            }
+
+            // 이미 숨쉬기 애니메이션이 실행 중이면 다시 시작하지 않습니다.
+            if (transform.HasAnimatedProperties)
+            {
+                return;
+            }
+
+            var animation = new DoubleAnimation
+            {
+                From = 0,
+                To = -3,
+                Duration = TimeSpan.FromSeconds(2.4),
+                AutoReverse = true,
+                RepeatBehavior = RepeatBehavior.Forever,
+                EasingFunction = new SineEase
+                {
+                    EasingMode = EasingMode.EaseInOut
+                }
+            };
+
+            transform.BeginAnimation(
+                TranslateTransform.YProperty,
+                animation);
+            var swayAnimation = new DoubleAnimation
+            {
+                From = -0.8,
+                To = 0.8,
+                Duration = TimeSpan.FromSeconds(4),
+                AutoReverse = true,
+                RepeatBehavior = RepeatBehavior.Forever,
+                EasingFunction = new SineEase
+                {
+                    EasingMode = EasingMode.EaseInOut
+                }
+            };
+
+            transform.BeginAnimation(
+                TranslateTransform.XProperty,
+                swayAnimation);
+        }
+
         [StructLayout(LayoutKind.Sequential)]
         private struct NativeFileTime
         {
