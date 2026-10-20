@@ -9,19 +9,19 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove="Data\conversationIntents.json" />
-    <None Remove="Data\dialogues.json" />
+    <None Remove="Data\dialogue.json" />
     <None Remove="Data\preferences.json" />
+    <None Remove="Images\blink.png" />
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="Data\conversationIntents.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Data\dialogues.json">
+    <Content Include="Data\dialogue.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Data\preferences.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\blink.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

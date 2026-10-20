@@ -2,6 +2,7 @@
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using Nanika.Character;
 
 namespace Nanika
@@ -16,7 +17,7 @@ namespace Nanika
             InitializeComponent();
 
             allHistory = history
-                .OrderByDescending(record => record.Time)
+                .OrderBy(record => record.Time)
                 .ToList();
 
             ApplyFilter();
@@ -67,6 +68,49 @@ namespace Nanika
             EmptyMessage.Visibility = filteredList.Count == 0
                 ? Visibility.Visible
                 : Visibility.Collapsed;
+        }
+
+        private void HistoryGrid_PreviewMouseRightButtonDown(
+            object sender,
+            System.Windows.Input.MouseButtonEventArgs e)
+        {
+            DependencyObject? source = e.OriginalSource as DependencyObject;
+            while (source != null && source is not DataGridRow)
+            {
+                source = VisualTreeHelper.GetParent(source);
+            }
+
+            if (source is DataGridRow row)
+            {
+                HistoryGrid.SelectedItem = row.Item;
+                row.IsSelected = true;
+            }
+        }
+
+        private void CopySelectedRecord_Click(object sender, RoutedEventArgs e)
+        {
+            if (HistoryGrid.SelectedItem is not DialogueRecord record)
+            {
+                return;
+            }
+
+            string copiedText =
+                $"[{record.Time:yyyy-MM-dd HH:mm:ss}] {record.EventName}" +
+                Environment.NewLine + record.Dialogue;
+
+            try
+            {
+                Clipboard.SetText(copiedText);
+            }
+            catch (System.Runtime.InteropServices.ExternalException)
+            {
+                MessageBox.Show(
+                    this,
+                    "클립보드를 사용할 수 없어요. 잠시 후 다시 시도해 주세요.",
+                    "기록 복사",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+            }
         }
     }
 }

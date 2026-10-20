@@ -46,7 +46,25 @@
               AutoGenerateColumns="False"
               IsReadOnly="True"
               CanUserAddRows="False"
-              SelectionMode="Single">
+              SelectionMode="Single"
+              PreviewMouseRightButtonDown="HistoryGrid_PreviewMouseRightButtonDown">
+                <DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow">
+                        <Setter Property="Background" Value="#EAF5FF"/>
+                        <Setter Property="Foreground" Value="#26384A"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding EventName}" Value="UserMessage">
+                                <Setter Property="Background" Value="#EEEEEE"/>
+                                <Setter Property="Foreground" Value="#666666"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.RowStyle>
+                <DataGrid.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="기록 복사" Click="CopySelectedRecord_Click"/>
+                    </ContextMenu>
+                </DataGrid.ContextMenu>
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="시간"
                                 Binding="{Binding Time,
@@ -57,7 +75,15 @@
                                 Width="150"/>
                     <DataGridTextColumn Header="대사"
                                 Binding="{Binding Dialogue}"
-                                Width="*"/>
+                                Width="*">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="TextWrapping" Value="Wrap"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                <Setter Property="Margin" Value="4,3"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
                 </DataGrid.Columns>
             </DataGrid>
 

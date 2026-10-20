@@ -6,6 +6,7 @@
         Height="620"
         MinWidth="320"
         MinHeight="500"
+        ResizeMode="CanResize"
         WindowStyle="None"
         AllowsTransparency="True"
         Background="Transparent"
@@ -16,6 +17,7 @@
         PreviewMouseLeftButtonUp="Window_PreviewMouseLeftButtonUp"
         PreviewMouseRightButtonDown="Window_PreviewMouseRightButtonDown"
         LocationChanged="Window_LocationChanged"
+        SizeChanged="Window_SizeChanged"
         AllowDrop="True"
         DragOver="TextFile_DragOver"
         Drop="TextFile_Drop">
@@ -23,8 +25,8 @@
     <Grid Background="Transparent" Margin="8">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition x:Name="CharacterRow" Height="*"/>
+            <RowDefinition x:Name="AffinityRow" Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
@@ -96,6 +98,14 @@
                VerticalAlignment="Center"
                Visibility="Collapsed"
                IsHitTestVisible="False"/>
+
+                        <Image x:Name="CharacterBlinkImage"
+       Stretch="Uniform"
+       Margin="4"
+       HorizontalAlignment="Center"
+       VerticalAlignment="Center"
+       Visibility="Collapsed"
+       IsHitTestVisible="False"/>
                     </Grid>
                 </Grid>
             </Grid>
@@ -145,7 +155,8 @@
         </Popup>
 
         <!-- 친밀도 표시 -->
-        <Border Grid.Row="2"
+        <Border x:Name="AffinityPanel"
+                Grid.Row="2"
                 Background="#EE202020"
                 BorderBrush="#666666"
                 BorderThickness="1"
@@ -197,20 +208,37 @@
         </Border>
 
         <!-- 입력창 -->
-        <Border Grid.Row="3"
+        <Border x:Name="InputPanel"
+                Grid.Row="3"
                 Background="#EE202020"
                 CornerRadius="12"
                 Padding="8"
                 Margin="0,8,0,0">
 
             <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
+                <Image x:Name="CompactPortraitImage"
+                       Grid.Row="0"
+                       Grid.Column="0"
+                       Width="46"
+                       Height="48"
+                       Margin="0,0,8,0"
+                       Stretch="Uniform"
+                       Visibility="Collapsed"
+                       IsHitTestVisible="False"/>
+
                 <TextBox x:Name="UserInputBox"
-                         Grid.Column="0"
+                         Grid.Row="0"
+                         Grid.Column="1"
                          MinHeight="38"
                          Padding="8"
                          FontSize="14"
@@ -218,12 +246,23 @@
                          ToolTip="할 말을 입력하세요."
                          KeyDown="UserInputBox_KeyDown"/>
 
-                <Button Grid.Column="1"
+                <Button Grid.Row="0"
+                        Grid.Column="2"
                         Content="보내기"
                         MinWidth="65"
                         Margin="8,0,0,0"
                         Padding="10,4"
                         Click="SendMessageButton_Click"/>
+
+                <TextBlock x:Name="AiUsageText"
+                           Grid.Row="1"
+                           Grid.Column="0"
+                           Grid.ColumnSpan="3"
+                           Text="AI 누적 사용량: 0 입력 + 0 출력 토큰 · 0회"
+                           FontSize="10"
+                           Foreground="#BBBBBB"
+                           Margin="2,5,0,0"
+                           TextTrimming="CharacterEllipsis"/>
             </Grid>
         </Border>
     </Grid>

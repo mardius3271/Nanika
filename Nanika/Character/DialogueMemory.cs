@@ -9,6 +9,16 @@ namespace Nanika.Character
         public Dictionary<string, string> CharacterImagePaths { get; set; } = new();
         // 선택한 말투를 기억합니다. 기본값은 현재 사용 중인 말투는 존댓말 츤데레 입니다.
         public string DialogueStyle { get; set; } = "tsundere";
+        // 누적 OpenAI 사용량(응답에서 받은 토큰 수)
+        public long OpenAiInputTokens { get; set; } = 0;
+        public long OpenAiOutputTokens { get; set; } = 0;
+        public long OpenAiRequestCount { get; set; } = 0;
+        // 창 크기와 간소화 모드 설정
+        public double? WindowWidth { get; set; }
+        public double? WindowHeight { get; set; }
+        public bool CompactViewEnabled { get; set; } = false;
+        public bool CompactPortraitEnabled { get; set; } = false;
+        public string CompactPortraitImagePath { get; set; } = "";
         // 지금까지 출력한 대화 기록
         public List<DialogueRecord> History { get; set; }
             = new List<DialogueRecord>();

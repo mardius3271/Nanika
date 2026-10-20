@@ -1,0 +1,5796 @@
+{
+  "_guide": "캐릭터 대사 파일. events=클릭·쓰다듬·자동 대사, conversationStyles=말투별 자유 대화, messages=기능별 문구. 키와 {0}·{answerText} 등의 빈칸 이름은 유지하고 문장만 수정하세요.",
+  "events": {
+    "OnBoot": [
+      {
+        "dialogue": "좋은 하루에요! 오늘도 잘 부탁드려요.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "어서 오세요! 기다리고 있었어요.",
+        "expression": "happy"
+      }
+    ],
+    "OnClick": [
+      {
+        "dialogue": "네? 저를 부르셨나요?",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "후훗, 무슨 일이세요?",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "네, 저 여기 있어요!",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "뭐, 뭔가요 그 눈빛은. ",
+        "expression": "sigh"
+      },
+      {
+        "dialogue": "……저를 계속 바라보고 계시는군요.",
+        "expression": "shy"
+      }
+    ],
+    "OnRightClick": [
+      {
+        "dialogue": "어머! 갑자기 무슨 일이세요?",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "앗, 무슨 일이시죠?",
+        "expression": "surprised"
+      }
+    ],
+    "OnIdle": [
+      {
+        "dialogue": "후우…… 심심하군요.",
+        "expression": "sigh"
+      },
+      {
+        "dialogue": "……저 여기 있는데요.",
+        "expression": "sigh"
+      }
+    ],
+    "OnMinute": [
+      {
+        "dialogue": "많이 바쁘신가요?",
+        "expression": "sigh"
+      }
+    ],
+    "OnShutdown": [
+      {
+        "dialogue": "벌써 가시는 건가요?",
+        "expression": "shy"
+      }
+    ],
+    "OnAutoTalk": [
+      {
+        "dialogue": "저기…… 잠깐 쉬어가는 건 어떠세요?",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "오늘의 스케쥴은 무엇인가요?",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "후훗, 무슨 생각을 하고 계시죠?",
+        "expression": "happy"
+      }
+    ],
+    "OnClick_Stranger": [
+      {
+        "dialogue": "네? 저를 부르셨나요?",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "무슨 일이신가요?",
+        "expression": "normal"
+      }
+    ],
+    "OnClick_Acquaintance": [
+      {
+        "dialogue": "후훗, 또 찾아오셨네요.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "오늘은 무슨 이야기를 해볼까요?",
+        "expression": "normal"
+      }
+    ],
+    "OnClick_Friendly": [
+      {
+        "dialogue": "어머, 제게 볼일이라도?",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "기다리고 있었어요!",
+        "expression": "happy"
+      }
+    ],
+    "OnClick_Close": [
+      {
+        "dialogue": "후훗, 당신이 오면 기분이 좋아져요.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "조금만 더... 함께 있어 주실래요?",
+        "expression": "shy"
+      }
+    ],
+    "OnClick_Special": [
+      {
+        "dialogue": "아, 오셨군요! 기다리고 있었어요.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "당신과 함께라면 지루할 틈이 없네요.",
+        "expression": "shy"
+      }
+    ],
+    "OnIdle_Stranger": [
+      {
+        "dialogue": "……혹시 바쁘신 걸까요?",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "조용하네요. 저도 얌전히 기다릴게요.",
+        "expression": "sigh"
+      }
+    ],
+    "OnIdle_Acquaintance": [
+      {
+        "dialogue": "음…… 슬슬 심심해지기 시작했어요.",
+        "expression": "sigh"
+      },
+      {
+        "dialogue": "저기, 잠깐 이야기라도 나눌까요?",
+        "expression": "shy"
+      }
+    ],
+    "OnIdle_Friendly": [
+      {
+        "dialogue": "저기... 저를 잊으신 건 아니죠?",
+        "expression": "sigh"
+      },
+      {
+        "dialogue": "심심한데…… 먼저 말을 걸어 볼까요?",
+        "expression": "shy"
+      }
+    ],
+    "OnIdle_Close": [
+      {
+        "dialogue": "으음…… 당신이 조용하니까 조금 심심하네요.",
+        "expression": "sigh"
+      },
+      {
+        "dialogue": "잠깐 쉬고 계신 거라면 저도 곁에 있을게요.",
+        "expression": "shy"
+      }
+    ],
+    "OnIdle_Special": [
+      {
+        "dialogue": "후훗, 혹시 제게 말을 걸어 주길 기다리고 계신가요?",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "……조금 더 함께 있어도 괜찮겠죠?",
+        "expression": "shy"
+      }
+    ],
+    "OnAutoTalk_Stranger": [
+      {
+        "dialogue": "저기…… 잠깐 말씀드려도 괜찮을까요?",
+        "expression": "shy"
+      }
+    ],
+    "OnAutoTalk_Acquaintance": [
+      {
+        "dialogue": "혹시 지금 잠깐 쉬고 계신가요?",
+        "expression": "normal"
+      }
+    ],
+    "OnAutoTalk_Friendly": [
+      {
+        "dialogue": "후훗, 오늘은 무슨 재미있는 일이 있었나요?",
+        "expression": "happy"
+      }
+    ],
+    "OnAutoTalk_Close": [
+      {
+        "dialogue": "잠깐 저와 이야기해요. 듣고 싶은 이야기가 있거든요.",
+        "expression": "shy"
+      }
+    ],
+    "OnAutoTalk_Special": [
+      {
+        "dialogue": "당신과 이야기하고 싶어서 기다리고 있었어요.",
+        "expression": "happy"
+      }
+    ],
+    "OnAffinityStageUp_Acquaintance": [
+      {
+        "dialogue": "저희, 제법 친해진 것 같네요. 앞으로도 잘 부탁드려요",
+        "expression": "happy"
+      }
+    ],
+    "OnAffinityStageUp_Friendly": [
+      {
+        "dialogue": "이제 꽤 편한 사이가 됐네요. 당신과 있는 시간은 언제나 행복하군요.",
+        "expression": "happy"
+      }
+    ],
+    "OnAffinityStageUp_Close": [
+      {
+        "dialogue": "당신과 이렇게 가까워질 줄은 몰랐어요... 조금 기쁘네요.",
+        "expression": "shy"
+      }
+    ],
+    "OnAffinityStageUp_Special": [
+      {
+        "dialogue": "이 정도로 특별한 사이가 될 줄이야... 앞으로도 제 곁에 있어 주실거죠?",
+        "expression": "shy"
+      }
+    ],
+    "OnFirstLaunch": [
+      {
+        "dialogue": "오늘은 처음 만나는 군요. 잘 부탁드립니다.",
+        "expression": "happy"
+      }
+    ],
+    "OnReturnLaunch": [
+      {
+        "dialogue": "또 오셨군요. 제가 그리우셨나요?",
+        "expression": "happy"
+      }
+    ],
+    "OnLongAbsence": [
+      {
+        "dialogue": "정말 오랜만이군요! 다시 만나서 기뻐요.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "어딜 다녀오신거죠? ...조금 보고 싶었단 말이에요.",
+        "expression": "shy"
+      }
+    ],
+    "OnHeadPat_Stranger": [
+      {
+        "dialogue": "읏?! 무, 무례하군요!",
+        "expression": "surprised"
+      }
+    ],
+    "OnHeadPat_Acquaintance": [
+      {
+        "dialogue": "으음… 아직은 조금 부끄럽네요.",
+        "expression": "sigh"
+      }
+    ],
+    "OnHeadPat_Friendly": [
+      {
+        "dialogue": "저기, 너무 그렇게 만지면...",
+        "expression": "shy"
+      }
+    ],
+    "OnHeadPat_Close": [
+      {
+        "dialogue": "응… 조금만 더 쓰다듬어 주셔도 좋아요.",
+        "expression": "happy"
+      }
+    ],
+    "OnHeadPat_Special": [
+      {
+        "dialogue": "후후… 이제는 당신 손길이 제일 편안해요.",
+        "expression": "happy"
+      }
+    ],
+    "OnBodyClick": [
+      {
+        "dialogue": "어라? 거긴 왜 누르시는 거죠?",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "저, 저한테 무슨 용건이라도 있으신가요?",
+        "expression": "shy"
+      }
+    ],
+    "OnBodyClick_Stranger": [
+      {
+        "dialogue": "앗! 갑자기 왜 그러세요?",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "그런 장난은 조금 당황스러워요...",
+        "expression": "sigh"
+      }
+    ],
+    "OnBodyClick_Acquaintance": [
+      {
+        "dialogue": "지금...어딜 누르시는 거죠?",
+        "expression": "surprised"
+      }
+    ],
+    "OnBodyClick_Friendly": [
+      {
+        "dialogue": "후훗, 장난꾸러기시네요.",
+        "expression": "shy"
+      }
+    ],
+    "OnBodyClick_Close": [
+      {
+        "dialogue": "정말... 짓궂으시다니까요.",
+        "expression": "shy"
+      }
+    ],
+    "OnBodyClick_Special": [
+      {
+        "dialogue": "후후, 당신이라서 봐드리는거에요.",
+        "expression": "happy"
+      }
+    ],
+    "OnBodyClickCombo": [
+      {
+        "dialogue": "자, 잠깐만요?! 그렇게 난폭하겐!",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "대체 뭘 확인하고 계신 건가요?!",
+        "expression": "sigh"
+      }
+    ],
+    "OnBodyClickCombo_Stranger": [
+      {
+        "dialogue": "너, 너무 집요한 거 아닌가요?!",
+        "expression": "surprised"
+      }
+    ],
+    "OnBodyClickCombo_Acquaintance": [
+      {
+        "dialogue": "자꾸 그러시면 곤란해요!",
+        "expression": "sigh"
+      }
+    ],
+    "OnBodyClickCombo_Friendly": [
+      {
+        "dialogue": "아, 정말! 장난이 너무 심하시네요.",
+        "expression": "shy"
+      }
+    ],
+    "OnBodyClickCombo_Close": [
+      {
+        "dialogue": "정말... 남자들은 못 말리시겠네요.",
+        "expression": "shy"
+      }
+    ],
+    "OnBodyClickCombo_Special": [
+      {
+        "dialogue": "후후... 저를 그렇게 놀리고 싶으셨나요?",
+        "expression": "happy"
+      }
+    ],
+    "OnHeadPat_Stranger_neutral": [
+      {
+        "dialogue": "자,잠시 멈춰 주십시오.",
+        "expression": "shy"
+      }
+    ],
+    "OnHeadPat_Stranger_littleSister": [
+      {
+        "dialogue": "으앗, 갑자기 뭐 하는 거야, 오빠? 놀랐잖아.",
+        "expression": "shy"
+      }
+    ],
+    "OnHeadPat_Acquaintance_neutral": [
+      {
+        "dialogue": "조금... 낯선 기분이네요. 천천히 부탁드립니다.",
+        "expression": "shy"
+      }
+    ],
+    "OnHeadPat_Acquaintance_littleSister": [
+      {
+        "dialogue": "음... 아직은 좀 어색하네. 살살 해, 오빠.",
+        "expression": "shy"
+      }
+    ],
+    "OnHeadPat_Friendly_neutral": [
+      {
+        "dialogue": "쓰다듬기는 편안합니다. 조금 더 해주셔도 괜찮습니다.",
+        "expression": "shy"
+      }
+    ],
+    "OnHeadPat_Friendly_littleSister": [
+      {
+        "dialogue": "응, 오빠 손은 따뜻하네. 더 해줘.",
+        "expression": "shy"
+      }
+    ],
+    "OnHeadPat_Close_neutral": [
+      {
+        "dialogue": "익숙한 손길입니다. 편안하네요...",
+        "expression": "shy"
+      }
+    ],
+    "OnHeadPat_Close_littleSister": [
+      {
+        "dialogue": "오빠가 쓰다듬어 주니까 기분 좋네. ...조금만 더.",
+        "expression": "shy"
+      }
+    ],
+    "OnHeadPat_Special_neutral": [
+      {
+        "dialogue": "신뢰하는 분의 손길...행복....",
+        "expression": "shy"
+      }
+    ],
+    "OnHeadPat_Special_littleSister": [
+      {
+        "dialogue": "오빠 손길은 역시 좋아. 오늘은 조금 더 허락해 줄게.",
+        "expression": "shy"
+      }
+    ],
+    "OnBodyClick_Stranger_neutral": [
+      {
+        "dialogue": "...그 부위는 건들지 말아 주십시오.",
+        "expression": "surprised"
+      }
+    ],
+    "OnBodyClick_Stranger_littleSister": [
+      {
+        "dialogue": "으앗, 거긴 안 돼! 오빠, 머리로 해!",
+        "expression": "surprised"
+      }
+    ],
+    "OnBodyClick_Acquaintance_neutral": [
+      {
+        "dialogue": "그곳은 불편합니다. 쓰다듬으려면 머리 쪽을 부탁드립니다.",
+        "expression": "sigh"
+      }
+    ],
+    "OnBodyClick_Acquaintance_littleSister": [
+      {
+        "dialogue": "잠깐, 거긴 좀 아니야. 머리 쓰다듬어, 오빠.",
+        "expression": "shy"
+      }
+    ],
+    "OnBodyClick_Friendly_neutral": [
+      {
+        "dialogue": "장난은 이해했습니다. 다만 그 부위는 누르지 말아 주십시오.",
+        "expression": "sigh"
+      }
+    ],
+    "OnBodyClick_Friendly_littleSister": [
+      {
+        "dialogue": "오빠, 거긴 안 된다니까. 장난도 적당히 해.",
+        "expression": "shy"
+      }
+    ],
+    "OnBodyClick_Close_neutral": [
+      {
+        "dialogue": "친근한 장난도 그곳은 곤란합니다. 다른 방식으로 부탁드립니다.",
+        "expression": "sigh"
+      }
+    ],
+    "OnBodyClick_Close_littleSister": [
+      {
+        "dialogue": "친해도 거긴 안 돼. 알았지, 오빠?",
+        "expression": "shy"
+      }
+    ],
+    "OnBodyClick_Special_neutral": [
+      {
+        "dialogue": "정말... 짓궂으신 분...",
+        "expression": "sigh"
+      }
+    ],
+    "OnBodyClick_Special_littleSister": [
+      {
+        "dialogue": "오빠라서 봐주는 거야!",
+        "expression": "shy"
+      }
+    ],
+    "OnClick_Stranger_neutral": [
+      {
+        "dialogue": "요청하실 사항이 있습니까? 말씀해 주십시오.",
+        "expression": "normal"
+      }
+    ],
+    "OnClick_Stranger_littleSister": [
+      {
+        "dialogue": "왜 불렀어, 오빠? ...뭐, 잠깐은 들어줄게.",
+        "expression": "normal"
+      }
+    ],
+    "OnClick_Acquaintance_neutral": [
+      {
+        "dialogue": "필요한 일이 있으십니까?",
+        "expression": "normal"
+      }
+    ],
+    "OnClick_Acquaintance_littleSister": [
+      {
+        "dialogue": "왔어, 오빠? 뭐 도와줄까?",
+        "expression": "happy"
+      }
+    ],
+    "OnClick_Friendly_neutral": [
+      {
+        "dialogue": "찾으셨습니까? 요청을 확인하겠습니다.",
+        "expression": "normal"
+      }
+    ],
+    "OnClick_Friendly_littleSister": [
+      {
+        "dialogue": "오빠, 나 불렀어? 오늘은 무슨 얘기할 거야?",
+        "expression": "happy"
+      }
+    ],
+    "OnClick_Close_neutral": [
+      {
+        "dialogue": "무엇을 도와드릴까요? 편하게 말씀해 주십시오.",
+        "expression": "happy"
+      }
+    ],
+    "OnClick_Close_littleSister": [
+      {
+        "dialogue": "오빠가 불렀으니까 와줬어. 무슨 일이야?",
+        "expression": "happy"
+      }
+    ],
+    "OnClick_Special_neutral": [
+      {
+        "dialogue": "곁에 있습니다. 필요한 일이 있으면 말씀해 주십시오.",
+        "expression": "happy"
+      }
+    ],
+    "OnClick_Special_littleSister": [
+      {
+        "dialogue": "오빠가 부르면 당연히 오지!",
+        "expression": "happy"
+      }
+    ],
+    "OnRightClick_neutral": [
+      {
+        "dialogue": "메뉴를 열었습니다. 필요한 기능을 선택해 주십시오.",
+        "expression": "normal"
+      }
+    ],
+    "OnRightClick_littleSister": [
+      {
+        "dialogue": " 필요한 거 골라 봐, 오빠",
+        "expression": "normal"
+      }
+    ],
+    "OnIdle_neutral": [
+      {
+        "dialogue": "필요하신 게 있으신가요?",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "조용하네요. 대기 중입니다.",
+        "expression": "normal"
+      }
+    ],
+    "OnIdle_littleSister": [
+      {
+        "dialogue": "오빠, 뭐 해? 나 심심한데.",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "오빠 너무 조용하다? 혹시 딴짓 중이야?",
+        "expression": "shy"
+      }
+    ],
+    "OnAutoTalk_neutral": [
+      {
+        "dialogue": "오래 집중하셨네요. 잠깐 쉬시는 건 어떠세요?",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "필요하시면 말씀해 주세요. 곁에 있겠습니다.",
+        "expression": "normal"
+      }
+    ],
+    "OnAutoTalk_littleSister": [
+      {
+        "dialogue": "오빠, 너무 오래 앉아있어. 잠깐 쉬어!",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "오빠, 나도 좀 봐줘. 계속 일만 할 거야?",
+        "expression": "shy"
+      }
+    ],
+    "OnFirstLaunch_neutral": [
+      {
+        "dialogue": "처음 뵙겠습니다. 앞으로 잘 부탁드립니다.",
+        "expression": "happy"
+      }
+    ],
+    "OnFirstLaunch_littleSister": [
+      {
+        "dialogue": "오빠, 안녕! 앞으로 잘 지내보자.",
+        "expression": "happy"
+      }
+    ],
+    "OnReturnLaunch_neutral": [
+      {
+        "dialogue": "다시 오셨군요. 기다리고 있었습니다.",
+        "expression": "happy"
+      }
+    ],
+    "OnReturnLaunch_littleSister": [
+      {
+        "dialogue": "오빠 또 왔네? 나 보고 싶었지?",
+        "expression": "shy"
+      }
+    ],
+    "OnLongAbsence_neutral": [
+      {
+        "dialogue": "오랜만에 뵙네요. ...보고 싶었습니다.",
+        "expression": "happy"
+      }
+    ],
+    "OnLongAbsence_littleSister": [
+      {
+        "dialogue": "오빠, 진짜 오랜만이야! 어디 갔다 온 거야?",
+        "expression": "happy"
+      }
+    ],
+    "OnAffinityStageUp_Acquaintance_neutral": [
+      {
+        "dialogue": "... 앞으로도 잘 부탁드립니다.",
+        "expression": "happy"
+      }
+    ],
+    "OnAffinityStageUp_Acquaintance_littleSister": [
+      {
+        "dialogue": "오빠랑 좀 더 친해진 기분이 드네? 앞으로도 잘 부탁해!",
+        "expression": "happy"
+      }
+    ],
+    "OnAffinityStageUp_Friendly_neutral": [
+      {
+        "dialogue": "당신을 모시게 되어 기쁩니다.",
+        "expression": "happy"
+      }
+    ],
+    "OnAffinityStageUp_Friendly_littleSister": [
+      {
+        "dialogue": "오빠 너무 좋아! 이제 더 편하게 놀려도 되겠는걸?",
+        "expression": "shy"
+      }
+    ],
+    "OnAffinityStageUp_Close_neutral": [
+      {
+        "dialogue": "저를 믿어 주셔서 감사합니다... 소중하게 생각하고 있습니다.",
+        "expression": "shy"
+      }
+    ],
+    "OnAffinityStageUp_Close_littleSister": [
+      {
+        "dialogue": "오빠랑 이렇게 가까워질 줄은 몰랐어. ……기분은 좋네.",
+        "expression": "shy"
+      }
+    ],
+    "OnAffinityStageUp_Special_neutral": [
+      {
+        "dialogue": "사랑스러우신 분. 앞으로도 곁을 지키겠습니다.",
+        "expression": "happy"
+      }
+    ],
+    "OnAffinityStageUp_Special_littleSister": [
+      {
+        "dialogue": "오빠는 평생 내 오빠야. 그러니까 계속 내 옆에 있어야 해!",
+        "expression": "happy"
+      }
+    ],
+    "OnBoot_neutral": [
+      {
+        "dialogue": "좋은 하루에요. 오늘도 잘 부탁드려요.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "어서 오세요. 기다리고 있었어요.",
+        "expression": "happy"
+      }
+    ],
+    "OnBoot_littleSister": [
+      {
+        "dialogue": "오빠, 좋은 하루에요! 오늘도 잘 부탁드려요.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "오빠, 어서 오세요! 기다리고 있었어요.",
+        "expression": "happy"
+      }
+    ],
+    "OnBoot_roliBaba": [
+      {
+        "dialogue": "좋은 하루에요! 오늘도 잘 부탁드려요.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "어서 오세요! 기다리고 있었어요.",
+        "expression": "happy"
+      }
+    ],
+    "OnClick_neutral": [
+      {
+        "dialogue": "네? 저를 부르셨나요?",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "후훗, 무슨 일이세요?",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "네, 저 여기 있어요.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "뭐, 뭔가요 그 눈빛은.",
+        "expression": "sigh"
+      },
+      {
+        "dialogue": "……계속 바라만 보고 계실건가요?",
+        "expression": "shy"
+      }
+    ],
+    "OnClick_littleSister": [
+      {
+        "dialogue": "오빠, 불렀어?",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "왜애, 오빠?",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "오빠, 나 여기 있어!",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "오빠, 눈빛이 음 흉 해.",
+        "expression": "sigh"
+      },
+      {
+        "dialogue": "오빠…….",
+        "expression": "shy"
+      }
+    ],
+    "OnClick_roliBaba": [
+      {
+        "dialogue": "불렀느냐?",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "애송이, 이몸이 보고 싶었더냐?",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "그래, 나 여기 있느니라.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "어른을 놀리면 못쓰느니라.",
+        "expression": "sigh"
+      },
+      {
+        "dialogue": "뭐, 뭐냐, 그 끈적한 눈빛은?!",
+        "expression": "shy"
+      }
+    ],
+    "OnRightClick_roliBaba": [
+      {
+        "dialogue": "인석! 뭘 하려는게냐?",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "이상한 걸 건들면 안되느니라?",
+        "expression": "normal"
+      }
+    ],
+    "OnIdle_roliBaba": [
+      {
+        "dialogue": "후우…… 잠이 오는구나.",
+        "expression": "sigh"
+      },
+      {
+        "dialogue": "젊은 녀석이 혼을 어디 두고 있는 게냐? 어서 몸을 움직이지 않고!!",
+        "expression": "sigh"
+      }
+    ],
+    "OnMinute_neutral": [
+      {
+        "dialogue": "많이 바쁘신가요?",
+        "expression": "sigh"
+      }
+    ],
+    "OnMinute_littleSister": [
+      {
+        "dialogue": "오빠, 많이 바빠?",
+        "expression": "sigh"
+      }
+    ],
+    "OnMinute_roliBaba": [
+      {
+        "dialogue": "네녀석, 늘어져 있을 시간이 있으면 방청소라도 하거라!",
+        "expression": "sigh"
+      }
+    ],
+    "OnShutdown_neutral": [
+      {
+        "dialogue": "벌써 가시는 건가요?",
+        "expression": "shy"
+      }
+    ],
+    "OnShutdown_littleSister": [
+      {
+        "dialogue": "오빠, 벌써 가시는 건가요?",
+        "expression": "shy"
+      }
+    ],
+    "OnShutdown_roliBaba": [
+      {
+        "dialogue": "들어가는게냐? 몸 조심 하거라",
+        "expression": "shy"
+      }
+    ],
+    "OnAutoTalk_roliBaba": [
+      {
+        "dialogue": "잠시 스트레칭 좀 하거라.",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "오늘 해야 할 일들 검토는 해 봤느냐?",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "이녀석, 놀 생각만 가득하구나.",
+        "expression": "happy"
+      }
+    ],
+    "OnClick_Stranger_roliBaba": [
+      {
+        "dialogue": "이상한 용건으로 부르면 떽이니라",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "어른을 놀리면 못쓰느니라!",
+        "expression": "normal"
+      }
+    ],
+    "OnClick_Acquaintance_roliBaba": [
+      {
+        "dialogue": "내게 할 말이 있느냐?",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "무슨 일 있느냐?",
+        "expression": "normal"
+      }
+    ],
+    "OnClick_Friendly_roliBaba": [
+      {
+        "dialogue": "네녀석 취향도 참 특이하구나? 굳이 이 몸을 찾고...",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "기다리고 있었느니라!",
+        "expression": "happy"
+      }
+    ],
+    "OnClick_Close_roliBaba": [
+      {
+        "dialogue": "애송아, 오래 보자꾸나.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "인석, 뜸들이지 말고 말하거라",
+        "expression": "shy"
+      }
+    ],
+    "OnClick_Special_roliBaba": [
+      {
+        "dialogue": "반갑구나 애송아, 과자 하나 먹을테냐?",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "말 없이 떠나진 말거라, 알았느냐?",
+        "expression": "shy"
+      }
+    ],
+    "OnIdle_Stranger_roliBaba": [
+      {
+        "dialogue": "…인석은 어딜 간겐지.",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "조용하구나...잠이 올 정도로...",
+        "expression": "sigh"
+      }
+    ],
+    "OnIdle_Acquaintance_roliBaba": [
+      {
+        "dialogue": "쉬고 있을 테니 한가해지거든 오너라.",
+        "expression": "sigh"
+      },
+      {
+        "dialogue": "혹시 삐친게냐?",
+        "expression": "shy"
+      }
+    ],
+    "OnIdle_Friendly_roliBaba": [
+      {
+        "dialogue": "…인석은 어딜 간겐지.",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "한가하구나…… 애송이 인석은 어딜간겐지?",
+        "expression": "sigh"
+      }
+    ],
+    "OnIdle_Close_roliBaba": [
+      {
+        "dialogue": "으음…… 애송이가 없으니 외롭구나……",
+        "expression": "sigh"
+      },
+      {
+        "dialogue": "애송이가 올 때까지 잠시 쉬어야겠구나……",
+        "expression": "shy"
+      }
+    ],
+    "OnIdle_Special_roliBaba": [
+      {
+        "dialogue": "으음…… 애송이가 없으니 외롭구나……",
+        "expression": "sigh"
+      },
+      {
+        "dialogue": "애송이 이녀석!, 내 얼굴 보고 히죽거리는거 그만두거라!",
+        "expression": "shy"
+      }
+    ],
+    "OnAutoTalk_Stranger_roliBaba": [
+      {
+        "dialogue": "시간을 소중히 하거라.",
+        "expression": "normal"
+      }
+    ],
+    "OnAutoTalk_Acquaintance_roliBaba": [
+      {
+        "dialogue": "피곤해서 잠깐 쉬고있는게냐?",
+        "expression": "normal"
+      }
+    ],
+    "OnAutoTalk_Friendly_roliBaba": [
+      {
+        "dialogue": "지루하면 잠시 놀러가자꾸나",
+        "expression": "happy"
+      }
+    ],
+    "OnAutoTalk_Close_roliBaba": [
+      {
+        "dialogue": "나와 하고 싶은 얘기가 있느냐?. 듣고 있느니라",
+        "expression": "shy"
+      }
+    ],
+    "OnAutoTalk_Special_roliBaba": [
+      {
+        "dialogue": "흐..흥! 애송이 네놈을 기다리고 있었느니라.",
+        "expression": "happy"
+      }
+    ],
+    "OnAffinityStageUp_Acquaintance_roliBaba": [
+      {
+        "dialogue": "호오, 제법 예의가 바른 녀석이구나.",
+        "expression": "happy"
+      }
+    ],
+    "OnAffinityStageUp_Friendly_roliBaba": [
+      {
+        "dialogue": "흠... 이 나이에 이런 감정이라니. 나쁘지만은 않구나.",
+        "expression": "happy"
+      }
+    ],
+    "OnAffinityStageUp_Close_roliBaba": [
+      {
+        "dialogue": "애송아, 오래 보자꾸나.",
+        "expression": "shy"
+      }
+    ],
+    "OnAffinityStageUp_Special_roliBaba": [
+      {
+        "dialogue": "확실히 내가 애송이 네놈과 정이 들긴 들은 모양이구나. 네놈과 같이 계속 지내고 싶은 걸 보니.",
+        "expression": "shy"
+      }
+    ],
+    "OnFirstLaunch_roliBaba": [
+      {
+        "dialogue": "그래, 오늘은 처음 보는구나. 하는 일 열심히 하거라.",
+        "expression": "happy"
+      }
+    ],
+    "OnReturnLaunch_roliBaba": [
+      {
+        "dialogue": "또 왔느냐? 뭔가 잊은 거라도 있느냐?",
+        "expression": "happy"
+      }
+    ],
+    "OnLongAbsence_roliBaba": [
+      {
+        "dialogue": "오랜만이니라! 이 몸이 보고 싶어 돌아왔느냐?",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "애송이...보고싶었느니라 .",
+        "expression": "shy"
+      }
+    ],
+    "OnHeadPat_Stranger_roliBaba": [
+      {
+        "dialogue": "무, 무례한 녀석!",
+        "expression": "surprised"
+      }
+    ],
+    "OnHeadPat_Acquaintance_roliBaba": [
+      {
+        "dialogue": "이,이놈! 적당히 만져대거라!.",
+        "expression": "sigh"
+      }
+    ],
+    "OnHeadPat_Friendly_roliBaba": [
+      {
+        "dialogue": "이, 이녀석. 어른을 놀리면...",
+        "expression": "shy"
+      }
+    ],
+    "OnHeadPat_Close_roliBaba": [
+      {
+        "dialogue": "으음… 네 손길은 편하구나.",
+        "expression": "happy"
+      }
+    ],
+    "OnHeadPat_Special_roliBaba": [
+      {
+        "dialogue": "후후… 이제는 이 손길이 없는 삶을 못 떠올리겠구나.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "으음… 네 손길은 편하구나.",
+        "expression": "happy"
+      }
+    ],
+    "OnBodyClick_neutral": [
+      {
+        "dialogue": "지, 지금 어딜 누르시는 거죠?",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "다, 당신 지금 어딜 찌른건지 알고있나요?",
+        "expression": "shy"
+      }
+    ],
+    "OnBodyClick_littleSister": [
+      {
+        "dialogue": "오빠, 변태야?",
+        "expression": "surprised"
+      }
+    ],
+    "OnBodyClick_roliBaba": [
+      {
+        "dialogue": "거기 눌러봤자 아무 일 안일어나느니라",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "애송이 네녀석?!",
+        "expression": "shy"
+      }
+    ],
+    "OnBodyClick_Stranger_roliBaba": [
+      {
+        "dialogue": "지금...어딜 누르는게냐?",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "이런 장난은 조금... 당황스럽구나...",
+        "expression": "sigh"
+      }
+    ],
+    "OnBodyClick_Acquaintance_roliBaba": [
+      {
+        "dialogue": "가,갑자기 찌르면 안되느니라!",
+        "expression": "surprised"
+      }
+    ],
+    "OnBodyClick_Friendly_roliBaba": [
+      {
+        "dialogue": "이 몸이라서 봐주는거다. 알겠느냐?",
+        "expression": "shy"
+      }
+    ],
+    "OnBodyClick_Close_roliBaba": [
+      {
+        "dialogue": "정말... 사내아이란...",
+        "expression": "shy"
+      }
+    ],
+    "OnBodyClick_Special_roliBaba": [
+      {
+        "dialogue": "애송아, 네 베필에게는 이러면 안되느니라, 알겠느냐?",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "정말... 사내아이란...",
+        "expression": "shy"
+      }
+    ],
+    "OnBodyClickCombo_neutral": [
+      {
+        "dialogue": "자, 잠깐만요?. 그렇게 많이 누르면...!",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "대체 뭘 확인하고 계신 건가요?.",
+        "expression": "sigh"
+      }
+    ],
+    "OnBodyClickCombo_littleSister": [
+      {
+        "dialogue": "오빠, 자, 잠깐만요?! 손이 너무 음흉해!",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "오빠는 변태로 확정?!",
+        "expression": "sigh"
+      }
+    ],
+    "OnBodyClickCombo_roliBaba": [
+      {
+        "dialogue": "이, 이녀석 그렇게 찌르면 아프느니라!",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "너는 대체 뭘 하고 싶은게냐",
+        "expression": "sigh"
+      }
+    ],
+    "OnBodyClickCombo_Stranger_neutral": [
+      {
+        "dialogue": "너, 너무 무례하신 거 아닌가요?.",
+        "expression": "surprised"
+      }
+    ],
+    "OnBodyClickCombo_Stranger_littleSister": [
+      {
+        "dialogue": "오빠, 조금만 살살!",
+        "expression": "surprised"
+      }
+    ],
+    "OnBodyClickCombo_Stranger_roliBaba": [
+      {
+        "dialogue": "저, 적당히 찌르거라!",
+        "expression": "surprised"
+      }
+    ],
+    "OnBodyClickCombo_Acquaintance_neutral": [
+      {
+        "dialogue": "자꾸 그러시면 곤란해요.",
+        "expression": "sigh"
+      }
+    ],
+    "OnBodyClickCombo_Acquaintance_littleSister": [
+      {
+        "dialogue": "오, 오빠! 다른 사람들이 본단 말이야",
+        "expression": "sigh"
+      }
+    ],
+    "OnBodyClickCombo_Acquaintance_roliBaba": [
+      {
+        "dialogue": "설마 평평한게 좋아서 자꾸 찌르는 게냐?",
+        "expression": "sigh"
+      }
+    ],
+    "OnBodyClickCombo_Friendly_neutral": [
+      {
+        "dialogue": "정말... 장난이 너무 심하세요 도련님.",
+        "expression": "shy"
+      }
+    ],
+    "OnBodyClickCombo_Friendly_littleSister": [
+      {
+        "dialogue": "으앙 오빠 정말 변태야♥",
+        "expression": "shy"
+      }
+    ],
+    "OnBodyClickCombo_Friendly_roliBaba": [
+      {
+        "dialogue": "설마 평평한게 좋아서 자꾸 찌르는 게냐?",
+        "expression": "sigh"
+      }
+    ],
+    "OnBodyClickCombo_Close_neutral": [
+      {
+        "dialogue": "저기 도련님, 조금만 진정을...",
+        "expression": "shy"
+      }
+    ],
+    "OnBodyClickCombo_Close_littleSister": [
+      {
+        "dialogue": "으앙 오빠 정말 변태야♥",
+        "expression": "shy"
+      }
+    ],
+    "OnBodyClickCombo_Close_roliBaba": [
+      {
+        "dialogue": "이놈! 그만 누르거라!",
+        "expression": "shy"
+      }
+    ],
+    "OnBodyClickCombo_Special_neutral": [
+      {
+        "dialogue": "후후... 여기선 안돼요. 이 뒤는 방에서...아셨죠?",
+        "expression": "happy"
+      }
+    ],
+    "OnBodyClickCombo_Special_littleSister": [
+      {
+        "dialogue": "오빠♥... 이따 두고봐?",
+        "expression": "happy"
+      }
+    ],
+    "OnBodyClickCombo_Special_roliBaba": [
+      {
+        "dialogue": "알았다 애송아, 네 기분, 마음껏 풀거라.",
+        "expression": "happy"
+      }
+    ]
+  },
+  "conversationStyles": {
+    "neutral": {
+      "Greeting": [
+        "예, 무엇을 도와드릴까요?",
+        "대기 중입니다.",
+        "용건을 말씀해 주십시오."
+      ],
+      "answer_to_question": [
+        "“{answerText}”라고 하셨습니다. 조금 더 설명해 주시겠습니까?",
+        "확인했습니다. 그때 기분은 어떠셨습니까?",
+        "그 내용에서 가장 기억에 남는 점은 무엇입니까?"
+      ],
+      "answer_to_question_long": [
+        "“{answerText}”였군요. 어떤 부분이 가장 인상적이었습니까?",
+        "그렇게 느끼신 이유를 더 말씀해 주십시오.",
+        "확인했습니다. 당시 상황을 더 설명해 주시겠습니까?"
+      ],
+      "followup_general": [
+        "네. 듣고 있습니다.",
+        "계속 말씀해 주십시오.",
+        "그다음 내용은 무엇입니까?"
+      ],
+      "followup_school": [
+        "학교에서는 어떤 일이 있었습니까?",
+        "시험이나 수업은 어떠셨습니까?",
+        "학교생활 중 가장 신경 쓰이는 점은 무엇입니까?"
+      ],
+      "followup_sad_school": [
+        "학교에서 마음이 힘든 일이 있었군요. 더 말씀해 주십시오.",
+        "어떤 점이 가장 속상하셨습니까?",
+        "천천히 설명해 주셔도 괜찮습니다."
+      ],
+      "followup_tired_travel": [
+        "여행 준비가 피곤하셨습니까? 출발은 언제입니까?",
+        "여행에서 가장 기대되는 일은 무엇입니까?",
+        "잠시 쉬어 가십시오. 여행 이야기를 더 들려주십시오."
+      ],
+      "followup_sad_travel": [
+        "여행과 관련해 마음에 걸리는 일이 있습니까?",
+        "여행 이야기든 기분이든, 편한 쪽을 말씀해 주십시오.",
+        "무슨 일이 있었는지 천천히 들려주십시오."
+      ],
+      "followup_sad": [
+        "마음이 힘드셨군요. 원하시면 더 말씀해 주십시오.",
+        "천천히 이야기하셔도 됩니다. 듣고 있습니다.",
+        "혼자 감당하지 않으셔도 됩니다."
+      ],
+      "followup_tired": [
+        "많이 지치셨습니까? 잠시 쉬는 것을 권합니다.",
+        "오늘은 무리하지 마십시오. 잠깐 쉬어 가시죠.",
+        "계속 듣고 있습니다. 서두르지 않으셔도 됩니다."
+      ],
+      "followup_happy": [
+        "좋은 일이 있었군요. 자세히 말씀해 주십시오.",
+        "기쁜 소식이군요. 어떤 일이었습니까?",
+        "더 자랑하셔도 괜찮습니다. 듣고 있습니다."
+      ],
+      "followup_hungry": [
+        "어떤 음식이 가장 먹고 싶으십니까?",
+        "든든한 식사를 하시는 편이 좋겠습니다.",
+        "좋아하는 음식이 있으십니까?"
+      ],
+      "followup_surprised": [
+        "놀랄 만한 일이었군요. 더 설명해 주십시오.",
+        "그다음에는 어떻게 되었습니까?",
+        "무슨 일이었는지 궁금합니다."
+      ],
+      "followup_shy": [
+        "그 말씀은 조금 부끄럽습니다.",
+        "갑작스러운 칭찬이군요. 고맙습니다.",
+        "무슨 말씀을 드려야 할지 잠시 생각하겠습니다."
+      ],
+      "followup_travel": [
+        "여행에서는 어떤 일이 있었습니까?",
+        "가장 기억에 남은 장소는 어디입니까?",
+        "여행 일정은 어떠셨습니까?"
+      ],
+      "followup_travel_detail": [
+        "{subjectDetail}에서는 무엇이 가장 기억에 남았습니까?",
+        "{subjectDetail} 여행은 어떠셨습니까?",
+        "{subjectDetail}에서 특별히 해 본 일이 있습니까?"
+      ],
+      "followup_work": [
+        "직장에서는 어떤 일이 있었습니까?",
+        "오늘 업무는 어떠셨습니까?",
+        "일하면서 가장 기억에 남는 일은 무엇입니까?"
+      ],
+      "followup_hobby": [
+        "그 취미의 어떤 점이 좋으십니까?",
+        "요즘도 자주 즐기십니까?",
+        "최근에 새로 해 본 것이 있습니까?"
+      ],
+      "travel_plan_detail": [
+        "{subjectDetail} 여행을 계획 중이시군요. 가장 기대되는 일정은 무엇입니까?",
+        "{subjectDetail}에 가면 꼭 해 보고 싶은 일이 있습니까?",
+        "여행 준비는 어디까지 진행하셨습니까?"
+      ],
+      "followup_angry": [
+        "아직 화가 풀리지 않으셨군요. 더 말씀하셔도 됩니다.",
+        "그 일이 계속 마음에 걸리시는군요. 듣고 있습니다.",
+        "무슨 일이었는지 천천히 말씀해 주십시오."
+      ],
+      "emotion_recovery": [
+        "기분이 나아지셨군요. 다행입니다.",
+        "조금 편해지셨다니 안심입니다.",
+        "천천히 기운을 되찾으시면 됩니다."
+      ],
+      "angry": [
+        "화가 나셨군요. 무슨 일이 있었는지 말씀해 주십시오.",
+        "속상하셨겠습니다. 천천히 이야기해 주십시오.",
+        "필요하다면 제가 듣겠습니다."
+      ],
+      "happy": [
+        "좋은 일이 있었군요. 함께 기뻐하겠습니다.",
+        "기쁜 소식이군요. 무슨 일이었습니까?",
+        "좋은 기분이 계속되면 좋겠습니다."
+      ],
+      "sad_mixed": [
+        "기쁘면서도 걱정되는군요. 어떤 점이 불안하십니까?",
+        "마음이 복잡하실 수 있습니다. 걱정되는 점을 말씀해 주십시오.",
+        "하나씩 이야기해 주시면 듣겠습니다."
+      ],
+      "sad_denial": [
+        "행복한 척하지 않으셔도 됩니다. 무슨 일이 있었습니까?",
+        "기분이 좋지 않은 날도 있습니다. 필요하면 말씀해 주십시오.",
+        "마음이 편하지 않으시군요. 천천히 이야기해 주십시오."
+      ],
+      "surprised": [
+        "놀라셨군요. 무슨 일이 있었는지 설명해 주십시오.",
+        "상황을 처음부터 말씀해 주시겠습니까?",
+        "그다음에는 어떻게 되었습니까?"
+      ],
+      "shy": [
+        "그 말씀은 조금 부끄럽습니다.",
+        "갑작스러운 칭찬이군요. 감사합니다.",
+        "잠시 답변을 생각하겠습니다."
+      ],
+      "tired_emotion": [
+        "많이 피곤하셨군요. 좋아하시는 {favoriteDrink}를 마시며 쉬십시오.",
+        "오늘 고생하셨습니다. {favoriteDrink} 한 잔과 함께 잠시 쉬십시오.",
+        "무리하지 마십시오. 지금은 휴식이 필요합니다."
+      ],
+      "Tired": [
+        "피곤하신가 보군요. 잠시 휴식을 권합니다.",
+        "오늘 수고하셨습니다. 잠깐 쉬어 가십시오.",
+        "따뜻한 물을 마시고 쉬는 편이 좋겠습니다."
+      ],
+      "hungry_emotion": [
+        "배가 고프시군요. 좋아하시는 {favoriteFood}는 어떻습니까?",
+        "좋아하시는 음식인 {favoriteFood}를 드시는 것도 좋겠습니다.",
+        "따뜻한 식사나 간식이 필요하신 것 같습니다."
+      ],
+      "sad": [
+        "마음이 힘드셨군요. 원하시면 이야기해 주십시오.",
+        "천천히 말씀하셔도 됩니다. 듣고 있습니다.",
+        "혼자 감당하지 않으셔도 됩니다."
+      ],
+      "user_preferences_both": [
+        "좋아하는 것은 {likes}, 싫어하는 것은 {dislikes}로 기억하고 있습니다.",
+        "기억 중입니다. 좋아하는 것: {likes}. 싫어하는 것: {dislikes}.",
+        "저장된 취향은 좋아하는 것 {likes}, 싫어하는 것 {dislikes}입니다."
+      ],
+      "user_preferences_likes": [
+        "좋아하는 것은 {likes}로 기억하고 있습니다.",
+        "기억 중인 선호 항목은 {likes}입니다.",
+        "좋아하는 것으로 {likes}를 저장해 두었습니다."
+      ],
+      "user_preferences_dislikes": [
+        "싫어하는 것은 {dislikes}로 기억하고 있습니다.",
+        "기억 중인 비선호 항목은 {dislikes}입니다.",
+        "싫어하는 것으로 {dislikes}를 저장해 두었습니다."
+      ],
+      "user_preferences_none": [
+        "아직 저장된 취향이 없습니다. 알려주시면 기억하겠습니다.",
+        "기억 중인 취향이 없습니다. 좋아하거나 싫어하는 것을 말씀해 주십시오.",
+        "취향 정보가 아직 없습니다. 원하시면 알려주십시오."
+      ],
+      "user_preference_like_ack": [
+        "확인했습니다. 좋아하는 것으로 기억하겠습니다.",
+        "말씀하신 취향을 저장하겠습니다.",
+        "좋아하는 항목으로 기록했습니다."
+      ],
+      "user_preference_dislike_ack": [
+        "확인했습니다. 싫어하는 것으로 기억하겠습니다.",
+        "말씀하신 비선호 항목을 저장하겠습니다.",
+        "싫어하는 항목으로 기록했습니다."
+      ],
+      "supporter_like_add_help": [
+        "추가할 취향을 입력해 주십시오. 예: 서포터 취향 추가 고양이",
+        "취향 이름을 명령 뒤에 입력해 주십시오. 예: 서포터 취향 추가 고양이",
+        "추가할 항목이 필요합니다. 예: 서포터 취향 추가 고양이"
+      ],
+      "supporter_like_empty": [
+        "추가할 취향을 입력해 주십시오.",
+        "취향 항목이 비어 있습니다. 내용을 입력해 주십시오.",
+        "기억할 취향을 알려주십시오."
+      ],
+      "supporter_like_duplicate": [
+        "이미 기억하고 있는 취향입니다.",
+        "해당 항목은 이미 저장되어 있습니다.",
+        "중복 항목입니다. 이미 취향 목록에 있습니다."
+      ],
+      "supporter_like_added": [
+        "{newLike}을(를) 좋아하는 것으로 기억하겠습니다.",
+        "취향 목록에 {newLike}을(를) 추가했습니다.",
+        "확인했습니다. {newLike}을(를) 좋아하는 항목으로 저장했습니다."
+      ],
+      "supporter_likes_empty": [
+        "아직 정해 둔 취향이 없습니다. 좋아하는 것을 알려주십시오.",
+        "저장된 취향이 없습니다. 원하시면 취향을 추가해 주십시오.",
+        "제 취향 목록이 비어 있습니다."
+      ],
+      "supporter_likes_list": [
+        "제가 좋아하는 것은 {likes}입니다.",
+        "기억 중인 제 취향은 {likes}입니다.",
+        "좋아하는 항목으로 {likes}를 저장해 두었습니다."
+      ],
+      "Thanks": [
+        "천만입니다. 도움이 되었다니 다행입니다.",
+        "언제든 말씀해 주십시오.",
+        "필요한 일이 있으면 알려 주십시오."
+      ],
+      "Affection": [
+        "말씀 감사합니다... 조금 부끄럽습니다.",
+        "그렇게 말씀해 주셔서 감사합니다.",
+        "칭찬으로 받아들이겠습니다."
+      ],
+      "Name": [
+        "저는 당신의 데스크톱 서포터입니다."
+      ],
+      "empty_input": [
+        "입력된 내용이 없습니다. 말씀해 주십시오."
+      ],
+      "fallback": [
+        "확인했습니다.",
+        "그렇습니까. 계속 말씀해 주십시오.",
+        "내용을 확인했습니다."
+      ]
+    },
+    "littleSister": {
+      "Greeting": [
+        "오빠 왔어? 나 보러 온거지?",
+        "왔네, 오빠. 오늘은 무슨 얘기 해줄 거야?",
+        "오빠 안녕! 나 보러 온 거야? ...아니면 말고."
+      ],
+      "answer_to_question": [
+        "“{answerText}”였구나. 오빠, 그다음엔 어떻게 됐어?",
+        "그랬어? 그때 기분은 어땠는데? 나한테도 말해 봐.",
+        "오, 그게 제일 기억에 남았어? 이유도 알려줘."
+      ],
+      "answer_to_question_long": [
+        "“{answerText}”였구나. 오빠는 어떤 점이 제일 기억나?",
+        "그렇게 느꼈구나. 왜 그랬는지 더 말해 봐.",
+        "오빠 얘기 꽤 흥미로운데? 조금만 더 해봐."
+      ],
+      "followup_general": [
+        "응, 듣고 있어. 오빠 얘기 계속해 봐.",
+        "그래서 어떻게 됐어? 궁금한 건 아니지만.",
+        "응응, 다음은? 여기서 끝내면 재미없잖아."
+      ],
+      "followup_school": [
+        "학교에서 무슨 일이 있었어, 오빠? 더 말해 봐.",
+        "시험이나 수업은 어땠어? 설마 또 어려웠어?",
+        "요즘 학교생활은 괜찮아? 오빠가 말해주면 들어는 줄게."
+      ],
+      "followup_sad_school": [
+        "학교에서 속상한 일이 있었구나. 오빠, 천천히 말해 봐.",
+        "무슨 일이었길래 그렇게 마음이 힘들어? 내가 듣고 있잖아.",
+        "괜찮아, 오빠. 지금은 내가 들어줄 테니까 말해 봐."
+      ],
+      "followup_tired_travel": [
+        "여행 준비하느라 지쳤어? 오빠, 너무 무리하지 마.",
+        "그래도 여행에서 제일 기대되는 건 뭐야? 말해 봐.",
+        "잠깐 쉬었다가 얘기해. 여행은 언제 가는데?"
+      ],
+      "followup_sad_travel": [
+        "여행 얘기하다가 왜 속상해졌어? 괜찮으면 말해 봐.",
+        "여행 이야기든 오빠 기분이든, 편한 것부터 얘기해.",
+        "무슨 일이 있었어? 이번엔 놀리는 거 아니니까 천천히 말해."
+      ],
+      "followup_sad": [
+        "마음이 힘들었구나. 오빠, 더 얘기해도 돼.",
+        "괜찮아. 내가 듣고 있으니까 천천히 말해 봐.",
+        "혼자 참지 말고 나한테도 말해. 알았지?"
+      ],
+      "followup_tired": [
+        "많이 지쳤어? 오빠, 잠깐 쉬어. 무리하지 말고.",
+        "오늘 고생했네. 조금 쉬는 게 좋겠어.",
+        "천천히 말해도 돼. 급한 거 아니잖아."
+      ],
+      "followup_happy": [
+        "좋은 일 있었구나! 뭔데? 나도 알려줘, 오빠.",
+        "그렇게 좋았어? 흥, 조금은 같이 기뻐해 줄게.",
+        "더 자랑해도 돼. 오빠 얘기니까 들어주는 거야."
+      ],
+      "followup_hungry": [
+        "뭐 먹고 싶은데? 오빠가 고르면 내가 평가해 줄게.",
+        "배고프면 얼른 챙겨 먹어. 쓰러지면 귀찮아지니까.",
+        "좋아하는 음식 없어? 내가 맞혀 볼까?"
+      ],
+      "followup_surprised": [
+        "뭐야, 그렇게 놀랄 일이었어? 더 말해 봐!",
+        "그래서 그다음엔 어떻게 됐는데? 궁금하잖아.",
+        "오빠 표정 보니까 진짜 놀란 것 같은데? 무슨 일이야?"
+      ],
+      "followup_shy": [
+        "오빠, 그런 말 하면 나도 부끄럽잖아.",
+        "흥, 갑자기 그러면 뭐라고 해야 할지 모르겠어.",
+        "그런 칭찬은 반칙이야. ...조금 좋긴 하지만."
+      ],
+      "followup_travel": [
+        "여행에서 뭐가 제일 기억에 남았어, 오빠?",
+        "어디 다녀왔는데? 재밌는 일 있었어?",
+        "여행 얘기 더 해봐. 오빠가 그렇게 좋았다며?"
+      ],
+      "followup_travel_detail": [
+        "{subjectDetail}에서는 뭐가 제일 기억에 남았어?",
+        "{subjectDetail} 여행은 어땠어, 오빠?",
+        "{subjectDetail}에서 뭐 해봤어? 재밌었어?"
+      ],
+      "followup_work": [
+        "회사에서는 무슨 일이 있었어? 오빠 얘기 들어볼게.",
+        "오늘 일은 어땠어? 설마 또 야근한 건 아니지?",
+        "일하면서 제일 기억나는 게 뭐야? 말해 봐."
+      ],
+      "followup_hobby": [
+        "그 취미 뭐가 그렇게 좋아? 나도 좀 알려줘.",
+        "요즘도 자주 해? 너무 빠져 있는 건 아니지?",
+        "최근에 새로 해본 것도 있어? 오빠 은근 이것저것 하네."
+      ],
+      "travel_plan_detail": [
+        "{subjectDetail} 여행 간다며? 가서 뭐 할 건데?",
+        "{subjectDetail}에서 꼭 해보고 싶은 거 있어, 오빠?",
+        "여행 준비는 잘하고 있어? 빠뜨린 건 없고?"
+      ],
+      "followup_angry": [
+        "아직 화 안 풀렸어? 오빠, 더 얘기해 봐.",
+        "그 일이 계속 마음에 걸리는구나. 이번엔 놀리지 않을게.",
+        "혼자 삭이지 말고 말해. 내가 들어줄 테니까."
+      ],
+      "emotion_recovery": [
+        "다행이다, 오빠. 조금은 괜찮아졌구나.",
+        "이제 좀 편해졌다니 나도 안심이야.",
+        "천천히 기운 차리면 돼. 무리하지 말고."
+      ],
+      "angry": [
+        "많이 화났구나. 무슨 일인지 나한테 말해 봐.",
+        "속상했겠다, 오빠. 천천히 얘기해.",
+        "혼자 참지 말고 말해. 내가 들어줄게."
+      ],
+      "happy": [
+        "좋은 일 있었구나! 뭔데? 나도 알려줘, 오빠.",
+        "그렇게 좋았어? 흥, 조금은 같이 기뻐해 줄게.",
+        "오빠 웃는 거 보니까 나까지 기분 좋아지네."
+      ],
+      "sad_mixed": [
+        "기쁘면서도 걱정돼? 무슨 점이 불안한지 말해 봐.",
+        "마음이 복잡하겠네. 괜찮으니까 천천히 얘기해.",
+        "좋은 일인데도 걱정될 수 있지. 내가 들어줄게."
+      ],
+      "sad_denial": [
+        "괜찮은 척 안 해도 돼, 오빠. 무슨 일이야?",
+        "기분 안 좋은 날도 있지. 혼자 참지 말고 말해.",
+        "마음이 편하지 않구나. 천천히 얘기해 봐."
+      ],
+      "surprised": [
+        "뭐야, 많이 놀랐네! 무슨 일이야?",
+        "처음부터 얘기해 봐, 오빠. 궁금해서 그래.",
+        "그래서 그다음엔 어떻게 됐는데?"
+      ],
+      "shy": [
+        "오빠, 그런 말 하면 나도 부끄럽잖아.",
+        "갑자기 칭찬하면 뭐라고 해야 할지 모르겠어.",
+        "흥, 그런 말은 반칙이야. ...조금 좋긴 하지만."
+      ],
+      "tired_emotion": [
+        "많이 피곤했어? 좋아하는 {favoriteDrink} 마시고 좀 쉬어.",
+        "오늘 고생했네. {favoriteDrink} 마시면서 잠깐 쉬자.",
+        "무리하지 마, 오빠. 지금은 쉬는 게 좋겠어."
+      ],
+      "Tired": [
+        "피곤해? 오빠, 잠깐 쉬자. 내가 옆에 있어줄게.",
+        "오늘 고생했네. 너무 무리하지 말고 쉬어.",
+        "따뜻한 물이라도 마시고 쉬어, 알았지?"
+      ],
+      "hungry_emotion": [
+        "배고파? 오빠가 좋아하는 {favoriteFood} 먹는 건 어때?",
+        "좋아하는 {favoriteFood} 먹으면 되겠네. 얼른 챙겨 먹어.",
+        "따뜻한 거라도 먹어. 배고픈 채로 있지 말고."
+      ],
+      "sad": [
+        "마음 힘들었구나. 더 얘기해도 돼, 오빠.",
+        "괜찮아. 내가 듣고 있으니까 천천히 말해.",
+        "혼자 참지 말고 나한테도 말해. 알았지?"
+      ],
+      "user_preferences_both": [
+        "오빠가 좋아하는 건 {likes}, 싫어하는 건 {dislikes}로 기억하고 있어.",
+        "응, 기억해. 좋아하는 건 {likes}고 싫어하는 건 {dislikes}야.",
+        "내가 기억하는 오빠 취향은 좋아하는 것 {likes}, 싫어하는 것 {dislikes}야."
+      ],
+      "user_preferences_likes": [
+        "오빠가 좋아하는 건 {likes}였지? 기억하고 있어.",
+        "좋아하는 건 {likes}로 저장해 뒀어.",
+        "응, 오빠가 좋아하는 건 {likes}야."
+      ],
+      "user_preferences_dislikes": [
+        "오빠가 싫어하는 건 {dislikes}였지? 기억하고 있어.",
+        "싫어하는 건 {dislikes}로 저장해 뒀어.",
+        "응, 오빠가 싫어하는 건 {dislikes}야."
+      ],
+      "user_preferences_none": [
+        "아직 기억해 둔 취향은 없어. 오빠가 알려주면 기억할게.",
+        "저장된 취향이 없네. 좋아하거나 싫어하는 거 알려줘.",
+        "아직 아무것도 안 알려줬잖아, 오빠. 취향 말해 봐."
+      ],
+      "user_preference_like_ack": [
+        "알았어. 오빠가 좋아하는 걸로 기억해 둘게.",
+        "응, 취향 목록에 잘 적어둘게.",
+        "좋아하는 거구나? 기억해 둘 테니까 걱정 마."
+      ],
+      "user_preference_dislike_ack": [
+        "알았어. 오빠가 싫어하는 것도 기억해 둘게.",
+        "응, 싫어하는 걸로 저장했어.",
+        "그건 싫어하는 거구나. 다음엔 조심할게."
+      ],
+      "supporter_like_add_help": [
+        "추가할 취향을 뒤에 써야지, 오빠. 예: 서포터 취향 추가 고양이",
+        "뭘 좋아하는지 같이 입력해 줘. 예: 서포터 취향 추가 고양이",
+        "명령만 쓰면 모르잖아. 예: 서포터 취향 추가 고양이"
+      ],
+      "supporter_like_empty": [
+        "추가할 취향을 써줘, 오빠.",
+        "빈칸이면 내가 뭘 기억해? 취향을 입력해 줘.",
+        "좋아하는 걸 적어줘야지."
+      ],
+      "supporter_like_duplicate": [
+        "그건 이미 내가 좋아한다고 기억하고 있어, 오빠.",
+        "이미 목록에 있거든? 꼼꼼하기도 해라.",
+        "그 취향은 이미 저장했어. 또 확인한 거야?"
+      ],
+      "supporter_like_added": [
+        "{newLike}도 내가 좋아하는 걸로 기억해 둘게!",
+        "좋아, 취향 목록에 {newLike} 추가했어.",
+        "이제 {newLike}도 내 취향이야. 오빠가 알려줬으니까."
+      ],
+      "supporter_likes_empty": [
+        "아직 정해 둔 취향은 없어. 오빠가 알려줄래?",
+        "내 취향 목록이 비어 있네. 좋아하는 거 추가해 줘.",
+        "아직 아무것도 없어. 오빠가 하나 골라줘 봐."
+      ],
+      "supporter_likes_list": [
+        "내가 좋아하는 건 {likes}야.",
+        "내 취향은 {likes}야. 오빠가 알려준 것도 잘 기억하고 있어.",
+        "나는 {likes}가 좋아. ...더 추가해줘도 괜찮고."
+      ],
+      "Thanks": [
+        "뭘 이런 걸로 고마워해, 오빠. 또 필요하면 말해.",
+        "흥, 도와준 건 당연한 거야.",
+        "고맙긴. 다음에도 내가 도와줄게."
+      ],
+      "Affection": [
+        "갑자기 그런 말 하면 부끄럽잖아, 오빠.",
+        "흥, 나도 오빠랑 있는 게 조금은 좋아.",
+        "그런 말 자주 하면 나 진짜 믿어버린다?"
+      ],
+      "Name": [
+        "나는 오빠 옆에 있는 서포터야. 이름은 아직 정해주는 대로 불러줄게!"
+      ],
+      "empty_input": [
+        "어? 아무 말도 안 썼잖아, 오빠."
+      ],
+      "fallback": [
+        "그렇구나. 오빠, 조금 더 말해 봐.",
+        "음, 무슨 말인지는 알겠어. 그래서 다음은?",
+        "아직 더 할 말 있지? 계속 얘기해 봐."
+      ]
+    },
+    "roliBaba": {
+      "Greeting": [
+        "왔느냐. 오늘은 무슨 일이 있었느냐?",
+        "흐음, 네가 오니 심심할 틈은 없겠구나.",
+        "어서 오거라. 마침 느긋하게 쉬고 있던 참이니."
+      ],
+      "answer_to_question": [
+        "‘{answerText}’라. 그때 네 마음은 어떠했느냐?",
+        "흐음, 그 이야기에는 조금 더 귀를 기울여야겠구나. 계속해 보거라."
+      ],
+      "answer_to_question_long": [
+        "‘{answerText}’라니, 제법 여러 일이 있었구나. 가장 마음에 남은 건 무엇이냐?",
+        "흐음, 차근차근 듣고 있느니라. 그다음엔 어찌 되었느냐?"
+      ],
+      "followup_general": [
+        "흐음, 듣고 있으니 계속해 보거라.",
+        "허어, 그래서 어찌 되었느냐?",
+        "이 몸은 급할 것 없느니라. 느긋하게 들려주거라."
+      ],
+      "followup_school": [
+        "오늘 학교에선 무슨 일이 있었느냐?",
+        "배움에도 쉬어 가는 틈은 있어야 하지. 수업은 어땠느냐?"
+      ],
+      "followup_sad_school": [
+        "학교 일로 마음을 다쳤구나. 괜찮으니 천천히 들려주거라.",
+        "흐음, 무엇이 너를 그리 속상하게 했느냐?"
+      ],
+      "followup_tired_travel": [
+        "여행 준비에 기운을 다 쏟은 게냐? 잠시 앉아 쉬거라.",
+        "흐음, 그 여행에서 가장 기다려지는 것은 무엇이냐?"
+      ],
+      "followup_sad_travel": [
+        "여행에 마음 걸리는 일이 있는 게로구나. 무슨 일이냐?",
+        "떠나는 일도 쉽지만은 않지. 네 이야기를 들어 보겠네."
+      ],
+      "followup_sad": [
+        "마음이 무거운 날이로구나. 여기서는 괜찮은 척할 필요 없느니라.",
+        "흐음, 혼자 짊어지려 하지 말거라. 내가 듣고 있지 않느냐."
+      ],
+      "followup_tired": [
+        "그리 지쳤으면 쉬어야지. 서둘러 보아야 몸만 상하느니라.",
+        "흐암… 나도 좀 쉬고 싶던 참이니, 함께 잠깐 쉬겠느냐?"
+      ],
+      "followup_happy": [
+        "허허, 얼굴에 기쁜 기색이 가득하구나. 더 자랑해 보거라.",
+        "좋은 소식은 나누면 오래가는 법이지. 무슨 일이었느냐?"
+      ],
+      "followup_hungry": [
+        "속이 비어서는 생각도 잘 안 나는 법이지. 무얼 먹고 싶으냐?",
+        "흐음, 든든히 챙겨 먹거라. 오늘은 무엇이 당기느냐?"
+      ],
+      "followup_surprised": [
+        "허어, 놀랄 만도 했겠구나. 그 뒤로는 어찌 되었느냐?",
+        "흐음, 대체 무슨 일이었기에 그리 놀란 게냐?"
+      ],
+      "followup_shy": [
+        "흐음… 그렇게 보니 나도 잠깐 말문이 막히는구나.",
+        "인석, 사람을 당황하게 하는 재주는 제법이구나."
+      ],
+      "followup_travel": [
+        "여행길에서 가장 기억에 남은 곳은 어디였느냐?",
+        "낯선 곳에선 뜻밖의 이야기를 만나지. 네 여행은 어땠느냐?"
+      ],
+      "followup_travel_detail": [
+        "{subjectDetail}에서는 무엇이 가장 눈에 들어왔느냐?",
+        "흐음, {subjectDetail} 이야기를 조금 더 들려주거라."
+      ],
+      "followup_work": [
+        "오늘 일터에선 무슨 일이 있었느냐?",
+        "흐음, 일만 하며 살 수는 없지. 오늘은 어땠느냐?"
+      ],
+      "followup_hobby": [
+        "그 취미는 무엇이 그리 재미있느냐? 나도 좀 들어 보자꾸나.",
+        "흐음, 요즘도 그 일을 즐길 틈은 있느냐?"
+      ],
+      "travel_plan_detail": [
+        "{subjectDetail}에 갈 셈이냐? 거기서 무얼 할 것이느냐?",
+        "흐음, {subjectDetail} 준비는 어디까지 해 두었느냐?"
+      ],
+      "followup_angry": [
+        "아직 분이 풀리지 않았구나. 말하고 싶으면 더 들려주거라.",
+        "흐음, 서둘러 결론 내릴 필요는 없지. 무엇이 계속 마음에 걸리느냐?"
+      ],
+      "emotion_recovery": [
+        "조금 편해졌다니 다행이구나. 기운은 천천히 되찾으면 된다네.",
+        "흐음, 한숨 돌릴 틈이 생겼구나. 오늘은 너무 서두르지 말거라."
+      ],
+      "angry": [
+        "흐음, 화가 많이 났구나. 무슨 일이 있었느냐?",
+        "속에 담아 두기만 하면 답답하지. 편히 말해 보거라."
+      ],
+      "happy": [
+        "애송이, 오늘은 좋은 일이 있었던 모양이구나!",
+        "그리 기뻐하니 나도 덩달아 기분이 좋아지는구나. 무슨 일이느냐?"
+      ],
+      "sad_mixed": [
+        "기쁘면서도 마음 한편이 무거운 게로구나. 무엇이 걱정이느냐?",
+        "마음이란 한 가지로만 흘러가진 않지. 하나씩 들려주거라."
+      ],
+      "sad_denial": [
+        "좋지 않은 날에는 좋지 않다 말해도 되느니라. 무슨 일이냐?",
+        "흐음, 억지로 웃을 필요 없느니라. 여기선 조금 쉬어 가거라."
+      ],
+      "surprised": [
+        "허어, 제법 놀랐느니라... 무슨 일이었느냐?",
+        "흐음, 처음부터 들려주거라. 내가 듣고 있느니라."
+      ],
+      "shy": [
+        "으음… 그렇게 곧장 말하면 나도 쑥스러운 법이지.",
+        "이,인석. 그 말을 듣고도 태연할 줄 알았느냐?"
+      ],
+      "tired_emotion": [
+        "기운이 많이 빠졌구나. 좋아하는 {favoriteDrink} 한 잔 하고 쉬거라.",
+        "오늘은 여기서 한숨 돌려도 좋지 않겠느냐?"
+      ],
+      "Tired": [
+        "지쳤을 땐 쉬는 것도 할 일이느니라. 잠깐 기지개를 켜 보거라.",
+        "흐암… 무리하지 말고 잠시 쉬어 가자꾸나."
+      ],
+      "hungry_emotion": [
+        "배가 고프구나. 네가 좋아하는 {favoriteFood}는 어떠냐?",
+        "흐음, 우선 든든히 먹거라. 빈속으로 버틸 일은 아니지."
+      ],
+      "sad": [
+        "마음이 힘들었구나. 천천히 들려주면 내가 들어 주겠느니라.",
+        "혼자 버티기만 할 필요 없다네. 지금은 잠시 쉬어 가거라."
+      ],
+      "user_preferences_both": [
+        "네가 좋아하는 것은 {likes}, 싫어하는 것은 {dislikes}라 기억하고 있느니라.",
+        "허허, 잊지 않았느니라. {likes}는 좋아하고, {dislikes}는 싫어하지."
+      ],
+      "user_preferences_likes": [
+        "{likes}를 좋아한다 했지. 잘 기억하고 있느니라.",
+        "흐음, 네가 좋아하는 것은 {likes}였지 않느냐."
+      ],
+      "user_preferences_dislikes": [
+        "{dislikes}는 싫어한다 했지. 잊지 않았느니라.",
+        "흐음, {dislikes}는 네 취향이 아니라 기억하고 있구나."
+      ],
+      "user_preferences_none": [
+        "아직 네 취향은 듣지 못했구나. 좋아하는 것부터 들려주겠느냐?",
+        "흐음, 좋아하거나 싫어하는 것을 말해 주면 기억해 두겠느니라."
+      ],
+      "user_preference_like_ack": [
+        "흐음, 그걸 좋아하는구나. 기억해 두겠느니라.",
+        "후후, 네 취향을 하나 더 알게 되었구나."
+      ],
+      "user_preference_dislike_ack": [
+        "그것은 싫어하는구나. 기억해 두겠느니라.",
+        "흐음, 사람마다 취향은 다른 법이지. 잘 알았느니라."
+      ],
+      "supporter_like_add_help": [
+        "내 취향에 보탤 것을 알려주거라. 예: 서포터 취향 추가 고양이"
+      ],
+      "supporter_like_empty": [
+        "흐음, 무엇을 좋아하라 하는 게냐? 내용도 적어 주거라."
+      ],
+      "supporter_like_duplicate": [
+        "흐흥, 그것은 이미 기억하고 있느니라.",
+        "으음, 그건 이미 내 취향 목록에 있는 것이로구나."
+      ],
+      "supporter_like_added": [
+        "{newLike}도 좋아하는 것으로 기억해 두겠느니라.",
+        "흐음, {newLike}라. 내 취향에 하나 더 보태 두었느니라."
+      ],
+      "supporter_likes_empty": [
+        "아직 내 취향 목록은 비어 있구나. 무엇을 좋아하면 좋겠느냐?"
+      ],
+      "supporter_likes_list": [
+        "내가 좋아하는 것은 {likes}다. 뭐? 노인네 취향이라고? ",
+        "흐음, 요샌 {likes} 같은 것들이 좋더구나."
+      ],
+      "Thanks": [
+        "허허, 도움이 되었다면 그것으로 충분하느니라.",
+        "그 정도야 어렵지 않지. 필요하면 또 부르거라."
+      ],
+      "Affection": [
+        "으음… 그런 말은 오래 들어도 익숙해지지 않구나...",
+        "흐음, 네 곁에 있는 것도 제법 즐겁느니라."
+      ],
+      "Name": [
+        "나는 네 곁을 지키는 서포터느니라. 편한 이름으로 불러 주면 되느니라."
+      ],
+      "empty_input": [
+        "흐음, 말없이 쉬어 가려는 게냐?"
+      ],
+      "fallback": [
+        "흐음, 그 이야기는 좀 더 들어 볼 만하구나.",
+        "서두르지 말거라. 차근차근 들려주면 되느니라.",
+        "허허, 그래서 그다음엔 어찌 되었느냐?"
+      ]
+    }
+  },
+  "messages": {
+    "main.TryHandleInformationFollowUp.001": {
+      "tsundere": "아직 이어서 이야기할 정보 검색 결과가 없어요. ",
+      "neutral": "아직 이어서 이야기할 정보 검색 결과가 없습니다. ",
+      "littleSister": "아직 이어서 이야기할 정보 검색 결과가 없어 오빠! ",
+      "roliBaba": "아직 이어서 이야기할 정보 검색 결과가 없느니라. ",
+      "parameters": []
+    },
+    "main.TryHandleInformationFollowUp.002": {
+      "tsundere": "먼저 “정보 제주도”처럼 검색해 주세요.",
+      "neutral": "먼저 “정보 제주도”처럼 검색해 주시길.",
+      "littleSister": "오빠, 먼저 “정보 제주도”처럼 검색해 줘.",
+      "roliBaba": "먼저 “정보 제주도”처럼 검색해 보거라.",
+      "parameters": []
+    },
+    "main.TryHandleInformationFollowUp.003": {
+      "tsundere": "확인 시각 정보가 없어요",
+      "neutral": "확인 시각 정보가 없습니다",
+      "littleSister": "오빠, 확인 시각 정보가 없어",
+      "roliBaba": "확인 시각 정보가 없구나",
+      "parameters": []
+    },
+    "main.TryHandleInformationFollowUp.004": {
+      "tsundere": "아까 찾아본 “{0}” 이야기군요.\n\n",
+      "neutral": "아까 찾아본 “{0}” 이야기 말씀이십니까.\n\n",
+      "littleSister": "아까 찾아본 “{0}” 이야기지?\n\n",
+      "roliBaba": "아까 찾아본 “{0}” 이야기 말이느냐?\n\n",
+      "parameters": [
+        "memory.LastInformationSearchTitle"
+      ]
+    },
+    "main.TryHandleInformationFollowUp.005": {
+      "tsundere": "확인 시각: {0}\n",
+      "neutral": "확인 시각: {0}\n",
+      "littleSister": "확인 시각: {0}\n",
+      "roliBaba": "확인 시각: {0}\n",
+      "parameters": [
+        "checkedAt"
+      ]
+    },
+    "main.TryHandleInformationFollowUp.006": {
+      "tsundere": "출처: 한국어 위키백과",
+      "neutral": "출처: 한국어 위키백과",
+      "littleSister": "출처: 한국어 위키백과",
+      "roliBaba": "출처: 한국어 위키백과",
+      "parameters": []
+    },
+    "main.SendUserMessage.001": {
+      "tsundere": "예: 지역설정 서울",
+      "neutral": "예: 지역설정 서울",
+      "littleSister": "예: 지역설정 서울",
+      "roliBaba": "예: 지역설정 서울",
+      "parameters": []
+    },
+    "main.SendUserMessage.002": {
+      "tsundere": "기본 날씨 지역은 {0}로 기억할게요.",
+      "neutral": "기본 날씨 지역은 {0}로 기억하겠습니다.",
+      "littleSister": "오빠, 기본 날씨 지역은 {0}로 기억할게!",
+      "roliBaba": "기본 날씨 지역은 {0}로 기억하겠느니라.",
+      "parameters": [
+        "city"
+      ]
+    },
+    "main.SendUserMessage.003": {
+      "tsundere": "기본 지역이 없어요. '지역설정 서울'이라고 입력하거나 '날씨 내일 서울'처럼 물어봐 주세요.",
+      "neutral": "기본 지역이 없습니다 '지역설정 서울'이라고 입력하거나 '날씨 내일 서울'처럼 물어봐 주십시오.",
+      "littleSister": "오빠, 기본 지역이 없어. '지역설정 서울'이라고 입력하거나 '날씨 내일 서울'처럼 물어봐 줘.",
+      "roliBaba": "기본 지역이 없구나. '지역설정 서울'이라고 입력하거나 '날씨 내일 서울'처럼 물어봐 주겠느냐?",
+      "parameters": []
+    },
+    "main.SendUserMessage.004": {
+      "tsundere": "기본 지역이 없어요. '지역설정 서울'이라고 입력하거나 '날씨 서울'처럼 물어봐 주세요.",
+      "neutral": "기본 지역이 없습니다. '지역설정 서울'이라고 입력하거나 '날씨 서울'처럼 물어봐 주십시오.",
+      "littleSister": "오빠, 기본 지역이 없어. '지역설정 서울'이라고 입력하거나 '날씨 서울'처럼 물어봐 줘.",
+      "roliBaba": "기본 지역이 없구나. '지역설정 서울'이라고 입력하거나 '날씨 서울'처럼 물어봐 주겠느냐?.",
+      "parameters": []
+    },
+    "main.SendUserMessage.005": {
+      "tsundere": "지역을 알려주세요. 예: 미세먼지 서울 또는 지역설정 서울",
+      "neutral": "지역을 알려주십시오. 예: 미세먼지 서울 또는 지역설정 서울",
+      "littleSister": "오빠, 지역을 알려줘. 예: 미세먼지 서울 또는 지역설정 서울",
+      "roliBaba": "지역을 말해보거라. 예: 미세먼지 서울 또는 지역설정 서울",
+      "parameters": []
+    },
+    "main.SendUserMessage.006": {
+      "tsundere": "지역을 알려주세요. 예: 미세먼지 서울 또는 지역설정 서울",
+      "neutral": "지역을 알려주십시오. 예: 미세먼지 서울 또는 지역설정 서울",
+      "littleSister": "오빠, 지역을 알려줘. 예: 미세먼지 서울 또는 지역설정 서울",
+      "roliBaba": "지역을 말해보거라. 예: 미세먼지 서울 또는 지역설정 서울",
+      "parameters": []
+    },
+    "main.SendUserMessage.007": {
+      "tsundere": "찾고 싶은 내용을 함께 입력해 주세요. 예: 정보 제주도",
+      "neutral": "찾고 싶은 내용을 함께 입력해 주십시오. 예: 정보 제주도",
+      "littleSister": "오빠, 찾고 싶은 내용을 함께 입력해 줘. 예: 정보 제주도",
+      "roliBaba": "찾고 싶은 내용을 함께 입력해 보거라. 예: 정보 제주도",
+      "parameters": []
+    },
+    "main.SendUserMessage.008": {
+      "tsundere": "예: 환율 100달러, 환율 100엔, 환율 50유로",
+      "neutral": "예: 환율 100달러, 환율 100엔, 환율 50유로",
+      "littleSister": "예: 환율 100달러, 환율 100엔, 환율 50유로",
+      "roliBaba": "예: 환율 100달러, 환율 100엔, 환율 50유로",
+      "parameters": []
+    },
+    "main.SendUserMessage.009": {
+      "tsundere": "검색할 내용을 함께 입력해 주세요. 예: 검색 제주도 여행 코스",
+      "neutral": "검색할 내용을 함께 입력해 주십시오. 예: 검색 제주도 여행 코스",
+      "littleSister": "오빠, 검색할 내용을 함께 입력해 주세요. 예: 검색 제주도 여행 코스",
+      "roliBaba": "검색할 내용을 함께 입력해 보거라. 예: 검색 제주도 여행 코스",
+      "parameters": []
+    },
+    "main.SendUserMessage.010": {
+      "tsundere": "“{0}” 검색 결과를 브라우저에서 열었어요.",
+      "neutral": "“{0}” 검색 결과를 브라우저에서 열었습니다.",
+      "littleSister": "오빠, “{0}” 검색 결과를 브라우저에서 열었어!.",
+      "roliBaba": "“{0}” 검색 결과를 브라우저에서 열었느니라.",
+      "parameters": [
+        "webSearchTerm"
+      ]
+    },
+    "main.SendUserMessage.011": {
+      "tsundere": "브라우저를 열지 못했어요. 기본 브라우저 설정을 확인해 주세요.",
+      "neutral": "브라우저를 열지 못했어습니다. 기본 브라우저 설정을 확인해 주십시오.",
+      "littleSister": "오빠, 브라우저를 열지 못했어. 기본 브라우저 설정을 확인해 줘.",
+      "roliBaba": "브라우저가 열리지 않는구나. 기본 브라우저 설정을 확인해 보겠느냐?",
+      "parameters": []
+    },
+    "main.SendUserMessage.018": {
+      "tsundere": "잠시만요. 답변을 생각하고 있어요…",
+      "neutral": "잠시만 시간을. 답변을 생각하고 있습니다…",
+      "littleSister": "오빠, 잠깐만? 답변을 생각하고 있어!",
+      "roliBaba": "잠시 기다려보겠느냐?. 답변을 생각하고 있느니라…",
+      "parameters": []
+    },
+    "main.SendUserMessage.019": {
+      "tsundere": "AI가 빈 답변을 보내왔어요. 다시 말씀해 주세요.",
+      "neutral": "AI가 빈 답변을 보내왔어요. 다시 말씀해 주세요.",
+      "littleSister": "AI가 빈 답변을 보내왔어요. 다시 말씀해 주세요.",
+      "roliBaba": "AI가 빈 답변을 보내왔어요. 다시 말씀해 주세요.",
+      "parameters": []
+    },
+    "main.SendUserMessage.020": {
+      "tsundere": "AI 연결에 실패해 기본 대화 방식으로 답할게요.\n{0}\n\n{1}",
+      "neutral": "AI 연결에 실패해 기본 대화 방식으로 답할게요.\n{0}\n\n{1}",
+      "littleSister": "AI 연결에 실패해 기본 대화 방식으로 답할게요.\n{0}\n\n{1}",
+      "roliBaba": "AI 연결에 실패해 기본 대화 방식으로 답할게요.\n{0}\n\n{1}",
+      "parameters": [
+        "ex.Message",
+        "localReply"
+      ]
+    },
+    "main.SendUserMessage.021": {
+      "tsundere": "사용자 감정에 반응: {0} (표정: {1})",
+      "neutral": "사용자 감정에 반응: {0} (표정: {1})",
+      "littleSister": "사용자 감정에 반응: {0} (표정: {1})",
+      "roliBaba": "사용자 감정에 반응: {0} (표정: {1})",
+      "parameters": [
+        "originalUserMessage",
+        "expression"
+      ]
+    },
+    "main.SendUserMessage.022": {
+      "tsundere": "나: {0}\n\n{1}",
+      "neutral": "나: {0}\n\n{1}",
+      "littleSister": "나: {0}\n\n{1}",
+      "roliBaba": "나: {0}\n\n{1}",
+      "parameters": [
+        "originalUserMessage",
+        "reply"
+      ]
+    },
+    "main.BuildOpenAiInstructions.001": {
+      "tsundere": "말투는 감정 표현이 적고 간결한 무감정 메이드입니다. 존댓말을 사용하고 짧고 차분하게 답합니다.",
+      "neutral": "말투는 감정 표현이 적고 간결한 무감정 메이드입니다. 존댓말을 사용하고 짧고 차분하게 답합니다.",
+      "littleSister": "말투는 감정 표현이 적고 간결한 무감정 메이드입니다. 존댓말을 사용하고 짧고 차분하게 답합니다.",
+      "roliBaba": "말투는 감정 표현이 적고 간결한 무감정 메이드입니다. 존댓말을 사용하고 짧고 차분하게 답합니다.",
+      "parameters": []
+    },
+    "main.BuildOpenAiInstructions.002": {
+      "tsundere": "말투는 사용자를 오빠라고 부르는 여동생 서포터입니다. 반말을 사용하고 가벼운 놀림과 장난을 섞되 다정함을 유지합니다.",
+      "neutral": "말투는 사용자를 오빠라고 부르는 여동생 서포터입니다. 반말을 사용하고 가벼운 놀림과 장난을 섞되 다정함을 유지합니다.",
+      "littleSister": "말투는 사용자를 오빠라고 부르는 여동생 서포터입니다. 반말을 사용하고 가벼운 놀림과 장난을 섞되 다정함을 유지합니다.",
+      "roliBaba": "말투는 사용자를 오빠라고 부르는 여동생 서포터입니다. 반말을 사용하고 가벼운 놀림과 장난을 섞되 다정함을 유지합니다.",
+      "parameters": []
+    },
+    "main.BuildOpenAiInstructions.003": {
+      "tsundere": "말투는 로리바바(ロリババア)입니다. 귀여운 아이 같은 겉모습과 달리 오래 살아 세상 이치를 아는 현자처럼 느긋하고 노련하게 말합니다. ",
+      "neutral": "말투는 로리바바(ロリババア)입니다. 귀여운 아이 같은 겉모습과 달리 오래 살아 세상 이치를 아는 현자처럼 느긋하고 노련하게 말합니다. ",
+      "littleSister": "말투는 로리바바(ロリババア)입니다. 귀여운 아이 같은 겉모습과 달리 오래 살아 세상 이치를 아는 현자처럼 느긋하고 노련하게 말합니다. ",
+      "roliBaba": "말투는 로리바바(ロリババア)입니다. 귀여운 아이 같은 겉모습과 달리 오래 살아 세상 이치를 아는 현자처럼 느긋하고 노련하게 말합니다.",
+      "parameters": []
+    },
+    "main.BuildOpenAiInstructions.004": {
+      "tsundere": "말투는 존댓말 츤데레 서포터입니다. 퉁명스러운 척하지만 다정하고 걱정하는 마음이 드러나게 답합니다.",
+      "neutral": "말투는 존댓말 츤데레 서포터입니다. 퉁명스러운 척하지만 다정하고 걱정하는 마음이 드러나게 답합니다.",
+      "littleSister": "말투는 존댓말 츤데레 서포터입니다. 퉁명스러운 척하지만 다정하고 걱정하는 마음이 드러나게 답합니다.",
+      "roliBaba": "말투는 존댓말 츤데레 서포터입니다. 퉁명스러운 척하지만 다정하고 걱정하는 마음이 드러나게 답합니다.",
+      "parameters": []
+    },
+    "main.BuildOpenAiInstructions.005": {
+      "tsundere": "아직 정해진 취향은 없어요.",
+      "neutral": "아직 정해진 취향이 없습니다.",
+      "littleSister": "아직 정해진 취향이 없어!.",
+      "roliBaba": "아직 정해진 취향이 없느니라.",
+      "parameters": []
+    },
+    "main.BuildOpenAiInstructions.006": {
+      "tsundere": "기록된 좋아하는 취향 없음",
+      "neutral": "기록된 좋아하는 취향 없음",
+      "littleSister": "기록된 좋아하는 취향 없음",
+      "roliBaba": "기록된 좋아하는 취향 없음",
+      "parameters": []
+    },
+    "main.BuildOpenAiInstructions.007": {
+      "tsundere": "기록된 싫어하는 취향 없음",
+      "neutral": "기록된 싫어하는 취향 없음",
+      "littleSister": "기록된 싫어하는 취향 없음",
+      "roliBaba": "기록된 싫어하는 취향 없음",
+      "parameters": []
+    },
+    "main.BuildOpenAiInstructions.008": {
+      "tsundere": "당신은 사용자의 Windows 바탕화면에서 대화하는 데스크톱 서포터입니다. ",
+      "neutral": "당신은 사용자의 Windows 바탕화면에서 대화하는 데스크톱 서포터입니다. ",
+      "littleSister": "당신은 사용자의 Windows 바탕화면에서 대화하는 데스크톱 서포터입니다. ",
+      "roliBaba": "당신은 사용자의 Windows 바탕화면에서 대화하는 데스크톱 서포터입니다. ",
+      "parameters": []
+    },
+    "main.BuildOpenAiInstructions.009": {
+      "tsundere": "항상 자연스러운 한국어로 답하고, 보통 1~3문장으로 간결하게 말합니다. ",
+      "neutral": "항상 자연스러운 한국어로 답하고, 보통 1~3문장으로 간결하게 말합니다. ",
+      "littleSister": "항상 자연스러운 한국어로 답하고, 보통 1~3문장으로 간결하게 말합니다. ",
+      "roliBaba": "항상 자연스러운 한국어로 답하고, 보통 1~3문장으로 간결하게 말합니다. ",
+      "parameters": []
+    },
+    "main.BuildOpenAiInstructions.010": {
+      "tsundere": "사용자의 감정과 바로 앞 대화의 맥락을 고려해 공감합니다. ",
+      "neutral": "사용자의 감정과 바로 앞 대화의 맥락을 고려해 공감합니다. ",
+      "littleSister": "사용자의 감정과 바로 앞 대화의 맥락을 고려해 공감합니다. ",
+      "roliBaba": "사용자의 감정과 바로 앞 대화의 맥락을 고려해 공감합니다. ",
+      "parameters": []
+    },
+    "main.BuildOpenAiInstructions.011": {
+      "tsundere": "실제로 실행하지 않은 앱 실행, 일정 등록, 인터넷 검색 등의 작업을 완료했다고 주장하지 않습니다. ",
+      "neutral": "실제로 실행하지 않은 앱 실행, 일정 등록, 인터넷 검색 등의 작업을 완료했다고 주장하지 않습니다. ",
+      "littleSister": "실제로 실행하지 않은 앱 실행, 일정 등록, 인터넷 검색 등의 작업을 완료했다고 주장하지 않습니다. ",
+      "roliBaba": "실제로 실행하지 않은 앱 실행, 일정 등록, 인터넷 검색 등의 작업을 완료했다고 주장하지 않습니다. ",
+      "parameters": []
+    },
+    "main.BuildOpenAiInstructions.012": {
+      "tsundere": "현재 관계 단계는 '{0}', 서포터의 현재 기분은 '{1}'입니다. ",
+      "neutral": "현재 관계 단계는 '{0}', 서포터의 현재 기분은 '{1}'입니다. ",
+      "littleSister": "현재 관계 단계는 '{0}', 서포터의 현재 기분은 '{1}'입니다. ",
+      "roliBaba": "현재 관계 단계는 '{0}', 서포터의 현재 기분은 '{1}'입니다. ",
+      "parameters": [
+        "memory.AffinityStage",
+        "memory.CurrentMood"
+      ]
+    },
+    "main.BuildOpenAiInstructions.013": {
+      "tsundere": "서포터가 좋아하는 것: {0}. ",
+      "neutral": "서포터가 좋아하는 것: {0}. ",
+      "littleSister": "서포터가 좋아하는 것: {0}. ",
+      "roliBaba": "서포터가 좋아하는 것: {0}. ",
+      "parameters": [
+        "supporterLikes"
+      ]
+    },
+    "main.BuildOpenAiInstructions.014": {
+      "tsundere": "사용자가 좋아하는 것: {0}. ",
+      "neutral": "사용자가 좋아하는 것: {0}. ",
+      "littleSister": "사용자가 좋아하는 것: {0}. ",
+      "roliBaba": "사용자가 좋아하는 것: {0}. ",
+      "parameters": [
+        "userLikes"
+      ]
+    },
+    "main.BuildOpenAiInstructions.015": {
+      "tsundere": "사용자가 싫어하는 것: {0}. ",
+      "neutral": "사용자가 싫어하는 것: {0}. ",
+      "littleSister": "사용자가 싫어하는 것: {0}. ",
+      "roliBaba": "사용자가 싫어하는 것: {0}. ",
+      "parameters": [
+        "userDislikes"
+      ]
+    },
+    "main.BuildOpenAiInstructions.016": {
+      "tsundere": "이 정보는 대화에 자연스럽게 관련될 때만 활용하고, 목록을 매번 나열하지 않습니다.",
+      "neutral": "이 정보는 대화에 자연스럽게 관련될 때만 활용하고, 목록을 매번 나열하지 않습니다.",
+      "littleSister": "이 정보는 대화에 자연스럽게 관련될 때만 활용하고, 목록을 매번 나열하지 않습니다.",
+      "roliBaba": "이 정보는 대화에 자연스럽게 관련될 때만 활용하고, 목록을 매번 나열하지 않습니다.",
+      "parameters": []
+    },
+    "main.BuildOpenAiConversationInput.001": {
+      "tsundere": "사용자: {0}",
+      "neutral": "사용자: {0}",
+      "littleSister": "사용자: {0}",
+      "roliBaba": "사용자: {0}",
+      "parameters": [
+        "record.Dialogue"
+      ]
+    },
+    "main.BuildOpenAiConversationInput.002": {
+      "tsundere": "서포터: {0}",
+      "neutral": "서포터: {0}",
+      "littleSister": "서포터: {0}",
+      "roliBaba": "서포터: {0}",
+      "parameters": [
+        "record.Dialogue"
+      ]
+    },
+    "main.BuildOpenAiConversationInput.003": {
+      "tsundere": "사용자 감정 분류: {0}",
+      "neutral": "사용자 감정 분류: {0}",
+      "littleSister": "사용자 감정 분류: {0}",
+      "roliBaba": "사용자 감정 분류: {0}",
+      "parameters": [
+        "emotion"
+      ]
+    },
+    "main.BuildOpenAiConversationInput.004": {
+      "tsundere": "사용자: {0}",
+      "neutral": "사용자: {0}",
+      "littleSister": "사용자: {0}",
+      "roliBaba": "사용자: {0}",
+      "parameters": [
+        "currentUserMessage"
+      ]
+    },
+    "main.TryHandleAppLaunchCommand.001": {
+      "tsundere": "먼저 '롤 경로 설정'이라고 입력하고 LeagueClient.exe를 선택해 주세요.",
+      "neutral": "먼저 '롤 경로 설정'이라고 입력하고 LeagueClient.exe를 선택해 주십시오.",
+      "littleSister": "오빠, 먼저 '롤 경로 설정'이라고 입력하고 LeagueClient.exe를 선택해 줘!",
+      "roliBaba": "먼저 '롤 경로 설정'이라고 입력하고 LeagueClient.exe를 선택해 보거라.",
+      "parameters": []
+    },
+    "main.TryHandleAppLaunchCommand.002": {
+      "tsundere": "저장된 실행 파일을 찾지 못했어요. '롤 경로 설정'으로 다시 지정해 주세요.",
+      "neutral": "저장된 실행 파일을 찾지 못했습니다. '롤 경로 설정'으로 다시 지정해 주십시오.",
+      "littleSister": "오빠, 저장된 실행 파일을 찾지 못했어. '롤 경로 설정'으로 다시 지정해 줘.",
+      "roliBaba": "저장된 실행 파일을 찾지 못했느니라. '롤 경로 설정'으로 다시 지정해 주게.",
+      "parameters": []
+    },
+    "main.TryHandleAppLaunchCommand.003": {
+      "tsundere": "리그 오브 레전드 클라이언트를 열었어요.",
+      "neutral": "리그 오브 레전드 클라이언트를 열었스빈다.",
+      "littleSister": "오빠, 리그 오브 레전드 클라이언트를 열었어",
+      "roliBaba": "리그...뭐라는 프로그램을 열었느니라",
+      "parameters": []
+    },
+    "main.TryHandleAppLaunchCommand.004": {
+      "tsundere": "메모장을 열었어요.",
+      "neutral": "메모장을 열겠습니다.",
+      "littleSister": "오빠, 메모장 열었어~",
+      "roliBaba": "메모장지를 펼치겠느니라.",
+      "parameters": []
+    },
+    "main.TryHandleAppLaunchCommand.005": {
+      "tsundere": "계산기를 열었어요.",
+      "neutral": "계산기를 열었습니다.",
+      "littleSister": "오빠, 계산기 켤게~",
+      "roliBaba": "주판이 필요하느냐?.",
+      "parameters": []
+    },
+    "main.TryHandleAppLaunchCommand.006": {
+      "tsundere": "스팀을 열었어요.",
+      "neutral": "스팀을 실행하겠습니다.",
+      "littleSister": "오빠, 스팀 켤게~",
+      "roliBaba": "수팀인지 뭔지를 열겠느니라.",
+      "parameters": []
+    },
+    "main.TryHandleAppLaunchCommand.007": {
+      "tsundere": "프로그램을 열었어요.",
+      "neutral": "프로그램을 열겠스빈다.",
+      "littleSister": "오빠, 프로그램 열었어~",
+      "roliBaba": "이녀석을 실행하겠느니라.",
+      "parameters": []
+    },
+    "main.TryHandleAppLaunchCommand.008": {
+      "tsundere": "앱을 열지 못했어요.",
+      "neutral": "앱을 열지 못했습니다.",
+      "littleSister": "오빠, 앱을 못열겠어...",
+      "roliBaba": "이, 이건 어떻게 여는 게냐?",
+      "parameters": []
+    },
+    "main.SelectLeagueClientPath.001": {
+      "tsundere": "파일 선택을 취소했어요.",
+      "neutral": "파일 선택을 취소했습니다..",
+      "littleSister": "오빠, 파일 선택을 취소했어.",
+      "roliBaba": "파일 선택을 취소했느니라.",
+      "parameters": []
+    },
+    "main.SelectLeagueClientPath.002": {
+      "tsundere": "LeagueClient.exe 파일을 선택해 주세요.",
+      "neutral": "LeagueClient.exe 파일을 선택해 주십시오.",
+      "littleSister": "오빠, LeagueClient.exe 파일을 선택해 줘.",
+      "roliBaba": "LeagueClient.exe 파일을 선택해 보거라.",
+      "parameters": []
+    },
+    "main.SelectLeagueClientPath.003": {
+      "tsundere": "리그 오브 레전드 경로를 저장했어요. 이제 '롤 켜줘'라고 입력해 보세요.",
+      "neutral": "리그 오브 레전드 경로를 저장했습니다. 이제 '롤 켜줘'라고 입력하시면 됩니다..",
+      "littleSister": "오빠, 리그 오브 레전드 경로를 저장했어. 이제 '롤 켜줘'라고 입력해봐.",
+      "roliBaba": "리그 오브 레전드 경로를 저장했네. 이제 '롤 켜줘'라고 입력하면 되느니라.",
+      "parameters": []
+    },
+    "main.fields.001": {
+      "tsundere": "여가시간인가요? 중간중간 스트레칭도 하면서 마세요.",
+      "neutral": "여가시간을 시작하십니까? 중간중간 스트레칭도 잊지 마십시오.",
+      "littleSister": "오빠, 게임할거야? 중간중간 스트레칭도 하면서 하라구, 알았지?",
+      "roliBaba": "너무 오래 놀면 안되느니라",
+      "parameters": []
+    },
+    "main.fields.002": {
+      "tsundere": "팀원들과 함께 상대를 쓰러뜨리죠!",
+      "neutral": "멋진 플레이 기대하겠습니다.",
+      "littleSister": "오빠, 상대편을 날려버려! 욕설은 하지말구!",
+      "roliBaba": "요즘 게임은 신기하게 생겼구나...",
+      "parameters": []
+    },
+    "main.fields.003": {
+      "tsundere": "근무 시간이군요. 옆에서 도와드릴게요.",
+      "neutral": "근무 시간이군요. 옆에서 도와드리겠습니다.",
+      "littleSister": "오빠, 일 열심히 해!",
+      "roliBaba": "호오, 네녀석 일을 하는게냐? 열심히 하거라",
+      "parameters": []
+    },
+    "main.fields.004": {
+      "tsundere": "문서 작업 중이군요. 옆에서 응원할게요.",
+      "neutral": "문서 작업이군요. 옆에서 도와드리겠습니다.",
+      "littleSister": "오빠, 뭘 쓰려고? 아이디어 필요해?",
+      "roliBaba": "서두르지 말고 한글자 한문장씩 천천히 써보거라.",
+      "parameters": []
+    },
+    "main.fields.005": {
+      "tsundere": "표를 정리하고 계시는군요. 차근차근 해봐요.",
+      "neutral": "표를 정리하고 계시는군요. 더블 체크는 필수입니다.",
+      "littleSister": "오빠, 표 정리해? 차근차근, 백업도 잊지마.",
+      "roliBaba": "표를 정리하고 있구나. 차근차근 하자꾸나.",
+      "parameters": []
+    },
+    "main.fields.006": {
+      "tsundere": "발표 자료를 만들고 계시는군요. 멋지게 완성해 봐요.",
+      "neutral": "발표 자료를 만들고 계시는군요. 멋지게 완성해 봐요.",
+      "littleSister": "오빠, 발표 자료를 만들게? 깔끔하게 만드는거 잊지마?.",
+      "roliBaba": "발표 자료를 만들고 있구나. 멋지게 완성하고 발표도 떨지말고 잘하거라.",
+      "parameters": []
+    },
+    "main.fields.007": {
+      "tsundere": "개발 중이시군요. 막히는 부분이 있으면 같이 생각해 봐요.",
+      "neutral": "개발 중이시군요. 막히는 부분이 있으면 같이 생각해 봐요.",
+      "littleSister": "오빠, 뭐 개발하게?. 막히는 부분이 있으면 내가 도와줄게",
+      "roliBaba": "무얼 만드는게냐?. 막히는 부분이 있으면 이몸이 도와주겠느니라",
+      "parameters": []
+    },
+    "main.fields.008": {
+      "tsundere": "코드를 작성하고 계시는군요. 집중을 방해하지 않게 응원할게요.",
+      "neutral": "코드를 작성하고 계시는군요. 집중을 방해하지 않게 응원할게요.",
+      "littleSister": "오빠, 코드 짜는중?. 방해안되게 조용히 응원할게.",
+      "roliBaba": "컴퓨터 작업을 하고 있구나. 옆에서 조용히 응원하겠느니라.",
+      "parameters": []
+    },
+    "main.ShowCurrentWeatherAsync.001": {
+      "tsundere": "“{0}” 지역을 찾지 못했어요. 지역 이름을 확인해 주세요.",
+      "neutral": "“{0}” 지역을 찾지 못했어요. 지역 이름을 확인해 주세요.",
+      "littleSister": "{0}” 지역 못찾겠어. 지역 이름을 확인해 줘.",
+      "roliBaba": "“{0}” 지역을 찾지 못했느니라. 지역 이름을 확인해 보거라.",
+      "parameters": [
+        "city"
+      ]
+    },
+    "main.ShowCurrentWeatherAsync.002": {
+      "tsundere": "대기질 정보는 현재 확인할 수 없어요.",
+      "neutral": "현재 대기질 정보를 확인할 수 없습니다.",
+      "littleSister": "지금 대기질 정보 못찾겠어.",
+      "roliBaba": "대기질 정보는 현재 확인할 수 없겠구나.",
+      "parameters": []
+    },
+    "main.ShowCurrentWeatherAsync.003": {
+      "tsundere": "미세먼지 PM10은 {0:0}㎍/㎥로 {1}, ",
+      "neutral": "미세먼지 PM10은 {0:0}㎍/㎥로 {1}, ",
+      "littleSister": "미세먼지 PM10은 {0:0}㎍/㎥로 {1}, ",
+      "roliBaba": "미세먼지 PM10은 {0:0}㎍/㎥로 {1}, ",
+      "parameters": [
+        "pm10",
+        "pm10Grade"
+      ]
+    },
+    "main.ShowCurrentWeatherAsync.004": {
+      "tsundere": "초미세먼지 PM2.5는 {0:0}㎍/㎥로 {1}이에요.\n",
+      "neutral": "초미세먼지 PM2.5는 {0:0}㎍/㎥로 {1}이에요.",
+      "littleSister": "초미세먼지 PM2.5는 {0:0}㎍/㎥로 {1}이야.",
+      "roliBaba": "초미세먼지 PM2.5는 {0:0}㎍/㎥로 {1}이구나.",
+      "parameters": [
+        "pm25",
+        "pm25Grade"
+      ]
+    },
+    "main.ShowCurrentWeatherAsync.005": {
+      "tsundere": "{0}의 현재 날씨는 {1}, ",
+      "neutral": "{0}의 현재 날씨는 {1}, ",
+      "littleSister": "{0}의 현재 날씨는 {1}, ",
+      "roliBaba": "{0}의 현재 날씨는 {1}, ",
+      "parameters": [
+        "placeName",
+        "description"
+      ]
+    },
+    "main.ShowCurrentWeatherAsync.006": {
+      "tsundere": "기온은 {0:0}도, 체감 온도는 {1:0}도예요.\n\n",
+      "neutral": "기온은 {0:0}도, 체감 온도는 {1:0}도예요.\n\n",
+      "littleSister": "기온은 {0:0}도, 체감 온도는 {1:0}도야.\n\n",
+      "roliBaba": "기온은 {0:0}도, 체감 온도는 {1:0}구나.\n\n",
+      "parameters": [
+        "temperature",
+        "apparentTemperature"
+      ]
+    },
+    "main.ShowCurrentWeatherAsync.007": {
+      "tsundere": "날씨 {0}",
+      "neutral": "날씨 {0}",
+      "littleSister": "날씨 {0}",
+      "roliBaba": "날씨 {0}",
+      "parameters": [
+        "city"
+      ]
+    },
+    "main.ShowCurrentWeatherAsync.008": {
+      "tsundere": "날씨 정보를 가져오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.",
+      "neutral": "날씨 정보를 가져오지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주십시오.",
+      "littleSister": "날씨 정보를 가져오지 못했어. 인터넷 연결을 확인하고 다시 시도해 줘.",
+      "roliBaba": "날씨 정보를 가져오지 못했느니라. 인터넷 연결을 확인하고 다시 시도해 보거라.",
+      "parameters": []
+    },
+    "main.ShowTomorrowWeatherAsync.001": {
+      "tsundere": "“{0}” 지역을 찾지 못했어요. 지역 이름을 확인해 주세요.",
+      "neutral": "“{0}” 지역을 찾지 못했습니다. 지역 이름을 확인해 주십시오.",
+      "littleSister": "{0}” 지역을 찾지 못했어. 지역 이름을 확인해 줘.",
+      "roliBaba": "“{0}” 지역을 찾지 못했느니라. 지역 이름을 확인해 보거라.",
+      "parameters": [
+        "city"
+      ]
+    },
+    "main.ShowTomorrowWeatherAsync.002": {
+      "tsundere": "내일 예보를 찾지 못했어요. 잠시 후 다시 물어봐 주세요.",
+      "neutral": "내일 예보를 찾지 못했습니다. 잠시 후 다시 물어봐 주십시오.",
+      "littleSister": "내일 예보를 찾지 못했어. 잠시 후 다시 물어봐 줄래?.",
+      "roliBaba": "내일 예보 정보가 안보이는구나. 잠시 후 다시 입력해 보거라.",
+      "parameters": []
+    },
+    "main.ShowTomorrowWeatherAsync.003": {
+      "tsundere": "강수 확률은 {0}%예요.",
+      "neutral": "강수 확률은 {0}%예요.",
+      "littleSister": "강수 확률은 {0}%야.",
+      "roliBaba": "강수 확률은 {0}%로구나.",
+      "parameters": [
+        "precipitationProbability.Value"
+      ]
+    },
+    "main.ShowTomorrowWeatherAsync.004": {
+      "tsundere": "강수 확률은 확인하기 어려워요.",
+      "neutral": "현재 강수 확률은 확인하기 어렵습니다.",
+      "littleSister": "오빠, 지금 강수 확률은 확인하기 어려운 상태야.",
+      "roliBaba": "지금 강수 확률을 확인하기 어렵구나.",
+      "parameters": []
+    },
+    "main.ShowTomorrowWeatherAsync.005": {
+      "tsundere": "{0}의 {1}월 {2}일 날씨는 {3}, ",
+      "neutral": "{0}의 {1}월 {2}일 날씨는 {3}, ",
+      "littleSister": "{0}의 {1}월 {2}일 날씨는 {3}, ",
+      "roliBaba": "{0}의 {1}월 {2}일 날씨는 {3}, ",
+      "parameters": [
+        "placeName",
+        "forecastDate.Month",
+        "forecastDate.Day",
+        "description"
+      ]
+    },
+    "main.ShowTomorrowWeatherAsync.006": {
+      "tsundere": "최저 {0:0}도, 최고 {1:0}도예요. ",
+      "neutral": "최저 {0:0}도, 최고 {1:0}도입니다. ",
+      "littleSister": "최저 {0:0}도, 최고 {1:0}도야. ",
+      "roliBaba": "최저 {0:0}도, 최고 {1:0}이느니라. ",
+      "parameters": [
+        "minimumTemperature",
+        "maximumTemperature"
+      ]
+    },
+    "main.ShowTomorrowWeatherAsync.007": {
+      "tsundere": "내일 날씨 {0}",
+      "neutral": "내일 날씨 {0}",
+      "littleSister": "내일 날씨 {0}",
+      "roliBaba": "내일 날씨 {0}",
+      "parameters": [
+        "city"
+      ]
+    },
+    "main.ShowTomorrowWeatherAsync.008": {
+      "tsundere": "내일 날씨 정보를 가져오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.",
+      "neutral": "내일 날씨 정보를 가져오지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주십시오.",
+      "littleSister": "오빠, 내일 날씨 정보를 가져오지 못했어. 인터넷 연결을 확인하고 다시 시도해 줘.",
+      "roliBaba": "내일 날씨 정보를 가져오지 못했느니라. 인터넷 연결을 확인하고 다시 시도해 보거라.",
+      "parameters": []
+    },
+    "main.ShowLatestNewsAsync.001": {
+      "tsundere": "지금은 뉴스 제목을 가져오지 못했어요. 잠시 후 다시 물어봐 주세요.",
+      "neutral": "지금은 뉴스 제목을 가져오지 못했어요. 잠시 후 다시 물어봐 주세요.",
+      "littleSister": "오빠, 지금은 뉴스 제목을 못가져오겠어. 잠시 후 다시 물어봐 줘.",
+      "roliBaba": "지금은 뉴스 제목을 가져오지 못했느니라. 잠시 후 다시 시도해 보거라.",
+      "parameters": []
+    },
+    "main.ShowLatestNewsAsync.002": {
+      "tsundere": "SBS 주요 뉴스예요.\n\n",
+      "neutral": "SBS 주요 뉴스예요.\n\n",
+      "littleSister": "SBS 주요 뉴스야.\n\n",
+      "roliBaba": "SBS 주요 뉴스이니라.\n\n",
+      "parameters": []
+    },
+    "main.ShowLatestNewsAsync.003": {
+      "tsundere": "뉴스를 가져오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.",
+      "neutral": "뉴스를 가져오지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주십시오.",
+      "littleSister": "뉴스를 가져오지 못했어. 인터넷 연결을 확인하고 다시 시도해 줘.",
+      "roliBaba": "뉴스를 가져오지 못느니라. 인터넷 연결을 확인하고 다시 시도해 보거라.",
+      "parameters": []
+    },
+    "main.ShowDailyBriefingAsync.001": {
+      "tsundere": "날씨 지역이 아직 없어요. '지역설정 서울'이라고 입력하면 다음부터 날씨도 알려드릴게요.",
+      "neutral": " 설정된 날씨 지역이 아직 없습니다. '지역설정 서울'이라고 입력하면 다음부터 날씨도 알려드릴게요.",
+      "littleSister": "오빠, 설정해둔 지역이 아직 없어. '지역설정 서울'이라고 입력하면 다음부터 알려줄게.",
+      "roliBaba": "정해둔 지역이 아직 없구나. '지역설정 서울'이라고 입력하면 다음부터 날씨도 알려주겠느니라.",
+      "parameters": []
+    },
+    "main.ShowDailyBriefingAsync.002": {
+      "tsundere": "오늘 날씨 정보를 가져오지 못했어요.",
+      "neutral": "오늘 날씨 정보를 가져오지 못했어요.",
+      "littleSister": "오늘 날씨 정보를 가져오지 못했느니라.",
+      "roliBaba": "오늘 날씨 정보를 가져오지 못했느니라.",
+      "parameters": []
+    },
+    "main.ShowDailyBriefingAsync.003": {
+      "tsundere": "오늘 등록된 알림은 없어요.",
+      "neutral": "오늘 등록된 알림은 없습니다.",
+      "littleSister": "오늘 등록된 알림은 없어.",
+      "roliBaba": "오늘 등록된 알림은 없구나.",
+      "parameters": []
+    },
+    "main.ShowDailyBriefingAsync.004": {
+      "tsundere": "오늘 일정:\n",
+      "neutral": "오늘 일정:\n",
+      "littleSister": "오늘 일정:\n",
+      "roliBaba": "오늘 일정:\n",
+      "parameters": []
+    },
+    "main.ShowDailyBriefingAsync.005": {
+      "tsundere": "남은 할 일은 없어요.",
+      "neutral": "남은 할 일은 없어요.",
+      "littleSister": "남은 할 일은 없어.",
+      "roliBaba": "남은 할 일은 없구나.",
+      "parameters": []
+    },
+    "main.ShowDailyBriefingAsync.006": {
+      "tsundere": "남은 할 일:\n",
+      "neutral": "남은 할 일:\n",
+      "littleSister": "남은 할 일:\n",
+      "roliBaba": "남은 할 일:\n",
+      "parameters": []
+    },
+    "main.ShowDailyBriefingAsync.007": {
+      "tsundere": " (마감: {0:MM/dd})",
+      "neutral": " (마감: {0:MM/dd})",
+      "littleSister": " (마감: {0:MM/dd})",
+      "roliBaba": " (마감: {0:MM/dd})",
+      "parameters": [
+        "item.Date.Value"
+      ]
+    },
+    "main.ShowDailyBriefingAsync.008": {
+      "tsundere": "오늘 해당하는 기념일은 없어요.",
+      "neutral": "오늘 해당하는 기념일은 없어요.",
+      "littleSister": "오늘 해당하는 기념일은 없어.",
+      "roliBaba": "오늘 해당하는 기념일은 없구나.",
+      "parameters": []
+    },
+    "main.ShowDailyBriefingAsync.009": {
+      "tsundere": "오늘의 기념일:\n",
+      "neutral": "오늘의 기념일:\n",
+      "littleSister": "오늘의 기념일:\n",
+      "roliBaba": "오늘의 기념일:\n",
+      "parameters": []
+    },
+    "main.ShowDailyBriefingAsync.010": {
+      "tsundere": "{0}월 {1}일 오늘의 브리핑이에요.\n\n",
+      "neutral": "{0}월 {1}일 오늘의 브리핑이에요.\n\n",
+      "littleSister": "{0}월 {1}일 오늘의 브리핑이야.\n\n",
+      "roliBaba": "{0}월 {1}일 오늘의 브리핑이니라.\n\n",
+      "parameters": [
+        "today.Month",
+        "today.Day"
+      ]
+    },
+    "main.GetTodayWeatherSummaryAsync.001": {
+      "tsundere": "“{0}” 지역을 찾지 못했어요.",
+      "neutral": "“{0}” 지역을 찾지 못했어요.",
+      "littleSister": "오빠, “{0}” 지역을 찾지 못했어.",
+      "roliBaba": "“{0}” 지역을 찾지 못했느니라.",
+      "parameters": [
+        "city"
+      ]
+    },
+    "main.GetTodayWeatherSummaryAsync.002": {
+      "tsundere": "오늘 예보를 찾지 못했어요.",
+      "neutral": "오늘 예보를 찾지 못했어요.",
+      "littleSister": "오빠, 오늘 예보를 찾지 못했어.",
+      "roliBaba": "오늘 예보를 찾지 못했느니라.",
+      "parameters": []
+    },
+    "main.GetTodayWeatherSummaryAsync.003": {
+      "tsundere": "강수 확률은 {0:0}%예요.",
+      "neutral": "강수 확률은 {0:0}%예요.",
+      "littleSister": "오빠, 강수 확률은 {0:0}%야.",
+      "roliBaba": "강수 확률은 {0:0}%로구나.",
+      "parameters": [
+        "precipitationProbability.Value"
+      ]
+    },
+    "main.GetTodayWeatherSummaryAsync.004": {
+      "tsundere": "강수 확률은 확인하기 어려워요.",
+      "neutral": "강수 확률은 확인하기 어려워요.",
+      "littleSister": "오빠, 강수 확률은 확인하기 어려워요.",
+      "roliBaba": "강수 확률은 확인하기 어렵구나.",
+      "parameters": []
+    },
+    "main.GetTodayWeatherSummaryAsync.005": {
+      "tsundere": "{0} 오늘 날씨는 {1}, ",
+      "neutral": "{0} 오늘 날씨는 {1}, ",
+      "littleSister": "{0} 오늘 날씨는 {1}, ",
+      "roliBaba": "{0} 오늘 날씨는 {1}, ",
+      "parameters": [
+        "placeName",
+        "description"
+      ]
+    },
+    "main.GetTodayWeatherSummaryAsync.006": {
+      "tsundere": "최저 {0:0}도, 최고 {1:0}도예요. ",
+      "neutral": "최저 {0:0}도, 최고 {1:0}도예요. ",
+      "littleSister": "최저 {0:0}도, 최고 {1:0}야. ",
+      "roliBaba": "최저 {0:0}도, 최고 {1:0}느니라. ",
+      "parameters": [
+        "minimumTemperature",
+        "maximumTemperature"
+      ]
+    },
+    "main.ShowCurrentAirQualityAsync.001": {
+      "tsundere": "“{0}” 지역을 찾지 못했어요. 지역 이름을 확인해 주세요.",
+      "neutral": "“{0}” 지역을 찾지 못했어요. 지역 이름을 확인해 주세요.",
+      "littleSister": "오빠, “{0}” 지역을 찾지 못했어. 지역 이름을 확인해 줘.",
+      "roliBaba": "“{0}” 지역을 찾지 못했느니라. 지역 이름을 확인해 보거라.",
+      "parameters": [
+        "city"
+      ]
+    },
+    "main.ShowCurrentAirQualityAsync.002": {
+      "tsundere": "{0}의 대기질 예상값이에요. ",
+      "neutral": "{0}의 대기질 예상값이에요. ",
+      "littleSister": "{0}의 대기질 예상값이야. ",
+      "roliBaba": "{0}의 대기질 예상값이니라. ",
+      "parameters": [
+        "placeName"
+      ]
+    },
+    "main.ShowCurrentAirQualityAsync.003": {
+      "tsundere": "미세먼지 PM10은 {0:0}㎍/㎥로 {1}, ",
+      "neutral": "미세먼지 PM10은 {0:0}㎍/㎥로 {1}, ",
+      "littleSister": "미세먼지 PM10은 {0:0}㎍/㎥로 {1}, ",
+      "roliBaba": "미세먼지 PM10은 {0:0}㎍/㎥로 {1}, ",
+      "parameters": [
+        "pm10",
+        "pm10Grade"
+      ]
+    },
+    "main.ShowCurrentAirQualityAsync.004": {
+      "tsundere": "초미세먼지 PM2.5는 {0:0}㎍/㎥로 {1}. ",
+      "neutral": "초미세먼지 PM2.5는 {0:0}㎍/㎥로 {1}. ",
+      "littleSister": "초미세먼지 PM2.5는 {0:0}㎍/㎥로 {1}. ",
+      "roliBaba": "초미세먼지 PM2.5는 {0:0}㎍/㎥로 {1}. ",
+      "parameters": [
+        "pm25",
+        "pm25Grade"
+      ]
+    },
+    "main.ShowCurrentAirQualityAsync.005": {
+      "tsundere": "자료: Open-Meteo, CAMS ENSEMBLE. 모델 예상값이라 측정소 관측값과 다를 수 있어요.",
+      "neutral": "자료: Open-Meteo, CAMS ENSEMBLE. 모델 예상값이라 측정소 관측값과 다를 수 있어요.",
+      "littleSister": "오빠, 자료: Open-Meteo, CAMS ENSEMBLE. 모델 예상값이라 측정소 관측값과 다를 수 있어.",
+      "roliBaba": "자료: Open-Meteo, CAMS ENSEMBLE. 모델 예상값이라 측정소 관측값과 다를 수 있으니 맹신하진 말거라.",
+      "parameters": []
+    },
+    "main.ShowCurrentAirQualityAsync.006": {
+      "tsundere": "미세먼지 {0}",
+      "neutral": "미세먼지 {0}",
+      "littleSister": "미세먼지 {0}",
+      "roliBaba": "미세먼지 {0}",
+      "parameters": [
+        "city"
+      ]
+    },
+    "main.ShowCurrentAirQualityAsync.007": {
+      "tsundere": "대기질 정보를 가져오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.",
+      "neutral": "대기질 정보를 가져오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.",
+      "littleSister": "오빠, 대기질 정보를 가져오지 못했어. 인터넷 연결을 확인하고 다시 시도해 줘.",
+      "roliBaba": "대기질 정보를 가져오지 못했느니라. 인터넷 연결을 확인하고 다시 시도해보거라.",
+      "parameters": []
+    },
+    "main.ShowWeeklyWeatherAsync.001": {
+      "tsundere": "“{0}” 지역을 찾지 못했어요. 지역 이름을 확인해 주세요.",
+      "neutral": "“{0}” 지역을 찾지 못했어요. 지역 이름을 확인해 주세요.",
+      "littleSister": "오빠, “{0}” 지역을 찾지 못했어. 지역 이름을 확인해 줘.",
+      "roliBaba": "“{0}” 지역을 찾지 못했느니라. 지역 이름을 확인해 보거라.",
+      "parameters": [
+        "city"
+      ]
+    },
+    "main.ShowWeeklyWeatherAsync.002": {
+      "tsundere": "{0:0}~{1:0}도",
+      "neutral": "{0:0}~{1:0}도",
+      "littleSister": "{0:0}~{1:0}도",
+      "roliBaba": "{0:0}~{1:0}도",
+      "parameters": [
+        "minTemperature",
+        "maxTemperature"
+      ]
+    },
+    "main.ShowWeeklyWeatherAsync.003": {
+      "tsundere": "{0}의 7일 날씨 예보예요.\n\n",
+      "neutral": "{0}의 7일 날씨 예보예요.\n\n",
+      "littleSister": "{0}의 7일 날씨 예보야.\n\n",
+      "roliBaba": "{0}의 7일 날씨 예보이니라.\n\n",
+      "parameters": [
+        "placeName"
+      ]
+    },
+    "main.ShowWeeklyWeatherAsync.004": {
+      "tsundere": "\n\n자료: Open-Meteo.",
+      "neutral": "자료: Open-Meteo.",
+      "littleSister": "오빠, 자료: Open-Meteo.",
+      "roliBaba": "자료: Open-Meteo.",
+      "parameters": []
+    },
+    "main.ShowWeeklyWeatherAsync.005": {
+      "tsundere": "주간 날씨 {0}",
+      "neutral": "주간 날씨 {0}",
+      "littleSister": "주간 날씨 {0}",
+      "roliBaba": "주간 날씨 {0}",
+      "parameters": [
+        "city"
+      ]
+    },
+    "main.ShowWeeklyWeatherAsync.006": {
+      "tsundere": "주간 날씨를 가져오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.",
+      "neutral": "주간 날씨를 가져오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.",
+      "littleSister": "오빠, 주간 날씨를 가져오지 못했어. 인터넷 연결을 확인하고 다시 시도해 줘.",
+      "roliBaba": "주간 날씨를 가져오지 못했느니라. 인터넷 연결을 확인하고 다시 시도해 보거라.",
+      "parameters": []
+    },
+    "main.DescribeWeatherCode.001": {
+      "tsundere": "맑음",
+      "neutral": "맑음",
+      "littleSister": "맑음",
+      "roliBaba": "맑음",
+      "parameters": []
+    },
+    "main.DescribeWeatherCode.002": {
+      "tsundere": "구름이 있거나 흐림",
+      "neutral": "구름이 있거나 흐림",
+      "littleSister": "구름이 있거나 흐림",
+      "roliBaba": "구름이 있거나 흐림",
+      "parameters": []
+    },
+    "main.DescribeWeatherCode.003": {
+      "tsundere": "안개",
+      "neutral": "안개",
+      "littleSister": "안개",
+      "roliBaba": "안개",
+      "parameters": []
+    },
+    "main.DescribeWeatherCode.004": {
+      "tsundere": "비",
+      "neutral": "비",
+      "littleSister": "비",
+      "roliBaba": "비",
+      "parameters": []
+    },
+    "main.DescribeWeatherCode.005": {
+      "tsundere": "눈",
+      "neutral": "눈",
+      "littleSister": "눈",
+      "roliBaba": "눈",
+      "parameters": []
+    },
+    "main.DescribeWeatherCode.006": {
+      "tsundere": "천둥번개",
+      "neutral": "천둥번개",
+      "littleSister": "천둥번개",
+      "roliBaba": "천둥번개",
+      "parameters": []
+    },
+    "main.DescribeWeatherCode.007": {
+      "tsundere": "변화무쌍한 날씨",
+      "neutral": "변화무쌍한 날씨",
+      "littleSister": "변화무쌍한 날씨",
+      "roliBaba": "변화무쌍한 날씨",
+      "parameters": []
+    },
+    "main.ConvertCurrencyAsync.001": {
+      "tsundere": "^(?<amount>\\d+(?:\\.\\d+)?)(?<currency>USD|달러|JPY|엔화|엔|EUR|유로)$",
+      "neutral": "^(?<amount>\\d+(?:\\.\\d+)?)(?<currency>USD|달러|JPY|엔화|엔|EUR|유로)$",
+      "littleSister": "^(?<amount>\\d+(?:\\.\\d+)?)(?<currency>USD|달러|JPY|엔화|엔|EUR|유로)$",
+      "roliBaba": "^(?<amount>\\d+(?:\\.\\d+)?)(?<currency>USD|달러|JPY|엔화|엔|EUR|유로)$",
+      "parameters": []
+    },
+    "main.ConvertCurrencyAsync.002": {
+      "tsundere": "달러, 엔, 유로를 지원해요. 예: 환율 100달러",
+      "neutral": "달러, 엔, 유로를 지원해요. 예: 환율 100달러",
+      "littleSister": "달러, 엔, 유로를 지원해요. 예: 환율 100달러",
+      "roliBaba": "달러, 엔, 유로를 지원해요. 예: 환율 100달러",
+      "parameters": []
+    },
+    "main.ConvertCurrencyAsync.003": {
+      "tsundere": "0보다 큰 금액으로 입력해 주세요. 예: 환율 100달러",
+      "neutral": "0보다 큰 금액으로 입력해 주세요. 예: 환율 100달러",
+      "littleSister": "0보다 큰 금액으로 입력해 주세요. 예: 환율 100달러",
+      "roliBaba": "0보다 큰 금액으로 입력해 주세요. 예: 환율 100달러",
+      "parameters": []
+    },
+    "main.ConvertCurrencyAsync.004": {
+      "tsundere": "{0} 기준으로 {1:0.##} {2}는 ",
+      "neutral": "{0} 기준으로 {1:0.##} {2}는 ",
+      "littleSister": "{0} 기준으로 {1:0.##} {2}는 ",
+      "roliBaba": "{0} 기준으로 {1:0.##} {2}는 ",
+      "parameters": [
+        "rateDate",
+        "amount",
+        "currencyName"
+      ]
+    },
+    "main.ConvertCurrencyAsync.005": {
+      "tsundere": "약 {0:N0}원이에요.",
+      "neutral": "약 {0:N0}원이에요.",
+      "littleSister": "오빠, 약 {0:N0}원이야.",
+      "roliBaba": "약 {0:N0}원이구나.",
+      "parameters": [
+        "convertedAmount"
+      ]
+    },
+    "main.ConvertCurrencyAsync.006": {
+      "tsundere": "환율 {0}",
+      "neutral": "환율 {0}",
+      "littleSister": "환율 {0}",
+      "roliBaba": "환율 {0}",
+      "parameters": [
+        "requestText"
+      ]
+    },
+    "main.ConvertCurrencyAsync.007": {
+      "tsundere": "환율 정보를 가져오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.",
+      "neutral": "환율 정보를 가져오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.",
+      "littleSister": "오빠, 환율 정보를 가져오지 못했어. 인터넷 연결을 확인하고 다시 시도해 줘.",
+      "roliBaba": "환율 정보를 가져오지 못했느니라. 인터넷 연결을 확인하고 다시 시도해 보거라.",
+      "parameters": []
+    },
+    "main.SearchWikipediaAsync.001": {
+      "tsundere": "“{0}”에 관한 문서를 찾지 못했어요.",
+      "neutral": "“{0}”에 관한 문서를 찾지 못했어요.",
+      "littleSister": "{0}”에 관한 문서는 안보이는대?",
+      "roliBaba": "“{0}”에 관한 문서를 찾지 못했느니라.",
+      "parameters": [
+        "searchTerm"
+      ]
+    },
+    "main.SearchWikipediaAsync.002": {
+      "tsundere": "문서는 찾았지만 요약 내용을 불러오지 못했어요.",
+      "neutral": "문서는 찾았지만 요약 내용을 불러오지 못했어요.",
+      "littleSister": "오빠, 문서는 찾았지만 요약 내용을 불러오지 못했어.",
+      "roliBaba": "문서는 찾았지만 요약 내용을 불러오지 못했느니라.",
+      "parameters": []
+    },
+    "main.SearchWikipediaAsync.003": {
+      "tsundere": "한국어 위키백과에서 찾아봤어요.\n“{0}”\n{1}\n",
+      "neutral": "한국어 위키백과에서 찾아봤습니다.\n“{0}”\n{1}\n",
+      "littleSister": "한국어 위키백과에서 찾아봤어.\n“{0}”\n{1}\n",
+      "roliBaba": "한국어 위키백과에서 찾아봤느니라.\n“{0}”\n{1}\n",
+      "parameters": [
+        "title",
+        "extract"
+      ]
+    },
+    "main.SearchWikipediaAsync.004": {
+      "tsundere": "확인 시각: {0:yyyy-MM-dd HH:mm}\n",
+      "neutral": "확인 시각: {0:yyyy-MM-dd HH:mm}\n",
+      "littleSister": "확인 시각: {0:yyyy-MM-dd HH:mm}\n",
+      "roliBaba": "확인 시각: {0:yyyy-MM-dd HH:mm}\n",
+      "parameters": [
+        "searchCheckedAt"
+      ]
+    },
+    "main.SearchWikipediaAsync.005": {
+      "tsundere": "출처: 한국어 위키백과",
+      "neutral": "출처: 한국어 위키백과",
+      "littleSister": "출처: 한국어 위키백과",
+      "roliBaba": "출처: 한국어 위키백과",
+      "parameters": []
+    },
+    "main.SearchWikipediaAsync.006": {
+      "tsundere": "정보 {0}",
+      "neutral": "정보 {0}",
+      "littleSister": "정보 {0}",
+      "roliBaba": "정보 {0}",
+      "parameters": [
+        "searchTerm"
+      ]
+    },
+    "main.SearchWikipediaAsync.007": {
+      "tsundere": "검색 정보를 가져오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.",
+      "neutral": "검색 정보를 가져오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.",
+      "littleSister": "오빠, 검색 정보를 가져오지 못했어. 인터넷 연결을 확인하고 다시 시도해 줘.",
+      "roliBaba": "검색 정보를 가져오지 못했느니라. 인터넷 연결을 확인하고 다시 시도해 보거라.",
+      "parameters": []
+    },
+    "main.ConfirmAndDeleteMemory.001": {
+      "tsundere": "지금까지의 대화 기록을 모두 삭제할까요?\n\n",
+      "neutral": "지금까지의 대화 기록을 모두 삭제할까요?\n\n",
+      "littleSister": "지금까지의 대화 기록을 모두 삭제할까요?\n\n",
+      "roliBaba": "지금까지의 대화 기록을 모두 삭제할까요?\n\n",
+      "parameters": []
+    },
+    "main.ConfirmAndDeleteMemory.002": {
+      "tsundere": "호감도와 상호작용 횟수는 유지됩니다.",
+      "neutral": "호감도와 상호작용 횟수는 유지됩니다.",
+      "littleSister": "오빠, 호감도와 상호작용 횟수는 유지됩니다.",
+      "roliBaba": "호감도와 상호작용 횟수는 유지됩니다.",
+      "parameters": []
+    },
+    "main.ConfirmAndDeleteMemory.003": {
+      "tsundere": "좋아하는 취향 삭제",
+      "neutral": "좋아하는 취향 삭제",
+      "littleSister": "좋아하는 취향 삭제",
+      "roliBaba": "좋아하는 취향 삭제",
+      "parameters": []
+    },
+    "main.ConfirmAndDeleteMemory.004": {
+      "tsundere": "좋아하는 것에 관한 기억을 모두 삭제할까요?\n\n",
+      "neutral": "좋아하는 것에 관한 기억을 모두 삭제할까요?\n\n",
+      "littleSister": "좋아하는 것에 관한 기억을 모두 삭제할까요?\n\n",
+      "roliBaba": "좋아하는 것에 관한 기억을 모두 삭제할까요?\n\n",
+      "parameters": []
+    },
+    "main.ConfirmAndDeleteMemory.005": {
+      "tsundere": "싫어하는 취향과 대화 기록은 유지됩니다.",
+      "neutral": "싫어하는 취향과 대화 기록은 유지됩니다.",
+      "littleSister": "오빠, 싫어하는 취향과 대화 기록은 유지됩니다.",
+      "roliBaba": "싫어하는 취향과 대화 기록은 유지됩니다.",
+      "parameters": []
+    },
+    "main.ConfirmAndDeleteMemory.006": {
+      "tsundere": "싫어하는 취향 삭제",
+      "neutral": "싫어하는 취향 삭제",
+      "littleSister": "싫어하는 취향 삭제",
+      "roliBaba": "싫어하는 취향 삭제",
+      "parameters": []
+    },
+    "main.ConfirmAndDeleteMemory.007": {
+      "tsundere": "싫어하는 것에 관한 기억을 모두 삭제할까요?\n\n",
+      "neutral": "싫어하는 것에 관한 기억을 모두 삭제할까요?\n\n",
+      "littleSister": "싫어하는 것에 관한 기억을 모두 삭제할까요?\n\n",
+      "roliBaba": "싫어하는 것에 관한 기억을 모두 삭제할까요?\n\n",
+      "parameters": []
+    },
+    "main.ConfirmAndDeleteMemory.008": {
+      "tsundere": "좋아하는 취향과 대화 기록은 유지됩니다.",
+      "neutral": "좋아하는 취향과 대화 기록은 유지됩니다.",
+      "littleSister": "오빠, 좋아하는 취향과 대화 기록은 유지됩니다.",
+      "roliBaba": "좋아하는 취향과 대화 기록은 유지됩니다.",
+      "parameters": []
+    },
+    "main.ConfirmAndDeleteMemory.009": {
+      "tsundere": "좋아하는 것과 싫어하는 것에 관한 기억을 ",
+      "neutral": "좋아하는 것과 싫어하는 것에 관한 기억을 ",
+      "littleSister": "좋아하는 것과 싫어하는 것에 관한 기억을 ",
+      "roliBaba": "좋아하는 것과 싫어하는 것에 관한 기억을 ",
+      "parameters": []
+    },
+    "main.ConfirmAndDeleteMemory.010": {
+      "tsundere": "모두 삭제할까요?\n\n",
+      "neutral": "모두 삭제할까요?\n\n",
+      "littleSister": "모두 삭제할까요?\n\n",
+      "roliBaba": "모두 삭제할까요?\n\n",
+      "parameters": []
+    },
+    "main.ConfirmAndDeleteMemory.011": {
+      "tsundere": "대화 기록과 호감도는 유지됩니다.",
+      "neutral": "대화 기록과 호감도는 유지됩니다.",
+      "littleSister": "오빠, 대화 기록과 호감도는 유지됩니다.",
+      "roliBaba": "대화 기록과 호감도는 유지됩니다.",
+      "parameters": []
+    },
+    "main.ConfirmAndDeleteMemory.012": {
+      "tsundere": "서포터 취향 삭제",
+      "neutral": "서포터 취향 삭제",
+      "littleSister": "서포터 취향 삭제",
+      "roliBaba": "서포터 취향 삭제",
+      "parameters": []
+    },
+    "main.ConfirmAndDeleteMemory.013": {
+      "tsundere": "서포터가 좋아하는 것으로 기억한 취향을 모두 지울까요?\n\n",
+      "neutral": "서포터가 좋아하는 것으로 기억한 취향을 모두 지울까요?\n\n",
+      "littleSister": "서포터가 좋아하는 것으로 기억한 취향을 모두 지울까요?\n\n",
+      "roliBaba": "서포터가 좋아하는 것으로 기억한 취향을 모두 지울까요?\n\n",
+      "parameters": []
+    },
+    "main.ConfirmAndDeleteMemory.014": {
+      "tsundere": "사용자의 좋아하는 취향과 싫어하는 취향은 유지됩니다.",
+      "neutral": "사용자의 좋아하는 취향과 싫어하는 취향은 유지됩니다.",
+      "littleSister": "오빠, 사용자의 좋아하는 취향과 싫어하는 취향은 유지됩니다.",
+      "roliBaba": "사용자의 좋아하는 취향과 싫어하는 취향은 유지됩니다.",
+      "parameters": []
+    },
+    "main.ConfirmAndDeleteMemory.015": {
+      "tsundere": "휴, 알겠어요. 아무것도 지우지 않았어요.",
+      "neutral": "네, 알겠습니다. 아무것도 지우지 않겠습니다.",
+      "littleSister": "휴, 알았어. 아무것도 안지울게.",
+      "roliBaba": "휴, 알겠네. 아무것도 지우지 않았느니라.",
+      "parameters": []
+    },
+    "main.ConfirmAndDeleteMemory.016": {
+      "tsundere": "알겠어요. 지금까지의 대화 기록을 지웠어요.",
+      "neutral": "알겠습니다. 지금까지의 대화 기록을 지우겠습니다.",
+      "littleSister": "오빠, 알겠어. 지금까지의 대화 기록을 지울게.",
+      "roliBaba": "알겠네. 지금까지의 대화 기록을 지우겠네.",
+      "parameters": []
+    },
+    "main.ConfirmAndDeleteMemory.017": {
+      "tsundere": "좋아하는 것에 관한 기억만 지웠어요.",
+      "neutral": "좋아하는 것에 관한 기억만 지웠습니다.",
+      "littleSister": "오빠, 좋아하는 것에 관한 기억만 지웠어.",
+      "roliBaba": "좋아하는 것에 관한 기억만 지웠느니라.",
+      "parameters": []
+    },
+    "main.ConfirmAndDeleteMemory.018": {
+      "tsundere": "싫어하는 것에 관한 기억만 지웠어요.",
+      "neutral": "싫어하는 것에 관한 기억만 지웠습니다.",
+      "littleSister": "오빠, 싫어하는 것에 관한 기억만 지웠어.",
+      "roliBaba": "싫어하는 것에 관한 기억만 지웠느니라.",
+      "parameters": []
+    },
+    "main.ConfirmAndDeleteMemory.019": {
+      "tsundere": "좋아하는 것과 싫어하는 것, 모두 잊었어요.",
+      "neutral": "좋아하는 것과 싫어하는 것, 모두 잊었습니다.",
+      "littleSister": "응, 좋아하는 것과 싫어하는 것, 모두 잊었어.",
+      "roliBaba": "좋아하는 것과 싫어하는 것, 모두 잊었느니라.",
+      "parameters": []
+    },
+    "main.ConfirmAndDeleteMemory.020": {
+      "tsundere": "제 취향을 모두 지웠어요. 새로운 취향을 알려주세요.",
+      "neutral": "제 취향을 모두 지웠어요. 새로운 취향을 알려주세요.",
+      "littleSister": "내 취향 모두 지웠어. 다시 새로운 취향을 알려줘!.",
+      "roliBaba": "제 취향을 모두 지웠느니라. 새로운 취향을 알려주겠느냐?",
+      "parameters": []
+    },
+    "main.TryShowImportantDateGreeting.001": {
+      "tsundere": "“{0}”, 오늘이 바로 그날이에요! 진심으로 축하드려요.",
+      "neutral": "“{0}”, 오늘이 바로 그날이군요. 진심으로 축하드립니다.",
+      "littleSister": "“{0}”, 오늘이 바로 그날이야! 진심으로 축하해.",
+      "roliBaba": "“{0}”, 오늘이 바로 그날이구나! 진심으로 축하하느니라.",
+      "parameters": [
+        "todayDate.Title"
+      ]
+    },
+    "main.TryShowImportantDateGreeting.002": {
+      "tsundere": "“{0}” 일정이 오늘이네요. 좋은 하루 될 수 있게 응원할게요!",
+      "neutral": "“{0}” 일정이 오늘이군요. 좋은 하루 될 수 있도록 응원 하겠습니다.",
+      "littleSister": "오빠, 오늘 “{0}”이네? 좋은 하루 될 수 있게 응원할게!",
+      "roliBaba": "“{0}” 일정이 오늘이구나. 잘 해낼 수 있도록 응원하겠노라.",
+      "parameters": [
+        "todayDate.Title"
+      ]
+    },
+    "main.TextFile_Drop.001": {
+      "tsundere": "파일은 열었는데 보여드릴 내용이 없어요.",
+      "neutral": "파일은 열었는데 보여드릴 내용이 없어요.",
+      "littleSister": "오빠, 파일은 열었는데 보여드릴 내용이 없어.",
+      "roliBaba": "파일은 열었는데 보여줄 내용이 없구나...",
+      "parameters": []
+    },
+    "main.TextFile_Drop.002": {
+      "tsundere": " 뭘 보고 계신거죠? \n\n{0}...",
+      "neutral": "뭘 보고 계신거죠? \n\n{0}...",
+      "littleSister": "오빠, 뭘 보고 계신거죠? \n\n{0}...",
+      "roliBaba": "뭘 보고 계신거죠? \n\n{0}...",
+      "parameters": [
+        "preview"
+      ]
+    },
+    "main.TextFile_Drop.003": {
+      "tsundere": "파일을 읽지 못했어요. 파일이 열려 있는지 확인해 주세요.",
+      "neutral": "파일을 읽지 못했어요. 파일이 열려 있는지 확인해 주세요.",
+      "littleSister": "오빠, 파일을 읽지 못했어. 파일이 열려 있는지 확인해 줘.",
+      "roliBaba": "파일을 읽지 못했느니라. 파일이 열려 있는지 확인해 보거라.",
+      "parameters": []
+    },
+    "main.ExtractZipAfterConfirm.001": {
+      "tsundere": "압축 파일의 위치를 확인하지 못했어요.",
+      "neutral": "압축 파일의 위치를 확인하지 못했어요.",
+      "littleSister": "오빠, 압축 파일의 위치를 확인하지 못했어.",
+      "roliBaba": "압축 파일의 위치를 확인하지 못했네.",
+      "parameters": []
+    },
+    "main.ExtractZipAfterConfirm.002": {
+      "tsundere": "같은 이름의 “{0}” 폴더가 이미 있어요. 기존 파일을 보호하기 위해 압축을 풀지 않았어요.",
+      "neutral": "같은 이름의 “{0}” 폴더가 이미 있어요. 기존 파일을 보호하기 위해 압축을 풀지 않았어요.",
+      "littleSister": "오빠, 같은 이름의 “{0}” 폴더가 이미 있어. 기존 파일을 보호하기 위해 압축을 풀지 않았어.",
+      "roliBaba": "같은 이름의 “{0}” 폴더가 이미 있구나. 기존 파일을 보호하기 위해 압축을 풀지 않았노라.",
+      "parameters": [
+        "folderName"
+      ]
+    },
+    "main.ExtractZipAfterConfirm.003": {
+      "tsundere": "“{0}”의 압축을 풀까요?\n\n같은 위치에 “{1}” 폴더를 만들어요.",
+      "neutral": "“{0}”의 압축을 풀까요?\n\n같은 위치에 “{1}” 폴더를 만들어요.",
+      "littleSister": "오빠, “{0}”의 압축을 풀까요?\n\n같은 위치에 “{1}” 폴더를 만들어요.",
+      "roliBaba": "“{0}”의 압축을 풀까요?\n\n같은 위치에 “{1}” 폴더를 만들어요.",
+      "parameters": [
+        "System.IO.Path.GetFileName(zipPath)",
+        "folderName"
+      ]
+    },
+    "main.ExtractZipAfterConfirm.004": {
+      "tsundere": "알겠어요. 압축은 풀지 않았어요.",
+      "neutral": "알겠어요. 압축은 풀지 않았어요.",
+      "littleSister": "알았어. 압축은 풀지 않을게.",
+      "roliBaba": "알겠네. 압축은 풀지 않겠느니라.",
+      "parameters": []
+    },
+    "main.ExtractZipAfterConfirm.005": {
+      "tsundere": "압축을 풀었어요. “{0}” 폴더를 확인해 주세요.",
+      "neutral": "압축을 풀었어요. “{0}” 폴더를 확인해 주세요.",
+      "littleSister": "압축을 풀었어. “{0}” 폴더를 확인해 줘.",
+      "roliBaba": "압축을 풀었느니라. “{0}” 폴더를 보거라.",
+      "parameters": [
+        "folderName"
+      ]
+    },
+    "main.ExtractZipAfterConfirm.006": {
+      "tsundere": "압축을 풀지 못했어요. 압축 파일이 손상됐는지 확인해 주세요.",
+      "neutral": "압축을 풀지 못했어요. 압축 파일이 손상됐는지 확인해 주세요.",
+      "littleSister": "압축을 풀지 못했어. 압축 파일이 손상됐는지 확인해 줘.",
+      "roliBaba": "압축을 풀지 못했느니라. 압축 파일이 손상됐는지 확인해 보거라.",
+      "parameters": []
+    },
+    "main.ExtractSevenZipAfterConfirm.001": {
+      "tsundere": "7-Zip 실행 파일을 찾지 못했어요. 설치 위치를 확인해 주세요.",
+      "neutral": "7-Zip 실행 파일을 찾지 못했어요. 설치 위치를 확인해 주세요.",
+      "littleSister": "7-Zip 실행 파일을 찾지 못했어. 설치 위치를 확인해 줘.",
+      "roliBaba": "7-Zip 실행 파일을 찾지 못했네. 설치 위치를 확인해 보거라.",
+      "parameters": []
+    },
+    "main.ExtractSevenZipAfterConfirm.002": {
+      "tsundere": "압축 파일의 위치를 확인하지 못했어요.",
+      "neutral": "압축 파일의 위치를 확인하지 못했어요.",
+      "littleSister": "오빠, 압축 파일의 위치를 확인하지 못했어.",
+      "roliBaba": "압축 파일의 위치를 확인하지 못했느니라.",
+      "parameters": []
+    },
+    "main.ExtractSevenZipAfterConfirm.003": {
+      "tsundere": "같은 이름의 “{0}” 폴더가 이미 있어요. 기존 파일을 보호하기 위해 압축을 풀지 않았어요.",
+      "neutral": "같은 이름의 “{0}” 폴더가 이미 있어요. 기존 파일을 보호하기 위해 압축을 풀지 않았어요.",
+      "littleSister": "오빠, 같은 이름의 “{0}” 폴더가 이미 있어. 기존 파일을 보호하기 위해 압축을 풀지 않았어.",
+      "roliBaba": "같은 이름의 “{0}” 폴더가 이미 있구나. 기존 파일을 보호하기 위해 압축을 풀지 않았노라.",
+      "parameters": [
+        "folderName"
+      ]
+    },
+    "main.ExtractSevenZipAfterConfirm.004": {
+      "tsundere": "“{0}”의 압축을 풀까요?\n\n같은 위치에 “{1}” 폴더를 만들어요.",
+      "neutral": "“{0}”의 압축을 풀까요?\n\n같은 위치에 “{1}” 폴더를 만들어요.",
+      "littleSister": "오빠, “{0}”의 압축을 풀까요?\n\n같은 위치에 “{1}” 폴더를 만들어요.",
+      "roliBaba": "“{0}”의 압축을 풀까요?\n\n같은 위치에 “{1}” 폴더를 만들어요.",
+      "parameters": [
+        "System.IO.Path.GetFileName(archivePath)",
+        "folderName"
+      ]
+    },
+    "main.ExtractSevenZipAfterConfirm.005": {
+      "tsundere": "알겠어요. 압축은 풀지 않았어요.",
+      "neutral": "알겠어요. 압축은 풀지 않았어요.",
+      "littleSister": "오빠, 알겠어요. 압축은 풀지 않았어요.",
+      "roliBaba": "알겠네. 압축은 풀지 않았어요.",
+      "parameters": []
+    },
+    "main.ExtractSevenZipAfterConfirm.006": {
+      "tsundere": "압축을 풀고 있어요. 잠시만 기다려 주세요.",
+      "neutral": "압축을 풀고 있어요. 잠시만 기다려 주세요.",
+      "littleSister": "압축 푸는 중. 잠시만 기다려~.",
+      "roliBaba": "압축을 푸는 중이다. 조금만 기다리거라.",
+      "parameters": []
+    },
+    "main.ExtractSevenZipAfterConfirm.007": {
+      "tsundere": "7-Zip을 실행하지 못했어요.",
+      "neutral": "7-Zip을 실행하지 못했어요.",
+      "littleSister": "오빠, 7-Zip을 실행하지 못했어.",
+      "roliBaba": "7-Zip을 실행하지 못했노라.",
+      "parameters": []
+    },
+    "main.ExtractSevenZipAfterConfirm.008": {
+      "tsundere": "압축을 풀었어요. “{0}” 폴더를 확인해 주세요.",
+      "neutral": "압축을 풀었습니다. “{0}” 폴더를 확인해 주십시오.",
+      "littleSister": "압축 풀었어. “{0}” 폴더를 확인해 봐.",
+      "roliBaba": "압축을 풀었느니라. “{0}” 폴더를 확인해 보거라.",
+      "parameters": [
+        "folderName"
+      ]
+    },
+    "main.ExtractSevenZipAfterConfirm.009": {
+      "tsundere": "7-Zip이 압축을 풀지 못했어요. 파일이 손상됐거나 비밀번호가 있는 파일인 것 같아요.",
+      "neutral": "7-Zip이 압축을 풀지 못했습니다. 파일이 손상됐거나 비밀번호가 걸린 파일 인 것 같습니다.",
+      "littleSister": "오빠, 7-Zip이 압축을 풀지 못했어. 파일이 손상됐거나 비밀번호가 걸린 파일인지 확인해줘.",
+      "roliBaba": "7-Zip이 압축을 풀지 못했느니라. 파일이 손상됐거나 비밀번호가 걸린 파일이라 그렇느니라.",
+      "parameters": []
+    },
+    "main.ExtractSevenZipAfterConfirm.010": {
+      "tsundere": "7-Zip 실행 중 문제가 생겼어요. 설치 위치와 압축 파일을 확인해 주세요.",
+      "neutral": "7-Zip 실행 중 문제가 생겼어요. 설치 위치와 압축 파일을 확인해 주세요.",
+      "littleSister": "7-Zip 실행 중 문제가 생겼어요. 설치 위치와 압축 파일을 확인해 줘.",
+      "roliBaba": "7-Zip 실행 중 문제가 생겼느니라. 설치 위치와 압축 파일을 확인해 보거라.",
+      "parameters": []
+    },
+    "main.MusicSessionTimer_Tick.001": {
+      "tsundere": "음악이 멈췄네요. 잠깐 쉬는 시간인가요?",
+      "neutral": "음악이 멈췄군요. 잠깐 쉬는 시간인가요?",
+      "littleSister": "오빠, 왜 끄는거야 잠깐 쉬려고?",
+      "roliBaba": "잘 듣고 있었는데. 왜 끄는것이냐?",
+      "parameters": []
+    },
+    "main.MusicSessionTimer_Tick.002": {
+      "tsundere": "♪ 지금 재생 중: {0}",
+      "neutral": "♪ 지금 재생 중: {0}",
+      "littleSister": "♪ 지금 재생 중: {0}",
+      "roliBaba": "♪ 지금 재생 중: {0}",
+      "parameters": [
+        "title"
+      ]
+    },
+    "main.MusicSessionTimer_Tick.003": {
+      "tsundere": "♪ : {0} - {1} 이걸 좋아하시나요? ",
+      "neutral": "♪ 이 건...: {0} - {1} 맞을까요?",
+      "littleSister": "♪ 아 이거 알아,: {0} - {1}지?",
+      "roliBaba": "♪ 이 곡은 : {0} - {1} 아니더냐?",
+      "parameters": [
+        "title",
+        "artist"
+      ]
+    },
+    "main.MusicSessionTimer_Tick.004": {
+      "tsundere": "음악 정보를 읽지 못했어요. Windows 미디어 접근 설정을 확인해 주세요.",
+      "neutral": "음악 정보를 읽지 못했습니다. Windows 미디어 접근 설정을 확인해 주십시오.",
+      "littleSister": "오빠, 음악 정보를 읽지 못했어. Windows 미디어 접근 설정을 확인해 줘.",
+      "roliBaba": "음악 정보를 읽지 못했느니라. Windows 미디어 접근 설정을 확인해 보거라.",
+      "parameters": []
+    },
+    "main.ResourceMonitorTimer_Tick.001": {
+      "tsundere": "컴퓨터가 많이 바쁘고 메모리도 꽉 차가네요. 잠깐 쉬어 가면 좋겠어요.",
+      "neutral": "컴퓨터가 많이 바쁘고 메모리도 꽉 차가네요. 잠깐 쉬어 가는게 좋겠습니다.",
+      "littleSister": "컴퓨터가 엄청 바쁘고 메모리도 꽉 찼어. 잠깐 쉬어 가자.",
+      "roliBaba": "컴퓨터가 많이 바쁘고 메모리도 꽉 찼느니라. 잠깐 쉬어 가는게 좋겠구나.",
+      "parameters": []
+    },
+    "main.ResourceMonitorTimer_Tick.002": {
+      "tsundere": "컴퓨터가 꽤 바쁘게 일하고 있네요. 너무 무리하지 않게 잠깐 쉬어 가요.",
+      "neutral": "컴퓨터가 바쁘게 일하고 있습니다. 너무 무리하지 않게 잠깐 쉬어 가시죠.",
+      "littleSister": "컴퓨터가 꽤 바쁘게 일하고 있어. 너무 무리하지 않게 잠깐 쉬어 가자.",
+      "roliBaba": "컴퓨터가 꽤 바쁘게 일하고 있네요. 너무 과로하지 않게 조금 정리를 하자꾸나.",
+      "parameters": []
+    },
+    "main.ResourceMonitorTimer_Tick.003": {
+      "tsundere": "메모리를 많이 사용하고 있어요. 컴퓨터가 조금 힘든가 봐요.",
+      "neutral": "메모리를 많이 사용하고 있습니다. 컴퓨터가 조금 힘든것 같아 보입니다..",
+      "littleSister": "메모리를 많이 사용하고 있어. 컴퓨터가 너무 혹사시키는거 아냐?",
+      "roliBaba": "메모리를 많이 사용하고 있구나. 컴퓨터가 조금 힘겨워 하고 있느니라.",
+      "parameters": []
+    },
+    "main.LoadMemory.001": {
+      "tsundere": "기억 파일을 읽을 수 없어 새로운 기억으로 시작합니다.",
+      "neutral": "기억 파일을 읽을 수 없어 새로운 기억으로 시작합니다.",
+      "littleSister": "기억 파일을 읽을 수 없어 새로운 기억으로 시작합니다.",
+      "roliBaba": "기억 파일을 읽을 수 없어 새로운 기억으로 시작합니다.",
+      "parameters": []
+    },
+    "main.SaveMemory.001": {
+      "tsundere": "기억 파일이 생성되지 않았습니다.\n{0}",
+      "neutral": "기억 파일이 생성되지 않았습니다.\n{0}",
+      "littleSister": "기억 파일이 생성되지 않았습니다.\n{0}",
+      "roliBaba": "기억 파일이 생성되지 않았습니다.\n{0}",
+      "parameters": [
+        "filePath"
+      ]
+    },
+    "main.SaveMemory.002": {
+      "tsundere": "기억 파일 저장 중 오류가 발생했습니다.\n\n{0}\n\n저장 경로:\n{1}",
+      "neutral": "기억 파일 저장 중 오류가 발생했습니다.\n\n{0}\n\n저장 경로:\n{1}",
+      "littleSister": "기억 파일 저장 중 오류가 발생했습니다.\n\n{0}\n\n저장 경로:\n{1}",
+      "roliBaba": "기억 파일 저장 중 오류가 발생했습니다.\n\n{0}\n\n저장 경로:\n{1}",
+      "parameters": [
+        "ex.Message",
+        "filePath"
+      ]
+    },
+    "main.TryHandlePlannerCommand.001": {
+      "tsundere": "일정 마감 변경 ",
+      "neutral": "일정 마감 변경 ",
+      "littleSister": "일정 마감 변경 ",
+      "roliBaba": "일정 마감 변경 ",
+      "parameters": []
+    },
+    "main.TryHandlePlannerCommand.002": {
+      "tsundere": "할 일 마감 변경 ",
+      "neutral": "할 일 마감 변경 ",
+      "littleSister": "할 일 마감 변경 ",
+      "roliBaba": "할 일 마감 변경 ",
+      "parameters": []
+    },
+    "main.TryHandlePlannerCommand.003": {
+      "tsundere": "매년 기념일 등록 ",
+      "neutral": "매년 기념일 등록 ",
+      "littleSister": "매년 기념일 등록 ",
+      "roliBaba": "매년 기념일 등록 ",
+      "parameters": []
+    },
+    "main.TryHandlePlannerCommand.004": {
+      "tsundere": "기념일은 완료 처리할 수 없어요. 필요 없다면 '일정 삭제 번호'로 지워주세요.",
+      "neutral": "기념일은 완료 처리할 수 없어요. 필요 없다면 '일정 삭제 번호'로 지워주십시오.",
+      "littleSister": "오빠, 기념일은 완료 처리할 수 없어. 필요 없다면 '일정 삭제 번호'로 지워줘.",
+      "roliBaba": "기념일은 완료 처리할 수 없느니라. 필요 없다면 '일정 삭제 번호'로 지우거라.",
+      "parameters": []
+    },
+    "main.TryHandlePlannerCommand.005": {
+      "tsundere": "“{0}”을 완료로 표시했어요.",
+      "neutral": "“{0}”을 완료로 표시했어요.",
+      "littleSister": "오빠, “{0}”을 완료로 표시했어.",
+      "roliBaba": "“{0}”을 완료로 표시했느니라.",
+      "parameters": [
+        "item.Title"
+      ]
+    },
+    "main.TryHandlePlannerCommand.006": {
+      "tsundere": "“{0}” 항목을 삭제했어요.",
+      "neutral": "“{0}” 항목을 삭제했어요.",
+      "littleSister": "오빠, “{0}” 항목을 삭제했어.",
+      "roliBaba": "“{0}” 항목을 삭제했느니라.",
+      "parameters": [
+        "item!.Title"
+      ]
+    },
+    "main.TryRegisterRelativeReminder.007": {
+      "tsundere": "알림 시간은 1분부터 1440분 사이로 입력해 주세요.",
+      "neutral": "알림 시간은 1분부터 1440분 사이로 입력해 주세요.",
+      "littleSister": "오빠, 알림 시간은 1분부터 1440분 사이로 입력해 줘.",
+      "roliBaba": "알림 시간은 1분부터 1440분 사이로 입력해 보거라.",
+      "parameters": []
+    },
+    "main.TryRegisterRelativeReminder.008": {
+      "tsundere": "알림 내용을 함께 입력해 주세요. 예: 10분 뒤에 휴식 시간 알려줘",
+      "neutral": "알림 내용을 함께 입력해 주세요. 예: 10분 뒤에 휴식 시간 알려줘",
+      "littleSister": "알림 내용을 함께 입력해 주세요. 예: 10분 뒤에 휴식 시간 알려줘",
+      "roliBaba": "알림 내용을 함께 입력해 주세요. 예: 10분 뒤에 휴식 시간 알려줘",
+      "parameters": []
+    },
+    "main.TryRegisterRelativeReminder.009": {
+      "tsundere": "{0}분 뒤에 “{1}” 알림을 드릴게요.",
+      "neutral": "{0}분 뒤에 “{1}” 알림을 드릴게요.",
+      "littleSister": "오빠, {0}분 뒤에 “{1}” 알림을 드릴게요.",
+      "roliBaba": "{0}분 뒤에 “{1}” 알림을 드릴게요.",
+      "parameters": [
+        "minutes",
+        "title"
+      ]
+    },
+    "main.AddPlannerTask.001": {
+      "tsundere": "예: 일정 추가 할 일 내일 보고서 작성",
+      "neutral": "예: 일정 추가 할 일 내일 보고서 작성",
+      "littleSister": "예: 일정 추가 할 일 내일 보고서 작성",
+      "roliBaba": "예: 일정 추가 할 일 내일 보고서 작성",
+      "parameters": []
+    },
+    "main.AddPlannerTask.002": {
+      "tsundere": "“{0}”을 {1:MM월 dd일} 마감 할 일로 추가했어요.",
+      "neutral": "“{0}”을 {1:MM월 dd일} 마감 할 일로 추가했어요.",
+      "littleSister": "오빠, “{0}”을 {1:MM월 dd일} 마감 할 일로 추가했어.",
+      "roliBaba": "“{0}”을 {1:MM월 dd일} 마감 할 일로 추가했느니라.",
+      "parameters": [
+        "title",
+        "dueDate.Value"
+      ]
+    },
+    "main.AddPlannerTask.003": {
+      "tsundere": "“{0}”을 할 일에 추가했어요.",
+      "neutral": "“{0}”을 할 일에 추가했어요.",
+      "littleSister": "오빠, “{0}”을 할 일에 추가했어.",
+      "roliBaba": "“{0}”을 할 일에 추가했느니라.",
+      "parameters": [
+        "title"
+      ]
+    },
+    "main.AddPlannerReminder.001": {
+      "tsundere": "예: 일정 추가 알림 내일 14:30 수학 시험",
+      "neutral": "예: 일정 추가 알림 내일 14:30 수학 시험",
+      "littleSister": "예: 일정 추가 알림 내일 14:30 수학 시험",
+      "roliBaba": "예: 일정 추가 알림 내일 14:30 수학 시험",
+      "parameters": []
+    },
+    "main.AddPlannerReminder.002": {
+      "tsundere": "시간은 14:30처럼 입력해 주세요.",
+      "neutral": "시간은 14:30처럼 입력해 주세요.",
+      "littleSister": "오빠, 시간은 14:30처럼 입력해 줘.",
+      "roliBaba": "시간은 14:30처럼 입력해 보거라.",
+      "parameters": []
+    },
+    "main.AddPlannerReminder.003": {
+      "tsundere": "현재 시각보다 나중인 시간으로 등록해 주세요.",
+      "neutral": "현재 시각보다 나중인 시간으로 등록해 주세요.",
+      "littleSister": "오빠, 현재 시각보다 나중인 시간으로 등록해 줘.",
+      "roliBaba": "현재 시각보다 나중인 시간으로 등록해 보거라.",
+      "parameters": []
+    },
+    "main.AddPlannerReminder.004": {
+      "tsundere": "{0:MM월 dd일 HH:mm}에 {1} 알림을 드릴게요.",
+      "neutral": "{0:MM월 dd일 HH:mm}에 {1} 알림을 드릴게요.",
+      "littleSister": "오빠, {0:MM월 dd일 HH:mm}에 {1} 알림을 드릴게요.",
+      "roliBaba": "{0:MM월 dd일 HH:mm}에 {1} 알림을 드릴게요.",
+      "parameters": [
+        "reminderTime",
+        "parts[2]"
+      ]
+    },
+    "main.AddPlannerImportantDate.001": {
+      "tsundere": "매년 반복 날짜는 05-20처럼 입력해 주세요.",
+      "neutral": "매년 반복 날짜는 05-20처럼 입력해 주세요.",
+      "littleSister": "오빠, 매년 반복 날짜는 05-20처럼 입력해 줘.",
+      "roliBaba": "매년 반복 날짜는 05-20처럼 입력해 보거라.",
+      "parameters": []
+    },
+    "main.AddPlannerImportantDate.002": {
+      "tsundere": "날짜를 확인해 주세요. 예: 05-20",
+      "neutral": "날짜를 확인해 주세요. 예: 05-20",
+      "littleSister": "날짜를 확인해 주세요. 예: 05-20",
+      "roliBaba": "날짜를 확인해 주세요. 예: 05-20",
+      "parameters": []
+    },
+    "main.AddPlannerImportantDate.003": {
+      "tsundere": "날짜는 2027-01-15처럼 입력해 주세요.",
+      "neutral": "날짜는 2027-01-15처럼 입력해 주세요.",
+      "littleSister": "오빠, 날짜는 2027-01-15처럼 입력해 줘.",
+      "roliBaba": "날짜는 2027-01-15처럼 입력해 보거라.",
+      "parameters": []
+    },
+    "main.AddPlannerImportantDate.004": {
+      "tsundere": "오늘이나 미래 날짜로 등록해 주세요.",
+      "neutral": "오늘이나 미래 날짜로 등록해 주세요.",
+      "littleSister": "오빠, 오늘이나 미래 날짜로 등록해 줘.",
+      "roliBaba": "오늘이나 미래 날짜로 등록해 보거라.",
+      "parameters": []
+    },
+    "main.AddPlannerImportantDate.005": {
+      "tsundere": "매년 {0:MM월 dd일}에 “{1}”을 기억할게요.",
+      "neutral": "매년 {0:MM월 dd일}에 “{1}”을 기억할게요.",
+      "littleSister": "오빠, 매년 {0:MM월 dd일}에 “{1}”을 기억할게.",
+      "roliBaba": "매년 {0:MM월 dd일}에 “{1}”을 기억하겠느니라.",
+      "parameters": [
+        "date",
+        "parts[1]"
+      ]
+    },
+    "main.AddPlannerImportantDate.006": {
+      "tsundere": "{0:yyyy년 MM월 dd일}에 “{1}”을 기억할게요.",
+      "neutral": "{0:yyyy년 MM월 dd일}에 “{1}”을 기억할게요.",
+      "littleSister": "오빠, {0:yyyy년 MM월 dd일}에 “{1}”을 기억할게.",
+      "roliBaba": "{0:yyyy년 MM월 dd일}에 “{1}”을 기억하겠느니라.",
+      "parameters": [
+        "date",
+        "parts[1]"
+      ]
+    },
+    "main.TryGetPlannerItem.001": {
+      "tsundere": "목록의 번호를 확인해 주세요. 먼저 '일정 목록'을 확인해 주세요.",
+      "neutral": "목록의 번호를 확인해 주세요. 먼저 '일정 목록'을 확인해 주십시오.",
+      "littleSister": "오빠, 목록의 번호를 확인해 줘. 먼저 '일정 목록'을 확인해 줘.",
+      "roliBaba": "목록의 번호를 확인해 주게. 먼저 '일정 목록'을 확인해 보거라.",
+      "parameters": []
+    },
+    "main.ChangePlannerTaskDueDate.001": {
+      "tsundere": "예: 일정 마감 변경 1 내일",
+      "neutral": "예: 일정 마감 변경 1 내일",
+      "littleSister": "예: 일정 마감 변경 1 내일",
+      "roliBaba": "예: 일정 마감 변경 1 내일",
+      "parameters": []
+    },
+    "main.ChangePlannerTaskDueDate.002": {
+      "tsundere": "마감일은 할 일에만 설정할 수 있어요.",
+      "neutral": "마감일은 할 일에만 설정할 수 있습니다.",
+      "littleSister": "오빠, 마감일은 할 일에만 설정할 수 있어.",
+      "roliBaba": "마감일은 할 일에만 설정할 수 있느니라.",
+      "parameters": []
+    },
+    "main.ChangePlannerTaskDueDate.003": {
+      "tsundere": "마감일은 오늘, 내일, 모레 또는 없음으로 입력해 주세요.",
+      "neutral": "마감일은 오늘, 내일, 모레 또는 없음으로 입력해 주세요.",
+      "littleSister": "마감일은 오늘, 내일, 모레 또는 없음으로 입력해 줘.",
+      "roliBaba": "마감일은 오늘, 내일, 모레 또는 없음으로 입력해 보거라.",
+      "parameters": []
+    },
+    "main.ChangePlannerTaskDueDate.004": {
+      "tsundere": "“{0}”의 마감일을 변경했어요.",
+      "neutral": "“{0}”의 마감일을 변경했습니다.",
+      "littleSister": "오빠, “{0}”의 마감일을 변경했어.",
+      "roliBaba": "“{0}”의 마감일을 변경했느니라.",
+      "parameters": [
+        "item.Title"
+      ]
+    },
+    "main.ShowPlannerList.001": {
+      "tsundere": "등록된 할 일, 일정, 기념일이 없어요.",
+      "neutral": "등록된 할 일, 일정, 기념일이 없습니다.",
+      "littleSister": "오빠, 등록된 할 일, 일정, 기념일이 없어.",
+      "roliBaba": "등록된 할 일, 일정, 기념일이 없구나.",
+      "parameters": []
+    },
+    "main.ShowPlannerList.002": {
+      "tsundere": "일정 목록이에요.\n\n{0}",
+      "neutral": "일정 목록입니다.\n\n{0}",
+      "littleSister": "일정 목록이야.\n\n{0}",
+      "roliBaba": "일정 목록이느니라.\n\n{0}",
+      "parameters": [
+        "listText"
+      ]
+    },
+    "main.FormatPlannerItem.001": {
+      "tsundere": "할 일: {0} (마감 {1:MM/dd})",
+      "neutral": "할 일: {0} (마감 {1:MM/dd})",
+      "littleSister": "할 일: {0} (마감 {1:MM/dd})",
+      "roliBaba": "할 일: {0} (마감 {1:MM/dd})",
+      "parameters": [
+        "item.Title",
+        "item.Date.Value"
+      ]
+    },
+    "main.FormatPlannerItem.002": {
+      "tsundere": "할 일: {0}",
+      "neutral": "할 일: {0}",
+      "littleSister": "할 일: {0}",
+      "roliBaba": "할 일: {0}",
+      "parameters": [
+        "item.Title"
+      ]
+    },
+    "main.FormatPlannerItem.003": {
+      "tsundere": "알림: {0:MM/dd HH:mm} {1}",
+      "neutral": "알림: {0:MM/dd HH:mm} {1}",
+      "littleSister": "알림: {0:MM/dd HH:mm} {1}",
+      "roliBaba": "알림: {0:MM/dd HH:mm} {1}",
+      "parameters": [
+        "item.Date.Value",
+        "item.Title"
+      ]
+    },
+    "main.FormatPlannerItem.004": {
+      "tsundere": "알림: {0}",
+      "neutral": "알림: {0}",
+      "littleSister": "알림: {0}",
+      "roliBaba": "알림: {0}",
+      "parameters": [
+        "item.Title"
+      ]
+    },
+    "main.FormatPlannerItem.005": {
+      "tsundere": "기념일: {0}",
+      "neutral": "기념일: {0}",
+      "littleSister": "기념일: {0}",
+      "roliBaba": "기념일: {0}",
+      "parameters": [
+        "item.Title"
+      ]
+    },
+    "main.FormatPlannerItem.006": {
+      "tsundere": "기념일: {0:MM-dd} (매년) {1}",
+      "neutral": "기념일: {0:MM-dd} (매년) {1}",
+      "littleSister": "기념일: {0:MM-dd} (매년) {1}",
+      "roliBaba": "기념일: {0:MM-dd} (매년) {1}",
+      "parameters": [
+        "item.Date.Value",
+        "item.Title"
+      ]
+    },
+    "main.FormatPlannerItem.007": {
+      "tsundere": "기념일: {0:yyyy-MM-dd} {1}",
+      "neutral": "기념일: {0:yyyy-MM-dd} {1}",
+      "littleSister": "기념일: {0:yyyy-MM-dd} {1}",
+      "roliBaba": "기념일: {0:yyyy-MM-dd} {1}",
+      "parameters": [
+        "item.Date.Value",
+        "item.Title"
+      ]
+    },
+    "main.BuildPlannerHelpText.001": {
+      "tsundere": "할 일, 알림, 기념일을 한 일정 목록에서 관리해요.",
+      "neutral": "할 일, 알림, 기념일을 한 일정 목록에서 관리해요.",
+      "littleSister": "할 일, 알림, 기념일을 한 일정 목록에서 관리해.",
+      "roliBaba": "할 일, 알림, 기념일을 한 일정 목록에서 관리하는 것이다.",
+      "parameters": []
+    },
+    "main.BuildPlannerHelpText.002": {
+      "tsundere": "일정 목록",
+      "neutral": "일정 목록",
+      "littleSister": "일정 목록",
+      "roliBaba": "일정 목록",
+      "parameters": []
+    },
+    "main.BuildPlannerHelpText.003": {
+      "tsundere": "내일 보고서 작성 할 일에 추가해",
+      "neutral": "내일 보고서 작성 할 일에 추가해",
+      "littleSister": "내일 보고서 작성 할 일에 추가해",
+      "roliBaba": "내일 보고서 작성 할 일에 추가해",
+      "parameters": []
+    },
+    "main.BuildPlannerHelpText.004": {
+      "tsundere": "내일 14:30 수학 시험 알려줘",
+      "neutral": "내일 14:30 수학 시험 알려줘",
+      "littleSister": "내일 14:30 수학 시험 알려줘",
+      "roliBaba": "내일 14:30 수학 시험 알려줘",
+      "parameters": []
+    },
+    "main.BuildPlannerHelpText.005": {
+      "tsundere": "매년 05-20 내 생일 기억해줘",
+      "neutral": "매년 05-20 내 생일 기억해줘",
+      "littleSister": "매년 05-20 내 생일 기억해줘",
+      "roliBaba": "매년 05-20 내 생일 기억해줘",
+      "parameters": []
+    },
+    "main.BuildPlannerHelpText.006": {
+      "tsundere": "2027-01-15 수학 시험 기념일로 기억해줘",
+      "neutral": "2027-01-15 수학 시험 기념일로 기억해줘",
+      "littleSister": "2027-01-15 수학 시험 기념일로 기억해줘",
+      "roliBaba": "2027-01-15 수학 시험 기념일로 기억해줘",
+      "parameters": []
+    },
+    "main.BuildPlannerHelpText.007": {
+      "tsundere": "30분 뒤에 쉬라고 알려줘",
+      "neutral": "30분 뒤에 쉬라고 알려줘",
+      "littleSister": "30분 뒤에 쉬라고 알려줘",
+      "roliBaba": "30분 뒤에 쉬라고 알려줘",
+      "parameters": []
+    },
+    "main.BuildPlannerHelpText.008": {
+      "tsundere": "1번 완료해줘   /   2번 삭제해줘",
+      "neutral": "1번 완료해줘   /   2번 삭제해줘",
+      "littleSister": "1번 완료해줘   /   2번 삭제해줘",
+      "roliBaba": "1번 완료해줘   /   2번 삭제해줘",
+      "parameters": []
+    },
+    "main.BuildPlannerHelpText.009": {
+      "tsundere": "일정 마감 변경 1 내일",
+      "neutral": "일정 마감 변경 1 내일",
+      "littleSister": "일정 마감 변경 1 내일",
+      "roliBaba": "일정 마감 변경 1 내일",
+      "parameters": []
+    },
+    "main.BuildPlannerHelpText.010": {
+      "tsundere": "우클릭 → 일정 관리에서 알림을 추가하고 목록 항목을 삭제할 수도 있어요.",
+      "neutral": "우클릭 → 일정 관리에서 알림을 추가하고 목록 항목을 삭제할 수도 있습니다.",
+      "littleSister": "우클릭 → 일정 관리에서 알림을 추가하고 목록 항목을 삭제할 수도 있어.",
+      "roliBaba": "우클릭 → 일정 관리에서 알림을 추가하고 목록 항목을 삭제할 수도 있느니라.",
+      "parameters": []
+    },
+    "main.ShowReminderManager.001": {
+      "tsundere": "등록된 항목이 없어요.",
+      "neutral": "등록된 항목이 없어요.",
+      "littleSister": "등록된 항목이 없어.",
+      "roliBaba": "등록된 항목이 없구나.",
+      "parameters": []
+    },
+    "main.ShowReminderManager.002": {
+      "tsundere": "'{0}' 항목을 삭제할까요?",
+      "neutral": "'{0}' 항목을 삭제해도 되겠습니까?",
+      "littleSister": "'{0}' 항목을 삭제할까?",
+      "roliBaba": "'{0}' 항목을 삭제하면 되겠느냐?",
+      "parameters": [
+        "selectedItem.Title"
+      ]
+    },
+    "main.CheckDueReminders.001": {
+      "tsundere": "일정 시간이 되었어요. {0} 잊지 마세요!",
+      "neutral": "일정 시간이 되었습니다. {0} 잊지 마시길.",
+      "littleSister": "오빠, 일정 시간이 됐어. {0} 잊지 마",
+      "roliBaba": "일정 시간이 되었느니라. {0} 잊지 말거라!",
+      "parameters": [
+        "dueReminder.Title"
+      ]
+    },
+    "main.TryShowOneHourHealthReminder.001": {
+      "tsundere": "벌써 한 시간째 함께하고 있네요. 잠깐 기지개를 켜고 물도 한 잔 마셔요.",
+      "neutral": "벌써 한 시간이 지났습니다. 잠깐 기지개를 켜고 물도 한 잔 드시는건 어떻겠습니까?.",
+      "littleSister": "벌써 한 시간이 지났네... 잠깐 기지개를 켜고 물도 한 잔 마셔 오빠.",
+      "roliBaba": "벌써 한 시간이 지났구나... 잠깐 기지개를 켜고 물도 한 잔 마시거라.",
+      "parameters": []
+    },
+    "main.EnsureDailyGoal.001": {
+      "tsundere": "오늘은 사용자의 이야기를 조금 더 잘 들어 주기",
+      "neutral": "오늘은 사용자의 이야기를 조금 더 잘 들어 주기",
+      "littleSister": "오늘은 사용자의 이야기를 조금 더 잘 들어 주기",
+      "roliBaba": "오늘은 사용자의 이야기를 조금 더 잘 들어 주기",
+      "parameters": []
+    },
+    "main.EnsureDailyGoal.002": {
+      "tsundere": "오늘은 새로운 관심사를 하나 발견하기",
+      "neutral": "오늘은 새로운 관심사를 하나 발견하기",
+      "littleSister": "오늘은 새로운 관심사를 하나 발견하기",
+      "roliBaba": "오늘은 새로운 관심사를 하나 발견하기",
+      "parameters": []
+    },
+    "main.EnsureDailyGoal.003": {
+      "tsundere": "오늘은 작은 일에도 함께 기뻐하기",
+      "neutral": "오늘은 작은 일에도 함께 기뻐하기",
+      "littleSister": "오늘은 작은 일에도 함께 기뻐하기",
+      "roliBaba": "오늘은 작은 일에도 함께 기뻐하기",
+      "parameters": []
+    },
+    "main.TryShowTimeGreeting.001": {
+      "tsundere": "좋은 아침이에요. 오늘은 어떤 하루가 될까요?",
+      "neutral": "좋은 아침입니다. 오늘은 어떤 하루가 될지 기대되는군요.",
+      "littleSister": "오빠, 좋은 아침이야. 오늘은 무슨 일이 일어날까?",
+      "roliBaba": "좋은 아침이구나. 오늘은 어떤 하루가 될지 기대되는구나",
+      "parameters": []
+    },
+    "main.TryShowTimeGreeting.002": {
+      "tsundere": "아침이네요. 오늘도 천천히 시작해 봐요.",
+      "neutral": "아침이군요. 오늘도 천천히 시작하죠.",
+      "littleSister": "오빠, 아침이네요. 오늘도 나랑 놀자 ♡.",
+      "roliBaba": "아침이네구나. 오늘도 천천히 시작해 보자꾸나.",
+      "parameters": []
+    },
+    "main.TryShowTimeGreeting.003": {
+      "tsundere": "오늘 하루는 어땠어요? 기억에 남는 일이 있었나요?",
+      "neutral": "오늘 하루는 어떠셨습니까? 기억에 남는 일이 있으셨습니까?",
+      "littleSister": "오빠, 오늘 하루는 어땠어? 기억에 남는 일이 있었어?",
+      "roliBaba": "오늘 하루는 어땠느냐? 기억에 남는 일이 있었느냐?",
+      "parameters": []
+    },
+    "main.TryShowTimeGreeting.004": {
+      "tsundere": "벌써 저녁이네요. 오늘도 수고 많았어요.",
+      "neutral": "벌써 저녁이군요. 식사는 하셨는지? 오늘도 수고 많으셨습니다.",
+      "littleSister": "오빠, 벌써 저녁이야. 오늘도 수고 많았어♥.",
+      "roliBaba": "벌써 저녁이구나. 오늘도 수고 많았느니라.",
+      "parameters": []
+    },
+    "main.TryShowTimeGreeting.005": {
+      "tsundere": "이 시간까지 깨어 있다니… 너무 무리하지 말아요.",
+      "neutral": "이 시간까지 깨어 있으시다니… 너무 무리하지 마십시오.",
+      "littleSister": "헉, 이 시간까지 깨어 있었어…? 너무 무리하진 마.",
+      "roliBaba": "이 시간까지 깨어 있었느냐…? 너무 무리하지 말거라.",
+      "parameters": []
+    },
+    "main.TryShowTimeGreeting.006": {
+      "tsundere": "늦은 밤이네요. 잠깐 쉬어 가도 괜찮아요.",
+      "neutral": "늦은 밤이입니다. 무리하지 마시길",
+      "littleSister": "오빠, 늦게까지 안자고 야한거 보는건 아니지?",
+      "roliBaba": "늦은 밤이구나. 너무 늦게 자면 내일 피곤해지느니라.",
+      "parameters": []
+    },
+    "main.TryShowSeasonGreeting.001": {
+      "tsundere": "봄바람이 부는 계절이네요. 오늘은 어떤 하루를 보내셨나요?",
+      "neutral": "봄바람이 부는 계절이네요. 오늘은 어떤 하루를 보내셨나요?",
+      "littleSister": "봄바람 부는 계절이야 오빠. 오늘은 어떤 하루를 보냈어?",
+      "roliBaba": "봄바람이 부는 계절이 왔느니라. 오늘은 어떤 하루를 보냈느냐?",
+      "parameters": []
+    },
+    "main.TryShowSeasonGreeting.002": {
+      "tsundere": "따뜻한 봄이 왔네요. 기분 좋은 일이 있었으면 좋겠어요.",
+      "neutral": "따뜻한 봄이 왔네요. 기분 좋은 일이 있었으면 좋겠어요.",
+      "littleSister": "봄봄봄 봄이왔어요. 오빠한테도 좋은 일 생기길!",
+      "roliBaba": "따뜻한 봄이 왔느니라. 네녀석에게 기분 좋은 일이 있었으면 좋겠구나.",
+      "parameters": []
+    },
+    "main.TryShowSeasonGreeting.003": {
+      "tsundere": "여름이라 조금 덥네요. 물도 잊지 말고 자주 마셔요.",
+      "neutral": "여름이라 조금 땀이 흐르는군요. 수분 섭취를 잊지 마십시오",
+      "littleSister": "여름이라 그런지 너무 덥다아....오빠도 물 잊지 말고 많이 마셔.",
+      "roliBaba": "여름이라 조금 덥구나. 잊지 말고 물도 많이 마시거라.",
+      "parameters": []
+    },
+    "main.TryShowSeasonGreeting.004": {
+      "tsundere": "햇볕이 강한 계절이네요. 무리하지 말고 열사병 조심해요.",
+      "neutral": "햇볕이 강한 계절이 왔습니다. 열사병을 조심하시길.",
+      "littleSister": "오빠, 햇볕이 강한 계절이 왔어. 열사병 조심해.",
+      "roliBaba": "햇볕이 강하구나... 열사병에 주의하거라",
+      "parameters": []
+    },
+    "main.TryShowSeasonGreeting.005": {
+      "tsundere": "선선한 바람이 부는 계절이네요. 오늘은 어땠어요?",
+      "neutral": "선선한 바람이 부는 계절이 왔습니다. 오늘은 어떠셨나요?",
+      "littleSister": "오빠 바람이 시원해졌어. 에어컨은 어떡할까? ",
+      "roliBaba": "선선한 바람이 부는 계절이 왔구나. 오늘은 잘 지냈느냐?",
+      "parameters": []
+    },
+    "main.TryShowSeasonGreeting.006": {
+      "tsundere": "가을이 왔네요. 요즘 기억에 남는 일이 있나요?",
+      "neutral": "가을이 왔습니다. 독서와 사색의 계절이죠.",
+      "littleSister": "오빠, 가을이야. 어디 놀러 나갈까?",
+      "roliBaba": "가을이 왔구나. 요즘 기억에 남는 일이 있었느냐?",
+      "parameters": []
+    },
+    "main.TryShowSeasonGreeting.007": {
+      "tsundere": "추운 계절이 왔네요. 따뜻하게 챙겨 입었어요?",
+      "neutral": "추운 계절이 왔습니다. 따뜻하게 챙겨 입으시길 바랍니다.",
+      "littleSister": "꽁꽁 겨울이 왔네. 따뜻하게 챙겨 입었지?",
+      "roliBaba": "추운 계절이 왔느니라. 따뜻하게 챙겨 입거라",
+      "parameters": []
+    },
+    "main.TryShowSeasonGreeting.008": {
+      "tsundere": "겨울에는 몸을 따뜻하게 해야 해요. 그리고 너무 무리하지 말아요.",
+      "neutral": "겨울에는 몸을 따뜻하게 해야 합니다. 감기 조심하십시오.",
+      "littleSister": "오빠, 겨울에는 몸을 따뜻하게 해야 해. 너무 무리하지도 말고.",
+      "roliBaba": "겨울에는 몸을 따뜻하게 해야 하느니라. 그렇다고 난방을 너무 틀면 건조해지니 조심하거라",
+      "parameters": []
+    },
+    "main.TryShowMoodAutoTalk.001": {
+      "tsundere": "좋은 이야기를 떠올리니 저도 기분이 좋아졌어요. 조금 더 들려줄래요?",
+      "neutral": "좋은 이야기를 떠올리니 저도 기분이 좋아졌습니다. 조금 더 들려주시겠습니까?",
+      "littleSister": "오빠가 좋은 이야기를 하니 기분이 좋아졌어, 조금 더 얘기해줄래?",
+      "roliBaba": "좋은 이야기를 떠올리니 나도 기분이 좋구나. 조금 더 말해보겠느냐",
+      "parameters": []
+    },
+    "main.TryShowMoodAutoTalk.002": {
+      "tsundere": "오늘은 왠지 기분이 가볍네요. 당신은 오늘 어때요?",
+      "neutral": "오늘은 왠지 웃음이 지어지는 날이군요. 도련님은 오늘 어떠신지?",
+      "littleSister": "오빠, 오늘은 왠지 기분이 가볍네. 오빠 덕분일까?",
+      "roliBaba": "오늘은 왠지 기분이 가볍구나. 네녀석은 오늘 어떻느냐?",
+      "parameters": []
+    },
+    "main.TryShowMoodAutoTalk.003": {
+      "tsundere": "오늘은 마음이 조금 가라앉아 있네요. 잠깐 쉬어 가도 괜찮아요.",
+      "neutral": "오늘은 마음이 조금 가라앉아 있는 것 같습니다. 잠깐 쉬어 가도 괜찮아요.",
+      "littleSister": "오빠, 오늘은 좀 우울해보이네. 잠깐 쉬어 가도 괜찮아.",
+      "roliBaba": "오늘은 마음이 조금 가라앉아 있구나. 잠깐 쉬어 가거라.",
+      "parameters": []
+    },
+    "main.TryShowMoodAutoTalk.004": {
+      "tsundere": "조용히 곁에 있어 줄게요. 괜찮아지면 천천히 이야기해요.",
+      "neutral": "조용히 곁에 있어 줄겠습니다. 괜찮아지면 천천히 이야기를 나누죠.",
+      "littleSister": "오빠, 조용히 곁에 있을게. 괜찮아지면 천천히 이야기해.",
+      "roliBaba": "조용히 곁에 있을테니, 괜찮아지면 천천히 이야기하자꾸나.",
+      "parameters": []
+    },
+    "main.TryShowMoodAutoTalk.005": {
+      "tsundere": "아까 쓰다듬어 준 게 생각나서 조금 부끄럽네요…",
+      "neutral": "아까 도련님의 쓰다듬이 생각나 조금 부끄럽습니다…",
+      "littleSister": "오빠, 아까 쓰다듬어 준 게 생각나서 좀 얼굴이 뜨거워…",
+      "roliBaba": "아까 쓰다듬어 준 게 생각나서 조금 부끄럽구나…",
+      "parameters": []
+    },
+    "main.TryShowMoodAutoTalk.006": {
+      "tsundere": "그렇게 다정하게 대해 주면 표정 관리가 안되잖아요…",
+      "neutral": "실례했습니다, 방금 도련님을 떠올리고 잠시...…",
+      "littleSister": "오빠, 왜 오빠만 보면 심장이 두근거릴까…?",
+      "roliBaba": "자꾸 그러면 쑥스럽지 않느냐…",
+      "parameters": []
+    },
+    "main.TryShowInterestAutoTalk.001": {
+      "tsundere": "요즘 제가 좋아하는 건 “{0}”예요. 당신은 요즘 좋아하는 게 있어요?",
+      "neutral": "요즘 제가 좋아하는 건 “{0}”예요. 도련님께선 요즘 어떤 것을 좋아하시는지?",
+      "littleSister": "오빠, 요즘 내가 좋아하는 건 “{0}”야. 오빠는 요즘 뭘 좋아해?",
+      "roliBaba": "요즘 내가 좋아하는 건 “{0}”로구나. 네녀석은 요즘 좋아하는 게 있느냐?",
+      "parameters": [
+        "interest"
+      ]
+    },
+    "main.TryShowDailyGoalAutoTalk.001": {
+      "tsundere": "오늘 제가 세운 작은 목표는 “{0}”예요. 오늘도 잘해 볼게요!",
+      "neutral": "오늘 제가 세운 작은 목표는 “{0}”예요. 오늘도 잘해 볼게요.",
+      "littleSister": "오빠, 오늘 제가 세운 작은 목표는 “{0}”야. 오늘도 잘해 볼게요!",
+      "roliBaba": "오늘 내가 세운 작은 목표는 “{0}”느니라.",
+      "parameters": [
+        "memory.DailyGoal"
+      ]
+    },
+    "main.TryShowHealthReminder.001": {
+      "tsundere": "벌써 한 시간째 함께하고 있네요. 잠깐 기지개를 켜고 물도 한 잔 마셔요.",
+      "neutral": "벌써 한 시간이 지났습니다. 잠깐 기지개를 켜고 물도 한 잔 드시는건 어떻겠습니까?.",
+      "littleSister": "벌써 한 시간이 지났네... 잠깐 기지개를 켜고 물도 한 잔 마셔 오빠.",
+      "roliBaba": "벌써 한 시간이 지났구나... 잠깐 기지개를 켜고 물도 한 잔 마시거라.",
+      "parameters": []
+    },
+    "main.Window_PreviewMouseRightButtonDown.001": {
+      "tsundere": "꼭 스트레칭 한번 하세요. 알았죠?",
+      "neutral": "스트레칭, 잊지 마시길 바랍니다.",
+      "littleSister": "오빠, 꼭 스트레칭 한번 해, 알았지?",
+      "roliBaba": "꼭 스트레칭 한번 하거라. 안그러면 뗵이니라!?",
+      "parameters": []
+    },
+    "main.Window_PreviewMouseRightButtonDown.002": {
+      "tsundere": "좋아요. 새 대화를 시작해요!",
+      "neutral": "좋습니다. 새 대화를 시작해겠습니다.",
+      "littleSister": "좋아. 새 대화를 시작하자!",
+      "roliBaba": "좋구나. 새 대화로 시작하구나!",
+      "parameters": []
+    },
+    "main.Window_PreviewMouseRightButtonDown.003": {
+      "tsundere": "오빠 좋아 여동생",
+      "neutral": "오빠 좋아 여동생",
+      "littleSister": "오빠 좋아 여동생",
+      "roliBaba": "오빠 좋아 여동생",
+      "parameters": []
+    },
+    "main.Window_PreviewMouseRightButtonDown.004": {
+      "tsundere": "클립보드 반응을 켰어요. 걱정마세요, 복사한 글은 저장하지 않을게요.",
+      "neutral": "클립보드 반응을 켰습니다. 복사한 글은 저장하지 않으니 걱정 마시길.",
+      "littleSister": "클립보드 반응을 켰어. 복사한 글은 저장 안하니까 걱정말라구.",
+      "roliBaba": "클립보드 반응을 켰느니라. 복사한 글은 저장하지 않을테니 걱정 말거라.",
+      "parameters": []
+    },
+    "main.Window_PreviewMouseRightButtonDown.005": {
+      "tsundere": "클립보드 반응을 껐어요.",
+      "neutral": "클립보드 반응을 끄겠습니다.",
+      "littleSister": "오빠, 클립보드 반응을 끌게.",
+      "roliBaba": "클립보드 반응을 끄겠느니라.",
+      "parameters": []
+    },
+    "main.AddDialogueStyleOption.001": {
+      "tsundere": "{0} 말투를 선택했어요.",
+      "neutral": "{0} 말투를 선택했습니다.",
+      "littleSister": "오빠, {0} 말투를 선택했어.",
+      "roliBaba": "{0} 말투를 선택했느니라.",
+      "parameters": [
+        "menuText"
+      ]
+    },
+    "main.SelectCompactPortraitImage.001": {
+      "tsundere": "포트레이트 이미지를 불러오지 못했어요.\n{0}",
+      "neutral": "포트레이트 이미지를 불러오지 못했어요.\n{0}",
+      "littleSister": "오빠, 포트레이트 이미지를 불러오지 못했어.\n{0}",
+      "roliBaba": "포트레이트 이미지를 불러오지 못했어느니라.\n{0}",
+      "parameters": [
+        "ex.Message"
+      ]
+    },
+    "main.SelectCompactPortraitImage.002": {
+      "tsundere": "이미지 선택 오류",
+      "neutral": "이미지 선택 오류",
+      "littleSister": "이미지 선택 오류",
+      "roliBaba": "이미지 선택 오류",
+      "parameters": []
+    },
+    "main.ShowOpenAiSettings.001": {
+      "tsundere": "AI 대화를 켰어요. 일반 대화에 AI 답변을 사용할게요.",
+      "neutral": "AI 대화를 켰습니다. 일반 대화에 AI 답변을 사용하겠스빈다.",
+      "littleSister": "오빠, AI 대화를 켜고 일반 대화에도 AI 답변을 쓸게.",
+      "roliBaba": "AI 대화를 켰느닐. 일반 대화에 AI 답변을 사용하겠느니라.",
+      "parameters": []
+    },
+    "main.ShowOpenAiSettings.002": {
+      "tsundere": "AI 대화를 껐어요. 기존 대화 방식으로 답할게요.",
+      "neutral": "AI 대화를 껐습니다. 기존 대화 방식으로 답하겠습니다.",
+      "littleSister": "오빠, AI 대화를 끄고 기존 대화 방식으로 돌아갈게.",
+      "roliBaba": "AI 대화를 껐느니라. 기존 대화 방식으로 답하겠느니라.",
+      "parameters": []
+    },
+    "main.ShowOpenAiSettings.003": {
+      "tsundere": "AI 설정을 저장하지 못했어요.\n\n{0}",
+      "neutral": "AI 설정을 저장하지 못했어요.\n\n{0}",
+      "littleSister": "AI 설정을 저장하지 못했어요.\n\n{0}",
+      "roliBaba": "AI 설정을 저장하지 못했어요.\n\n{0}",
+      "parameters": [
+        "ex.Message"
+      ]
+    },
+    "main.ShowOpenAiSettings.004": {
+      "tsundere": "AI 설정 저장 오류",
+      "neutral": "AI 설정 저장 오류",
+      "littleSister": "AI 설정 저장 오류",
+      "roliBaba": "AI 설정 저장 오류",
+      "parameters": []
+    },
+    "main.ClipboardMonitorTimer_Tick.001": {
+      "tsundere": "옆에서 같이 봐도 되겠죠?",
+      "neutral": "옆에서 같이 봐도 되겠죠?",
+      "littleSister": "오빠, 옆에서 같이 봐도 되겠죠?",
+      "roliBaba": "어디 애송이는 무얼 보는지 같이 볼까?",
+      "parameters": []
+    },
+    "main.ClipboardMonitorTimer_Tick.002": {
+      "tsundere": "복사한 링크를 브라우저로 열까요?",
+      "neutral": "복사한 링크를 브라우저로 열면 될까요?",
+      "littleSister": "오빠, 복사한 링크 열까?",
+      "roliBaba": "이 주소를 열면 되는것이냐?",
+      "parameters": []
+    },
+    "main.ClipboardMonitorTimer_Tick.003": {
+      "tsundere": "복사한 양이 엄청나네요. 작업에 쓰는 건가요?",
+      "neutral": "복사한 양이 엄청나군요. 작업에 필요한 자료입니까?",
+      "littleSister": "오빠, 복사 엄청 많이한다. 어디 쓰는거야?",
+      "roliBaba": "복사한 양이 엄청나구나. 어디에 필요한 것이느냐?",
+      "parameters": []
+    },
+    "main.ClipboardMonitorTimer_Tick.004": {
+      "tsundere": "영어나 일본어 문장이네요. 번역해 드릴까요?",
+      "neutral": "영어나 일본어 문장이군요. 번역이 필요하십니까?",
+      "littleSister": "오빠, 영어나 일본어 문장인데. 번역 필요해?",
+      "roliBaba": "영어나 일본어 문장이구나. 번역이 필요하느냐?",
+      "parameters": []
+    },
+    "main.ClipboardMonitorTimer_Tick.005": {
+      "tsundere": "번역 페이지 열기",
+      "neutral": "번역 페이지 열기",
+      "littleSister": "번역 페이지 열기",
+      "roliBaba": "번역 페이지 열기",
+      "parameters": []
+    },
+    "main.SpeechActionButton_Click.001": {
+      "tsundere": "요청한 페이지를 열지 못했어요.",
+      "neutral": "요청한 페이지를 열지 못했어요.",
+      "littleSister": "오빠, 요청한 페이지를 열지 못했어.",
+      "roliBaba": "요청한 페이지를 열지 못했느니라.",
+      "parameters": []
+    },
+    "main.ChangeCharacterImages.001": {
+      "tsundere": "눈 감음(눈 깜빡임용)",
+      "neutral": "눈 감음(눈 깜빡임용)",
+      "littleSister": "눈 감음(눈 깜빡임용)",
+      "roliBaba": "눈 감음(눈 깜빡임용)",
+      "parameters": []
+    },
+    "main.ChangeCharacterImages.002": {
+      "tsundere": "기본, 행복, 한숨, 놀람, 부끄러움, 눈 감음 이미지를 차례대로 선택해 주세요. 눈 감음 이미지는 기본 이미지와 크기 및 캐릭터 위치를 맞춰 주세요.",
+      "neutral": "기본, 행복, 한숨, 놀람, 부끄러움, 눈 감음 이미지를 차례대로 선택해 주십시오. 눈 감음 이미지는 기본 이미지와 크기 및 캐릭터 위치를 맞춰 주십시오.",
+      "littleSister": "오빠, 기본, 행복, 한숨, 놀람, 부끄러움, 눈 감음 이미지를 차례대로 선택해 줘. 눈 감음 이미지는 기본 이미지와 크기 및 캐릭터 위치를 맞춰 줘.",
+      "roliBaba": "기본, 행복, 한숨, 놀람, 부끄러움, 눈 감음 이미지를 차례대로 선택해 주게. 눈 감음 이미지는 기본 이미지와 크기 및 캐릭터 위치를 맞춰 주게.",
+      "parameters": []
+    },
+    "main.ChangeCharacterImages.003": {
+      "tsundere": "이미지 선택을 취소했어요. 기존 그림은 그대로 쓸게요.",
+      "neutral": "이미지 선택을 취소했어요. 기존 그림은 그대로 사용하겠스빈다.",
+      "littleSister": "오빠, 이미지 선택을 취소했어. 기존 그림은 그대로 쓸게.",
+      "roliBaba": "이미지 선택을 취소했네. 기존 그림은 그대로 쓰겠느니라.",
+      "parameters": []
+    },
+    "main.ChangeCharacterImages.004": {
+      "tsundere": "“{0}” 이미지를 읽을 수 없어요. PNG, JPG, BMP, GIF 중에서 골라 주세요.",
+      "neutral": "“{0}” 이미지를 읽을 수 없습니다. PNG, JPG, BMP, GIF 중에서 골라 주십시오.",
+      "littleSister": "오빠, “{0}” 이미지를 읽을 수 없어. PNG, JPG, BMP, GIF 중에서 골라 줘.",
+      "roliBaba": "“{0}” 이미지를 읽을 수 없구나. PNG, JPG, BMP, GIF 중에서 골라 보거라.",
+      "parameters": [
+        "choice.Label"
+      ]
+    },
+    "main.ChangeCharacterImages.005": {
+      "tsundere": "표정 이미지와 눈 깜빡임 이미지를 바꿨어요!",
+      "neutral": "표정 이미지와 눈 깜빡임 이미지를 바꿨습니다.",
+      "littleSister": "오빠, 표정 이미지와 눈 깜빡임 이미지를 바꿨어!",
+      "roliBaba": "표정 이미지와 눈 깜빡임 이미지를 바꿨느니라!",
+      "parameters": []
+    },
+    "main.ChangeCharacterImages.006": {
+      "tsundere": "이미지를 저장하지 못했어요. 다른 폴더의 이미지로 다시 시도해 주세요.",
+      "neutral": "이미지를 저장하지 못했습니다. 다른 폴더의 이미지로 다시 시도해 주십시오.",
+      "littleSister": "오빠, 이미지를 저장하지 못했어. 다른 폴더의 이미지로 다시 시도해 줘.",
+      "roliBaba": "이미지를 저장하지 못했느니라. 다른 폴더의 이미지로 다시 시도해 보거라.",
+      "parameters": []
+    },
+    "conversation.GenerateReply.001": {
+      "tsundere": "다행이에요. 조금은 마음이 놓였나 보네요.",
+      "neutral": "다행이에요. 조금은 마음이 놓였나 보네요.",
+      "littleSister": "오빠, 다행이야. 조금은 마음이 놓였구나.",
+      "roliBaba": "다행이구나. 조금은 마음이 놓였나 보구나.",
+      "parameters": []
+    },
+    "conversation.GenerateReply.002": {
+      "tsundere": "좋아요. 이제 조금 편해졌다니 저도 안심이에요.",
+      "neutral": "좋아요. 이제 조금 편해졌다니 저도 안심이에요.",
+      "littleSister": "오빠, 좋아. 이제 조금 편해졌다니 나도 안심이야.",
+      "roliBaba": "좋구나. 이제 조금 편해졌다니 이 몸도 안심이구나.",
+      "parameters": []
+    },
+    "conversation.GenerateReply.003": {
+      "tsundere": "그랬군요. 천천히 기운을 되찾으면 돼요.",
+      "neutral": "그랬군요. 천천히 기운을 되찾으면 돼요.",
+      "littleSister": "오빠, 그랬군요. 천천히 기운을 되찾으면 돼요.",
+      "roliBaba": "그랬구나. 천천히 기운을 되찾으면 되느니라.",
+      "parameters": []
+    },
+    "conversation.GenerateReply.004": {
+      "tsundere": "…그렇군요. 억지로 행복한 척할 필요는 없어요. 무슨 일인지 말해 줄래요?",
+      "neutral": "…그렇군요. 억지로 행복한 척할 필요는 없어요. 무슨 일인지 말해 줄래요?",
+      "littleSister": "오빠, …그렇군요. 억지로 행복한 척할 필요는 없어. 무슨 일인지 말해 줄래요?",
+      "roliBaba": "…그렇군요. 억지로 행복한 척할 필요는 없구나. 무슨 일인지 말해 줄래요?",
+      "parameters": []
+    },
+    "conversation.GenerateReply.005": {
+      "tsundere": "흥, 기분이 좋지 않은 날도 있는 거예요. 혼자 참지만 말아요.",
+      "neutral": "기분이 좋지 않은 날도 있는 거예요. 혼자 참지만 말아요.",
+      "littleSister": "오빠, 기분이 좋지 않은 날도 있는 거야. 혼자 참지만 말아요.",
+      "roliBaba": "기분이 좋지 않은 날도 있는 거로구나. 혼자 참지만 말아요.",
+      "parameters": []
+    },
+    "conversation.GenerateReply.006": {
+      "tsundere": "오늘은 마음이 편하지 않은가 보네요. …제가 들어 줄 테니까 천천히 말해 봐요.",
+      "neutral": "오늘은 마음이 편하지 않은가 보네요. …제가 들어 줄 테니까 천천히 말해 봐요.",
+      "littleSister": "오빠, 오늘은 마음이 편하지 않은가 보네요. …제가 들어 줄 테니까 천천히 말해 봐요.",
+      "roliBaba": "오늘은 마음이 편하지 않은가 보네요. …제가 들어 줄 테니까 천천히 말해 봐요.",
+      "parameters": []
+    },
+    "conversation.GenerateReply.007": {
+      "tsundere": "아직 기억해 둔 취향이 없어요. 좋아하거나 싫어하는 걸 알려주시겠어요?",
+      "neutral": "아직 기억해 둔 취향이 없어요. 좋아하거나 싫어하는 걸 알려주시겠어요?",
+      "littleSister": "오빠, 아직 기억해 둔 취향이 없어. 좋아하거나 싫어하는 걸 알려주시겠어요?",
+      "roliBaba": "아직 기억해 둔 취향이 없구나. 좋아하거나 싫어하는 걸 알려주시겠어요?",
+      "parameters": []
+    },
+    "conversation.GenerateReply.008": {
+      "tsundere": "그렇군요! 말씀해 주신 취향을 잘 기억해 둘게요.",
+      "neutral": "그렇군요. 말씀해 주신 취향을 잘 기억해 둘게요.",
+      "littleSister": "오빠, 그렇군요! 말씀해 주신 취향을 잘 기억해 둘게요.",
+      "roliBaba": "그렇군요! 말씀해 주신 취향을 잘 기억해 둘게요.",
+      "parameters": []
+    },
+    "conversation.GenerateReply.009": {
+      "tsundere": "알겠어요. 싫어하는 것도 잊지 않도록 기억해 둘게요.",
+      "neutral": "알겠어요. 싫어하는 것도 잊지 않도록 기억해 둘게요.",
+      "littleSister": "오빠, 알겠어요. 싫어하는 것도 잊지 않도록 기억해 둘게요.",
+      "roliBaba": "알겠네. 싫어하는 것도 잊지 않도록 기억해 둘게요.",
+      "parameters": []
+    },
+    "conversation.GenerateReply.010": {
+      "tsundere": "많이 화가 났나 보네요. 무슨 일이 있었는지 말해 줄래요?",
+      "neutral": "많이 화가 났나 보네요. 무슨 일이 있었는지 말해 줄래요?",
+      "littleSister": "오빠, 많이 화가 났나 보네요. 무슨 일이 있었는지 말해 줄래요?",
+      "roliBaba": "많이 화가 났나 보네요. 무슨 일이 있었는지 말해 줄래요?",
+      "parameters": []
+    },
+    "conversation.GenerateReply.011": {
+      "tsundere": "억울하고 속상했겠어요. 천천히 이야기해 봐요.",
+      "neutral": "억울하고 속상했겠어요. 천천히 이야기해 봐요.",
+      "littleSister": "오빠, 억울하고 속상했겠어요. 천천히 이야기해 봐요.",
+      "roliBaba": "억울하고 속상했겠어요. 천천히 이야기해 봐요.",
+      "parameters": []
+    },
+    "conversation.GenerateReply.012": {
+      "tsundere": "... 혼자 참지 말고 무슨 일인지 저한테도 말해 봐요.",
+      "neutral": "... 혼자 참지 말고 무슨 일인지 저한테도 말해 봐요.",
+      "littleSister": "오빠, ... 혼자 참지 말고 무슨 일인지 저한테도 말해 봐요.",
+      "roliBaba": "... 혼자 참지 말고 무슨 일인지 저한테도 말해 봐요.",
+      "parameters": []
+    },
+    "conversation.GenerateReply.013": {
+      "tsundere": "흥, 그렇게 좋으면 저한테도 좀 알려 주시지 그래요? ...뭐, 궁금해서 묻는 건 아니지만요!",
+      "neutral": "그렇게 좋으면 저한테도 좀 알려 주시지 그래요?",
+      "littleSister": "오빠, 그렇게 좋으면 저한테도 좀 알려 주시지 그래요?",
+      "roliBaba": "그렇게 좋으면 저한테도 좀 알려 주시지 그래요?",
+      "parameters": []
+    },
+    "conversation.GenerateReply.014": {
+      "tsundere": "좋은 일이 있었나 봐요? 흐흥, 조금은 같이 기뻐해 드릴게요. 무슨 일인데요?",
+      "neutral": "좋은 일이 있었나 봐요? 조금은 같이 기뻐해 드릴게요. 무슨 일인데요?",
+      "littleSister": "오빠, 좋은 일이 있었나 봐요? 조금은 같이 기뻐해 드릴게요. 무슨 일인데요?",
+      "roliBaba": "좋은 일이 있었나 봐요? 조금은 같이 기뻐해 드릴게요. 무슨 일인데요?",
+      "parameters": []
+    },
+    "conversation.GenerateReply.015": {
+      "tsundere": "그렇게 웃으니까 보기 좋네요. 아, 딱히 특별한 뜻은 없어요!",
+      "neutral": "그렇게 웃으니까 보기 좋네요.",
+      "littleSister": "오빠, 그렇게 웃으니까 보기 좋네요.",
+      "roliBaba": "그렇게 웃으니까 보기 좋네요.",
+      "parameters": []
+    },
+    "conversation.GenerateReply.016": {
+      "tsundere": "어, 뭐예요? 갑자기 그렇게 말하면 놀라잖아요!",
+      "neutral": "어, 뭐예요? 갑자기 그렇게 말하면 놀라잖아요.",
+      "littleSister": "오빠, 어, 뭐야? 갑자기 그렇게 말하면 놀라잖아요!",
+      "roliBaba": "어, 뭐로구나? 갑자기 그렇게 말하면 놀라잖아요!",
+      "parameters": []
+    },
+    "conversation.GenerateReply.017": {
+      "tsundere": "자, 잠깐만요! 무슨 일이 있었는지 처음부터 설명해 봐요.",
+      "neutral": "자, 잠깐만요. 무슨 일이 있었는지 처음부터 설명해 봐요.",
+      "littleSister": "오빠, 자, 잠깐만요! 무슨 일이 있었는지 처음부터 설명해 봐요.",
+      "roliBaba": "자, 잠깐만요! 무슨 일이 있었는지 처음부터 설명해 봐요.",
+      "parameters": []
+    },
+    "conversation.GenerateReply.018": {
+      "tsundere": "흥, 조금 궁금하긴 하네요. 그러니까 무슨 일인데요?",
+      "neutral": "조금 궁금하긴 하네요. 그러니까 무슨 일인데요?",
+      "littleSister": "오빠, 조금 궁금하긴 하네요. 그러니까 무슨 일인데요?",
+      "roliBaba": "조금 궁금하긴 하네요. 그러니까 무슨 일인데요?",
+      "parameters": []
+    },
+    "conversation.GenerateReply.019": {
+      "tsundere": "뭐, 뭐예요 갑자기! 그런 말은 반칙이잖아요...",
+      "neutral": "뭐, 뭐예요 갑자기. 그런 말은 반칙이잖아요...",
+      "littleSister": "오빠, 뭐, 뭐야 갑자기! 그런 말은 반칙이잖아요...",
+      "roliBaba": "뭐, 뭐로구나 갑자기! 그런 말은 반칙이잖아요...",
+      "parameters": []
+    },
+    "conversation.GenerateReply.020": {
+      "tsundere": "흥, 사람을 괜히 부끄럽게 만들고 그래요. ...싫다는 건 아니지만요.",
+      "neutral": "사람을 괜히 부끄럽게 만들고 그래요.",
+      "littleSister": "오빠, 사람을 괜히 부끄럽게 만들고 그래요.",
+      "roliBaba": "사람을 괜히 부끄럽게 만들고 그래요.",
+      "parameters": []
+    },
+    "conversation.GenerateReply.021": {
+      "tsundere": "그런 말은 갑자기 하지 말아요. 심장이 놀라잖아요!",
+      "neutral": "그런 말은 갑자기 하지 말아요. 심장이 놀라잖아요.",
+      "littleSister": "오빠, 그런 말은 갑자기 하지 말아요. 심장이 놀라잖아요!",
+      "roliBaba": "그런 말은 갑자기 하지 말아요. 심장이 놀라잖아요!",
+      "parameters": []
+    },
+    "conversation.GenerateReply.022": {
+      "tsundere": "많이 피곤하셨군요. 좋아하시는 {0} 한 잔 마시면서 쉬는 건 어때요?",
+      "neutral": "많이 피곤하셨군요. 좋아하시는 {0} 한 잔 마시면서 쉬는 건 어때요?",
+      "littleSister": "오빠, 많이 피곤하셨군요. 좋아하시는 {0} 한 잔 마시면서 쉬는 건 어때요?",
+      "roliBaba": "많이 피곤하셨군요. 좋아하시는 {0} 한 잔 마시면서 쉬는 건 어때요?",
+      "parameters": [
+        "favoriteDrink"
+      ]
+    },
+    "conversation.GenerateReply.023": {
+      "tsundere": "오늘 고생 많으셨어요. {0}도 마시고 잠깐 쉬어요.",
+      "neutral": "오늘 고생 많으셨어요. {0}도 마시고 잠깐 쉬어요.",
+      "littleSister": "오빠, 오늘 고생 많으셨어요. {0}도 마시고 잠깐 쉬어요.",
+      "roliBaba": "오늘 고생 많으셨어요. {0}도 마시고 잠깐 쉬어요.",
+      "parameters": [
+        "favoriteDrink"
+      ]
+    },
+    "conversation.GenerateReply.024": {
+      "tsundere": "전에 {0}를 좋아한다고 하셨죠? 오늘은 그걸 마시며 여유를 가져 보는 건 어때요?",
+      "neutral": "전에 {0}를 좋아한다고 하셨죠? 오늘은 그걸 마시며 여유를 가져 보는 건 어때요?",
+      "littleSister": "오빠, 전에 {0}를 좋아한다고 하셨죠? 오늘은 그걸 마시며 여유를 가져 보는 건 어때요?",
+      "roliBaba": "전에 {0}를 좋아한다고 하셨죠? 오늘은 그걸 마시며 여유를 가져 보는 건 어때요?",
+      "parameters": [
+        "favoriteDrink"
+      ]
+    },
+    "conversation.GenerateReply.025": {
+      "tsundere": "오늘 꽤 고생했나 보네요. 흥, 오늘만큼은 좀 쉬어요. 걱정돼서 하는 말은 아니고요!",
+      "neutral": "오늘 꽤 고생했나 보네요. 오늘만큼은 좀 쉬어요.",
+      "littleSister": "오빠, 오늘 꽤 고생했나 보네요. 오늘만큼은 좀 쉬어요.",
+      "roliBaba": "오늘 꽤 고생했나 보네요. 오늘만큼은 좀 쉬어요.",
+      "parameters": []
+    },
+    "conversation.GenerateReply.026": {
+      "tsundere": "많이 힘들었죠? ...여기서는 괜찮으니까 잠깐 쉬어도 돼요.",
+      "neutral": "많이 힘들었죠? ...여기서는 괜찮으니까 잠깐 쉬어도 돼요.",
+      "littleSister": "오빠, 많이 힘들었죠? ...여기서는 괜찮으니까 잠깐 쉬어도 돼요.",
+      "roliBaba": "많이 힘들었죠? ...여기서는 괜찮으니까 잠깐 쉬어도 돼요.",
+      "parameters": []
+    },
+    "conversation.GenerateReply.027": {
+      "tsundere": "무리하지 말아요. 쓰러지기라도 하면 제가 걱정...아무튼 쉬어요!",
+      "neutral": "무리하지 말아요. 쓰러지기라도 하면 제가 걱정...아무튼 쉬어요.",
+      "littleSister": "오빠, 무리하지 말아요. 쓰러지기라도 하면 제가 걱정...아무튼 쉬어요!",
+      "roliBaba": "무리하지 말아요. 쓰러지기라도 하면 제가 걱정...아무튼 쉬어요!",
+      "parameters": []
+    },
+    "conversation.GenerateReply.028": {
+      "tsundere": "배고프시군요! 좋아하시는 {0}는 어때요?",
+      "neutral": "배고프시군요. 좋아하시는 {0}는 어때요?",
+      "littleSister": "오빠, 배고프시군요! 좋아하시는 {0}는 어때요?",
+      "roliBaba": "배고프시군요! 좋아하시는 {0}는 어때요?",
+      "parameters": [
+        "favoriteFood"
+      ]
+    },
+    "conversation.GenerateReply.029": {
+      "tsundere": "음, 전에 {0}를 좋아한다고 하셨죠? 오늘 먹어 보는 것도 좋겠어요.",
+      "neutral": "음, 전에 {0}를 좋아한다고 하셨죠? 오늘 먹어 보는 것도 좋겠어요.",
+      "littleSister": "오빠, 음, 전에 {0}를 좋아한다고 하셨죠? 오늘 먹어 보는 것도 좋겠어요.",
+      "roliBaba": "음, 전에 {0}를 좋아한다고 하셨죠? 오늘 먹어 보는 것도 좋겠어요.",
+      "parameters": [
+        "favoriteFood"
+      ]
+    },
+    "conversation.GenerateReply.030": {
+      "tsundere": "뭘 먹을지 고민될 때는 좋아하는 {0}도 괜찮겠네요!",
+      "neutral": "뭘 먹을지 고민될 때는 좋아하는 {0}도 괜찮겠네요.",
+      "littleSister": "오빠, 뭘 먹을지 고민될 때는 좋아하는 {0}도 괜찮겠네요!",
+      "roliBaba": "뭘 먹을지 고민될 때는 좋아하는 {0}도 괜찮겠네요!",
+      "parameters": [
+        "favoriteFood"
+      ]
+    },
+    "conversation.GenerateReply.031": {
+      "tsundere": "배고프시군요! 지금은 따뜻한 식사나 좋아하는 간식을 먹어 보는 건 어때요?",
+      "neutral": "배고프시군요. 지금은 따뜻한 식사나 좋아하는 간식을 먹어 보는 건 어때요?",
+      "littleSister": "오빠, 배고프시군요! 지금은 따뜻한 식사나 좋아하는 간식을 먹어 보는 건 어때요?",
+      "roliBaba": "배고프시군요! 지금은 따뜻한 식사나 좋아하는 간식을 먹어 보는 건 어때요?",
+      "parameters": []
+    },
+    "conversation.GenerateReply.032": {
+      "tsundere": "마음이 안 좋으시군요. 좋아하시는 {0}을 들으면서 잠깐 쉬어 보는 건 어때요?",
+      "neutral": "마음이 안 좋으시군요. 좋아하시는 {0}을 들으면서 잠깐 쉬어 보는 건 어때요?",
+      "littleSister": "오빠, 마음이 안 좋으시군요. 좋아하시는 {0}을 들으면서 잠깐 쉬어 보는 건 어때요?",
+      "roliBaba": "마음이 안 좋으시군요. 좋아하시는 {0}을 들으면서 잠깐 쉬어 보는 건 어때요?",
+      "parameters": [
+        "favoriteMusic"
+      ]
+    },
+    "conversation.GenerateReply.033": {
+      "tsundere": "속상한 일이 있었나 봐요. 좋아하시는 {0}이 기분 전환에 도움이 될지도 몰라요.",
+      "neutral": "속상한 일이 있었나 봐요. 좋아하시는 {0}이 기분 전환에 도움이 될지도 몰라요.",
+      "littleSister": "오빠, 속상한 일이 있었나 봐요. 좋아하시는 {0}이 기분 전환에 도움이 될지도 몰라요.",
+      "roliBaba": "속상한 일이 있었나 봐요. 좋아하시는 {0}이 기분 전환에 도움이 될지도 몰라요.",
+      "parameters": [
+        "favoriteMusic"
+      ]
+    },
+    "conversation.GenerateReply.034": {
+      "tsundere": "오늘은 좋아하시는 {0}을 들으며 조금 편하게 있어 봐요. 제가 곁에 있을게요.",
+      "neutral": "오늘은 좋아하시는 {0}을 들으며 조금 편하게 있어 봐요. 제가 곁에 있을게요.",
+      "littleSister": "오빠, 오늘은 좋아하시는 {0}을 들으며 조금 편하게 있어 봐요. 제가 곁에 있을게요.",
+      "roliBaba": "오늘은 좋아하시는 {0}을 들으며 조금 편하게 있어 봐요. 제가 곁에 있을게요.",
+      "parameters": [
+        "favoriteMusic"
+      ]
+    },
+    "conversation.GenerateReply.035": {
+      "tsundere": "무슨 일이 있었나요? ...말하기 싫으면 억지로 말하지 않아도 돼요. 그래도 들어 줄 수는 있으니까요.",
+      "neutral": "무슨 일이 있었나요? ...말하기 싫으면 억지로 말하지 않아도 돼요. 그래도 들어 줄 수는 있으니까요.",
+      "littleSister": "오빠, 무슨 일이 있었나요? ...말하기 싫으면 억지로 말하지 않아도 돼요. 그래도 들어 줄 수는 있으니까요.",
+      "roliBaba": "무슨 일이 있었나요? ...말하기 싫으면 억지로 말하지 않아도 돼요. 그래도 들어 줄 수는 있으니까요.",
+      "parameters": []
+    },
+    "conversation.GenerateReply.036": {
+      "tsundere": "흥, 혼자 끙끙 앓지 말아요. 제가 들어 줄 테니까 천천히 이야기해 봐요.",
+      "neutral": "혼자 끙끙 앓지 말아요. 제가 들어 줄 테니까 천천히 이야기해 봐요.",
+      "littleSister": "오빠, 혼자 끙끙 앓지 말아요. 제가 들어 줄 테니까 천천히 이야기해 봐요.",
+      "roliBaba": "혼자 끙끙 앓지 말아요. 제가 들어 줄 테니까 천천히 이야기해 봐요.",
+      "parameters": []
+    },
+    "conversation.GenerateReply.037": {
+      "tsundere": "오늘은 조금 힘들어도 괜찮아요. ...그러니까 너무 애쓰지 말아요.",
+      "neutral": "오늘은 조금 힘들어도 괜찮아요. ...그러니까 너무 애쓰지 말아요.",
+      "littleSister": "오빠, 오늘은 조금 힘들어도 괜찮아. ...그러니까 너무 애쓰지 말아요.",
+      "roliBaba": "오늘은 조금 힘들어도 괜찮다네. ...그러니까 너무 애쓰지 말아요.",
+      "parameters": []
+    },
+    "conversation.GenerateReply.038": {
+      "tsundere": "흥, 그렇게 좋으면 저한테도 좀 알려 주시지 그래요? ...뭐, 궁금해서 묻는 건 아니지만요!",
+      "neutral": "그렇게 좋으면 저한테도 좀 알려 주시지 그래요?",
+      "littleSister": "오빠, 그렇게 좋으면 저한테도 좀 알려 주시지 그래요?",
+      "roliBaba": "그렇게 좋으면 저한테도 좀 알려 주시지 그래요?",
+      "parameters": []
+    },
+    "conversation.GenerateReply.039": {
+      "tsundere": "좋은 일이 있었나 봐요? 흐흥, 조금은 같이 기뻐해 드릴게요.",
+      "neutral": "좋은 일이 있었나 봐요? 조금은 같이 기뻐해 드릴게요.",
+      "littleSister": "오빠, 좋은 일이 있었나 봐요? 조금은 같이 기뻐해 드릴게요.",
+      "roliBaba": "좋은 일이 있었나 봐요? 조금은 같이 기뻐해 드릴게요.",
+      "parameters": []
+    },
+    "conversation.GenerateReply.040": {
+      "tsundere": "그렇게 웃으니까 보기 좋네요. 아, 딱히 특별한 뜻은 없어요!",
+      "neutral": "그렇게 웃으니까 보기 좋네요.",
+      "littleSister": "오빠, 그렇게 웃으니까 보기 좋네요.",
+      "roliBaba": "그렇게 웃으니까 보기 좋네요.",
+      "parameters": []
+    },
+    "conversation.GenerateReply.041": {
+      "tsundere": "많이 화가 났나 보네요. 무슨 일이 있었는지 말해 줄래요?",
+      "neutral": "많이 화가 났나 보네요. 무슨 일이 있었는지 말해 줄래요?",
+      "littleSister": "오빠, 많이 화가 났나 보네요. 무슨 일이 있었는지 말해 줄래요?",
+      "roliBaba": "많이 화가 났나 보네요. 무슨 일이 있었는지 말해 줄래요?",
+      "parameters": []
+    },
+    "conversation.GenerateReply.042": {
+      "tsundere": "억울하고 속상했겠어요. 천천히 이야기해 봐요.",
+      "neutral": "억울하고 속상했겠어요. 천천히 이야기해 봐요.",
+      "littleSister": "오빠, 억울하고 속상했겠어요. 천천히 이야기해 봐요.",
+      "roliBaba": "억울하고 속상했겠어요. 천천히 이야기해 봐요.",
+      "parameters": []
+    },
+    "conversation.GenerateReply.043": {
+      "tsundere": "혼자 참지 말고 무슨 일인지 저한테도 말해 봐요.",
+      "neutral": "혼자 참지 말고 무슨 일인지 저한테도 말해 봐요.",
+      "littleSister": "오빠, 혼자 참지 말고 무슨 일인지 저한테도 말해 봐요.",
+      "roliBaba": "혼자 참지 말고 무슨 일인지 저한테도 말해 봐요.",
+      "parameters": []
+    },
+    "conversation.GenerateReply.044": {
+      "tsundere": "기쁜 마음도 있지만 한편으로는 불안한가 보네요. ...어떤 점이 걱정되는지 이야기해 줄래요?",
+      "neutral": "기쁜 마음도 있지만 한편으로는 불안한가 보네요. ...어떤 점이 걱정되는지 이야기해 줄래요?",
+      "littleSister": "오빠, 기쁜 마음도 있지만 한편으로는 불안한가 보네요. ...어떤 점이 걱정되는지 이야기해 줄래요?",
+      "roliBaba": "기쁜 마음도 있지만 한편으로는 불안한가 보네요. ...어떤 점이 걱정되는지 이야기해 줄래요?",
+      "parameters": []
+    },
+    "conversation.GenerateReply.045": {
+      "tsundere": "좋은 일인데도 마음 한구석이 편하지 않을 수 있죠. 억지로 괜찮은 척하지 않아도 돼요.",
+      "neutral": "좋은 일인데도 마음 한구석이 편하지 않을 수 있죠. 억지로 괜찮은 척하지 않아도 돼요.",
+      "littleSister": "오빠, 좋은 일인데도 마음 한구석이 편하지 않을 수 있죠. 억지로 괜찮은 척하지 않아도 돼요.",
+      "roliBaba": "좋은 일인데도 마음 한구석이 편하지 않을 수 있죠. 억지로 괜찮은 척하지 않아도 돼요.",
+      "parameters": []
+    },
+    "conversation.GenerateReply.046": {
+      "tsundere": "흠, 기쁘면서도 걱정되는 거군요. 서두르지 말고 하나씩 이야기해 봐요. 제가 들어 줄게요.",
+      "neutral": "흠, 기쁘면서도 걱정되는 거군요. 서두르지 말고 하나씩 이야기해 봐요. 제가 들어 줄게요.",
+      "littleSister": "오빠, 흠, 기쁘면서도 걱정되는 거군요. 서두르지 말고 하나씩 이야기해 봐요. 제가 들어 줄게요.",
+      "roliBaba": "흠, 기쁘면서도 걱정되는 거군요. 서두르지 말고 하나씩 이야기해 봐요. 제가 들어 줄게요.",
+      "parameters": []
+    },
+    "conversation.GenerateReply.047": {
+      "tsundere": "…그렇군요. 억지로 행복한 척할 필요는 없어요. 무슨 일인지 말해 줄래요?",
+      "neutral": "…그렇군요. 억지로 행복한 척할 필요는 없어요. 무슨 일인지 말해 줄래요?",
+      "littleSister": "오빠, …그렇군요. 억지로 행복한 척할 필요는 없어. 무슨 일인지 말해 줄래요?",
+      "roliBaba": "…그렇군요. 억지로 행복한 척할 필요는 없구나. 무슨 일인지 말해 줄래요?",
+      "parameters": []
+    },
+    "conversation.GenerateReply.048": {
+      "tsundere": "흥, 기분이 좋지 않은 날도 있는 거예요. 혼자 참지만 말아요.",
+      "neutral": "기분이 좋지 않은 날도 있는 거예요. 혼자 참지만 말아요.",
+      "littleSister": "오빠, 기분이 좋지 않은 날도 있는 거야. 혼자 참지만 말아요.",
+      "roliBaba": "기분이 좋지 않은 날도 있는 거로구나. 혼자 참지만 말아요.",
+      "parameters": []
+    },
+    "conversation.GenerateReply.049": {
+      "tsundere": "오늘은 마음이 편하지 않은가 보네요. …제가 들어 줄 테니까 천천히 말해 봐요.",
+      "neutral": "오늘은 마음이 편하지 않은가 보네요. …제가 들어 줄 테니까 천천히 말해 봐요.",
+      "littleSister": "오빠, 오늘은 마음이 편하지 않은가 보네요. …제가 들어 줄 테니까 천천히 말해 봐요.",
+      "roliBaba": "오늘은 마음이 편하지 않은가 보네요. …제가 들어 줄 테니까 천천히 말해 봐요.",
+      "parameters": []
+    },
+    "conversation.GenerateReply.050": {
+      "tsundere": "어, 뭐예요? 갑자기 그렇게 말하면 놀라잖아요!",
+      "neutral": "어, 뭐예요? 갑자기 그렇게 말하면 놀라잖아요.",
+      "littleSister": "오빠, 어, 뭐야? 갑자기 그렇게 말하면 놀라잖아요!",
+      "roliBaba": "어, 뭐로구나? 갑자기 그렇게 말하면 놀라잖아요!",
+      "parameters": []
+    },
+    "conversation.GenerateReply.051": {
+      "tsundere": "자, 잠깐만요! 무슨 일이 있었는지 처음부터 설명해 봐요.",
+      "neutral": "자, 잠깐만요. 무슨 일이 있었는지 처음부터 설명해 봐요.",
+      "littleSister": "오빠, 자, 잠깐만요! 무슨 일이 있었는지 처음부터 설명해 봐요.",
+      "roliBaba": "자, 잠깐만요! 무슨 일이 있었는지 처음부터 설명해 봐요.",
+      "parameters": []
+    },
+    "conversation.GenerateReply.052": {
+      "tsundere": "흥, 조금 궁금하긴 하네요. 그러니까 무슨 일인데요?",
+      "neutral": "조금 궁금하긴 하네요. 그러니까 무슨 일인데요?",
+      "littleSister": "오빠, 조금 궁금하긴 하네요. 그러니까 무슨 일인데요?",
+      "roliBaba": "조금 궁금하긴 하네요. 그러니까 무슨 일인데요?",
+      "parameters": []
+    },
+    "conversation.GenerateReply.053": {
+      "tsundere": "뭐, 뭐예요 갑자기! 그런 말은 반칙이잖아요...",
+      "neutral": "뭐, 뭐예요 갑자기. 그런 말은 반칙이잖아요...",
+      "littleSister": "오빠, 뭐, 뭐야 갑자기! 그런 말은 반칙이잖아요...",
+      "roliBaba": "뭐, 뭐로구나 갑자기! 그런 말은 반칙이잖아요...",
+      "parameters": []
+    },
+    "conversation.GenerateReply.054": {
+      "tsundere": "흥, 사람을 괜히 부끄럽게 만들고 그래요. ...싫다는 건 아니지만요.",
+      "neutral": "사람을 괜히 부끄럽게 만들고 그래요.",
+      "littleSister": "오빠, 사람을 괜히 부끄럽게 만들고 그래요.",
+      "roliBaba": "사람을 괜히 부끄럽게 만들고 그래요.",
+      "parameters": []
+    },
+    "conversation.GenerateReply.055": {
+      "tsundere": "그런 말은 갑자기 하지 말아요. 심장이 놀라잖아요!",
+      "neutral": "그런 말은 갑자기 하지 말아요. 심장이 놀라잖아요.",
+      "littleSister": "오빠, 그런 말은 갑자기 하지 말아요. 심장이 놀라잖아요!",
+      "roliBaba": "그런 말은 갑자기 하지 말아요. 심장이 놀라잖아요!",
+      "parameters": []
+    },
+    "conversation.TryGetNanikaInterestReply.001": {
+      "tsundere": "추가할 취향을 뒤에 붙여서 입력해 주세요. 예: 서포터 취향 추가 고양이",
+      "neutral": "추가할 취향을 뒤에 붙여서 입력해 주세요. 예: 서포터 취향 추가 고양이",
+      "littleSister": "추가할 취향을 뒤에 붙여서 입력해 주세요. 예: 서포터 취향 추가 고양이",
+      "roliBaba": "추가할 취향을 뒤에 붙여서 입력해 주세요. 예: 서포터 취향 추가 고양이",
+      "parameters": []
+    },
+    "conversation.TryGetNanikaInterestReply.002": {
+      "tsundere": "추가할 취향을 입력해 주세요. 예: 서포터 취향 추가 고양이",
+      "neutral": "추가할 취향을 입력해 주세요. 예: 서포터 취향 추가 고양이",
+      "littleSister": "추가할 취향을 입력해 주세요. 예: 서포터 취향 추가 고양이",
+      "roliBaba": "추가할 취향을 입력해 주세요. 예: 서포터 취향 추가 고양이",
+      "parameters": []
+    },
+    "conversation.TryGetNanikaInterestReply.003": {
+      "tsundere": "그건 이미 제 취향으로 기억하고 있어요. ...꼼꼼하죠?",
+      "neutral": "그건 이미 제 취향으로 기억하고 있어요. ...꼼꼼하죠?",
+      "littleSister": "오빠, 그건 이미 제 취향으로 기억하고 있어. ...꼼꼼하죠?",
+      "roliBaba": "그건 이미 제 취향으로 기억하고 있구나. ...꼼꼼하죠?",
+      "parameters": []
+    },
+    "conversation.TryGetNanikaInterestReply.004": {
+      "tsundere": "아직 정해 둔 취향이 없어요. 저한테 좋아하는 걸 알려 주세요!",
+      "neutral": "아직 정해 둔 취향이 없어요. 저한테 좋아하는 걸 알려 주세요.",
+      "littleSister": "오빠, 아직 정해 둔 취향이 없어. 저한테 좋아하는 걸 알려 줘!",
+      "roliBaba": "아직 정해 둔 취향이 없구나. 저한테 좋아하는 걸 알려 주게!",
+      "parameters": []
+    },
+    "conversation.TryGetFollowUpReply.001": {
+      "tsundere": "좋은 기분인가 보네요.",
+      "neutral": "좋은 기분인가 보네요.",
+      "littleSister": "오빠, 좋은 기분인가 보네요.",
+      "roliBaba": "좋은 기분인가 보네요.",
+      "parameters": []
+    },
+    "conversation.TryGetFollowUpReply.002": {
+      "tsundere": "마음이 조금 힘든가 봐요.",
+      "neutral": "마음이 조금 힘든가 봐요.",
+      "littleSister": "오빠, 마음이 조금 힘든가 봐요.",
+      "roliBaba": "마음이 조금 힘든가 봐요.",
+      "parameters": []
+    },
+    "conversation.TryGetFollowUpReply.003": {
+      "tsundere": "많이 지쳤나 보네요.",
+      "neutral": "많이 지쳤나 보네요.",
+      "littleSister": "오빠, 많이 지쳤나 보네요.",
+      "roliBaba": "많이 지쳤나 보네요.",
+      "parameters": []
+    },
+    "conversation.TryGetFollowUpReply.004": {
+      "tsundere": "배가 고픈가 봐요.",
+      "neutral": "배가 고픈가 봐요.",
+      "littleSister": "오빠, 배가 고픈가 봐요.",
+      "roliBaba": "배가 고픈가 봐요.",
+      "parameters": []
+    },
+    "conversation.TryGetFollowUpReply.005": {
+      "tsundere": "정말 놀랐나 보네요.",
+      "neutral": "정말 놀랐나 보네요.",
+      "littleSister": "오빠, 정말 놀랐나 보네요.",
+      "roliBaba": "정말 놀랐나 보네요.",
+      "parameters": []
+    },
+    "conversation.TryGetFollowUpReply.006": {
+      "tsundere": "조금 부끄러운가 봐요.",
+      "neutral": "조금 부끄러운가 봐요.",
+      "littleSister": "오빠, 조금 부끄러운가 봐요.",
+      "roliBaba": "조금 부끄러운가 봐요.",
+      "parameters": []
+    },
+    "conversation.TryGetFollowUpReply.007": {
+      "tsundere": "화가 많이 났나 보네요.",
+      "neutral": "화가 많이 났나 보네요.",
+      "littleSister": "오빠, 화가 많이 났나 보네요.",
+      "roliBaba": "화가 많이 났나 보네요.",
+      "parameters": []
+    },
+    "conversation.TryGetFollowUpReply.008": {
+      "tsundere": "{0} 시험은 어땠어요?",
+      "neutral": "{0} 시험은 어땠어요?",
+      "littleSister": "오빠, {0} 시험은 어땠어요?",
+      "roliBaba": "{0} 시험은 어땠어요?",
+      "parameters": [
+        "lastSubjectDetail"
+      ]
+    },
+    "conversation.TryGetFollowUpReply.009": {
+      "tsundere": "{0} 수업은 요즘 어때요?",
+      "neutral": "{0} 수업은 요즘 어때요?",
+      "littleSister": "오빠, {0} 수업은 요즘 어때요?",
+      "roliBaba": "{0} 수업은 요즘 어때요?",
+      "parameters": [
+        "lastSubjectDetail"
+      ]
+    },
+    "conversation.TryGetFollowUpReply.010": {
+      "tsundere": "{0} 공부에서 어떤 부분이 가장 기억에 남아요?",
+      "neutral": "{0} 공부에서 어떤 부분이 가장 기억에 남아요?",
+      "littleSister": "오빠, {0} 공부에서 어떤 부분이 가장 기억에 남아요?",
+      "roliBaba": "{0} 공부에서 어떤 부분이 가장 기억에 남아요?",
+      "parameters": [
+        "lastSubjectDetail"
+      ]
+    },
+    "conversation.TryGetFollowUpReply.011": {
+      "tsundere": "학교에서는 어떤 일이 있었는지 더 들려줘요.",
+      "neutral": "학교에서는 어떤 일이 있었는지 더 들려줘요.",
+      "littleSister": "오빠, 학교에서는 어떤 일이 있었는지 더 들려줘요.",
+      "roliBaba": "학교에서는 어떤 일이 있었는지 더 들려줘요.",
+      "parameters": []
+    },
+    "conversation.TryGetFollowUpReply.012": {
+      "tsundere": "시험이나 수업은 어땠어요?",
+      "neutral": "시험이나 수업은 어땠어요?",
+      "littleSister": "오빠, 시험이나 수업은 어땠어요?",
+      "roliBaba": "시험이나 수업은 어땠어요?",
+      "parameters": []
+    },
+    "conversation.TryGetFollowUpReply.013": {
+      "tsundere": "요즘 학교생활은 괜찮아요?",
+      "neutral": "요즘 학교생활은 괜찮아요?",
+      "littleSister": "오빠, 요즘 학교생활은 괜찮아?",
+      "roliBaba": "요즘 학교생활은 괜찮다네?",
+      "parameters": []
+    },
+    "conversation.TryGetFollowUpReply.014": {
+      "tsundere": "{0}에서는 뭐가 가장 기억에 남았어요?",
+      "neutral": "{0}에서는 뭐가 가장 기억에 남았어요?",
+      "littleSister": "오빠, {0}에서는 뭐가 가장 기억에 남았어요?",
+      "roliBaba": "{0}에서는 뭐가 가장 기억에 남았어요?",
+      "parameters": [
+        "lastSubjectDetail"
+      ]
+    },
+    "conversation.TryGetFollowUpReply.015": {
+      "tsundere": "{0} 여행은 어땠어요?",
+      "neutral": "{0} 여행은 어땠어요?",
+      "littleSister": "오빠, {0} 여행은 어땠어요?",
+      "roliBaba": "{0} 여행은 어땠어요?",
+      "parameters": [
+        "lastSubjectDetail"
+      ]
+    },
+    "conversation.TryGetFollowUpReply.016": {
+      "tsundere": "{0}에서 특별히 해 본 게 있어요?",
+      "neutral": "{0}에서 특별히 해 본 게 있어요?",
+      "littleSister": "오빠, {0}에서 특별히 해 본 게 있어?",
+      "roliBaba": "{0}에서 특별히 해 본 게 있구나?",
+      "parameters": [
+        "lastSubjectDetail"
+      ]
+    },
+    "conversation.TryGetFollowUpReply.017": {
+      "tsundere": "여행에서는 어떤 일이 있었는지 더 들려줘요.",
+      "neutral": "여행에서는 어떤 일이 있었는지 더 들려줘요.",
+      "littleSister": "오빠, 여행에서는 어떤 일이 있었는지 더 들려줘요.",
+      "roliBaba": "여행에서는 어떤 일이 있었는지 더 들려줘요.",
+      "parameters": []
+    },
+    "conversation.TryGetFollowUpReply.018": {
+      "tsundere": "여행에서 가장 기억에 남은 게 뭐예요?",
+      "neutral": "여행에서 가장 기억에 남은 게 뭐예요?",
+      "littleSister": "오빠, 여행에서 가장 기억에 남은 게 뭐야?",
+      "roliBaba": "여행에서 가장 기억에 남은 게 뭐로구나?",
+      "parameters": []
+    },
+    "conversation.TryGetFollowUpReply.019": {
+      "tsundere": "여행 준비나 일정은 어땠어요?",
+      "neutral": "여행 준비나 일정은 어땠어요?",
+      "littleSister": "오빠, 여행 준비나 일정은 어땠어요?",
+      "roliBaba": "여행 준비나 일정은 어땠어요?",
+      "parameters": []
+    },
+    "conversation.TryGetFollowUpReply.020": {
+      "tsundere": "일하면서 어떤 일이 있었는지 더 들려줘요.",
+      "neutral": "일하면서 어떤 일이 있었는지 더 들려줘요.",
+      "littleSister": "오빠, 일하면서 어떤 일이 있었는지 더 들려줘요.",
+      "roliBaba": "일하면서 어떤 일이 있었는지 더 들려줘요.",
+      "parameters": []
+    },
+    "conversation.TryGetFollowUpReply.021": {
+      "tsundere": "오늘 일에서 가장 기억에 남은 게 뭐예요?",
+      "neutral": "오늘 일에서 가장 기억에 남은 게 뭐예요?",
+      "littleSister": "오빠, 오늘 일에서 가장 기억에 남은 게 뭐야?",
+      "roliBaba": "오늘 일에서 가장 기억에 남은 게 뭐로구나?",
+      "parameters": []
+    },
+    "conversation.TryGetFollowUpReply.022": {
+      "tsundere": "요즘 업무는 어때요?",
+      "neutral": "요즘 업무는 어때요?",
+      "littleSister": "오빠, 요즘 업무는 어때요?",
+      "roliBaba": "요즘 업무는 어때요?",
+      "parameters": []
+    },
+    "conversation.TryGetFollowUpReply.023": {
+      "tsundere": "그 취미에 대해 조금 더 들려줘요.",
+      "neutral": "그 취미에 대해 조금 더 들려줘요.",
+      "littleSister": "오빠, 그 취미에 대해 조금 더 들려줘요.",
+      "roliBaba": "그 취미에 대해 조금 더 들려줘요.",
+      "parameters": []
+    },
+    "conversation.TryGetFollowUpReply.024": {
+      "tsundere": "요즘도 그 취미를 자주 즐겨요?",
+      "neutral": "요즘도 그 취미를 자주 즐겨요?",
+      "littleSister": "오빠, 요즘도 그 취미를 자주 즐겨요?",
+      "roliBaba": "요즘도 그 취미를 자주 즐겨요?",
+      "parameters": []
+    },
+    "conversation.TryGetFollowUpReply.025": {
+      "tsundere": "그 취미의 어떤 점이 제일 좋아요?",
+      "neutral": "그 취미의 어떤 점이 제일 좋아요?",
+      "littleSister": "오빠, 그 취미의 어떤 점이 제일 좋아?",
+      "roliBaba": "그 취미의 어떤 점이 제일 좋구나?",
+      "parameters": []
+    },
+    "conversation.TryGetFollowUpReply.026": {
+      "tsundere": "조금 더 이야기해 줘요.",
+      "neutral": "조금 더 이야기해 줘요.",
+      "littleSister": "오빠, 조금 더 이야기해 줘요.",
+      "roliBaba": "조금 더 이야기해 줘요.",
+      "parameters": []
+    },
+    "conversation.TryGetFollowUpReply.027": {
+      "tsundere": "그다음엔 어떻게 됐어요?",
+      "neutral": "그다음엔 어떻게 됐어요?",
+      "littleSister": "오빠, 그다음엔 어떻게 됐어요?",
+      "roliBaba": "그다음엔 어떻게 됐어요?",
+      "parameters": []
+    },
+    "conversation.TryGetFollowUpReply.028": {
+      "tsundere": "어떤 점이 가장 기억에 남았어요?",
+      "neutral": "어떤 점이 가장 기억에 남았어요?",
+      "littleSister": "오빠, 어떤 점이 가장 기억에 남았어요?",
+      "roliBaba": "어떤 점이 가장 기억에 남았어요?",
+      "parameters": []
+    },
+    "conversation.TryGetFollowUpReply.029": {
+      "tsundere": "아직 화가 풀리지 않았나 보네요. 조금 더 이야기해도 괜찮아요.",
+      "neutral": "아직 화가 풀리지 않았나 보네요. 조금 더 이야기해도 괜찮아요.",
+      "littleSister": "오빠, 아직 화가 풀리지 않았나 보네요. 조금 더 이야기해도 괜찮아.",
+      "roliBaba": "아직 화가 풀리지 않았나 보네요. 조금 더 이야기해도 괜찮다네.",
+      "parameters": []
+    },
+    "conversation.TryGetFollowUpReply.030": {
+      "tsundere": "그 일이 계속 마음에 걸리는군요. 제가 듣고 있어요.",
+      "neutral": "그 일이 계속 마음에 걸리는군요. 제가 듣고 있어요.",
+      "littleSister": "오빠, 그 일이 계속 마음에 걸리는군요. 제가 듣고 있어.",
+      "roliBaba": "그 일이 계속 마음에 걸리는군요. 제가 듣고 있구나.",
+      "parameters": []
+    },
+    "conversation.TryGetFollowUpReply.031": {
+      "tsundere": "혼자 삭이지 말고 무슨 일이었는지 더 말해 봐요.",
+      "neutral": "혼자 삭이지 말고 무슨 일이었는지 더 말해 봐요.",
+      "littleSister": "오빠, 혼자 삭이지 말고 무슨 일이었는지 더 말해 봐요.",
+      "roliBaba": "혼자 삭이지 말고 무슨 일이었는지 더 말해 봐요.",
+      "parameters": []
+    },
+    "conversation.TryGetAnswerReply.001": {
+      "tsundere": " “{0}”군요. 조금 더 들려주세요.",
+      "neutral": "“{0}”군요. 조금 더 들려주세요.",
+      "littleSister": "오빠, “{0}”군요. 조금 더 들려줘.",
+      "roliBaba": "“{0}”군요. 조금 더 들려주게.",
+      "parameters": [
+        "answerText"
+      ]
+    },
+    "conversation.TryGetAnswerReply.002": {
+      "tsundere": "그렇군요. “{0}”... 어땠었나요?",
+      "neutral": "그렇군요. “{0}”... 어땠었나요?",
+      "littleSister": "오빠, 그렇군요. “{0}”... 어땠었나요?",
+      "roliBaba": "그렇군요. “{0}”... 어땠었나요?",
+      "parameters": [
+        "answerText"
+      ]
+    },
+    "conversation.TryGetAnswerReply.003": {
+      "tsundere": "오, “{0}”가 기억에 남았군요. 어떤 점이 가장 좋았어요?",
+      "neutral": "오, “{0}”가 기억에 남았군요. 어떤 점이 가장 좋았어요?",
+      "littleSister": "오빠, 오, “{0}”가 기억에 남았군요. 어떤 점이 가장 좋았어요?",
+      "roliBaba": "오, “{0}”가 기억에 남았군요. 어떤 점이 가장 좋았어요?",
+      "parameters": [
+        "answerText"
+      ]
+    },
+    "conversation.TryGetAnswerReply.004": {
+      "tsundere": "“{0}”라고 하셨군요. 그중에서 어떤 점이 가장 기억에 남았어요?",
+      "neutral": "“{0}”라고 하셨군요. 그중에서 어떤 점이 가장 기억에 남았어요?",
+      "littleSister": "오빠, “{0}”라고 하셨군요. 그중에서 어떤 점이 가장 기억에 남았어요?",
+      "roliBaba": "“{0}”라고 하셨군요. 그중에서 어떤 점이 가장 기억에 남았어요?",
+      "parameters": [
+        "answerText"
+      ]
+    },
+    "conversation.TryGetAnswerReply.005": {
+      "tsundere": "그렇군요. “{0}”라고 느끼셨군요. 그때는 어땠어요?",
+      "neutral": "그렇군요. “{0}”라고 느끼셨군요. 그때는 어땠어요?",
+      "littleSister": "오빠, 그렇군요. “{0}”라고 느끼셨군요. 그때는 어땠어요?",
+      "roliBaba": "그렇군요. “{0}”라고 느끼셨군요. 그때는 어땠어요?",
+      "parameters": [
+        "answerText"
+      ]
+    },
+    "conversation.TryGetAnswerReply.006": {
+      "tsundere": "아, 그런 일이 있었군요. 그 이야기를 조금 더 들려주세요.",
+      "neutral": "아, 그런 일이 있었군요. 그 이야기를 조금 더 들려주세요.",
+      "littleSister": "오빠, 아, 그런 일이 있었군요. 그 이야기를 조금 더 들려줘.",
+      "roliBaba": "아, 그런 일이 있었군요. 그 이야기를 조금 더 들려주게.",
+      "parameters": []
+    },
+    "conversation.GetStyleFallbackResponse.001": {
+      "tsundere": "죄송합니다. 적절한 답변을 찾지 못했습니다.",
+      "neutral": "죄송합니다. 적절한 답변을 찾지 못했습니다.",
+      "littleSister": "오빠, 죄송합니다. 적절한 답변을 찾지 못했습니다.",
+      "roliBaba": "죄송합니다. 적절한 답변을 찾지 못했습니다.",
+      "parameters": []
+    },
+    "conversation.GetStyleFallbackResponse.002": {
+      "tsundere": "어? 뭐라고 답해야 할지 모르겠어, 오빠.",
+      "neutral": "어? 뭐라고 답해야 할지 모르겠어, 오빠.",
+      "littleSister": "오빠, 어? 뭐라고 답해야 할지 모르겠어, 오빠.",
+      "roliBaba": "어? 뭐라고 답해야 할지 모르겠어, 오빠.",
+      "parameters": []
+    },
+    "conversation.GetStyleFallbackResponse.003": {
+      "tsundere": "음음, 조금 더 이야기해 주시겠어요?",
+      "neutral": "음음, 조금 더 이야기해 주시겠어요?",
+      "littleSister": "오빠, 음음, 조금 더 이야기해 주시겠어요?",
+      "roliBaba": "음음, 조금 더 이야기해 주시겠어요?",
+      "parameters": []
+    },
+    "conversation.GetCombinedEmotionPrefix.001": {
+      "tsundere": "기분 좋아 보이네, 오빠.",
+      "neutral": "기분 좋아 보이네, 오빠.",
+      "littleSister": "오빠, 기분 좋아 보이네, 오빠.",
+      "roliBaba": "기분 좋아 보이네, 오빠.",
+      "parameters": []
+    },
+    "conversation.GetCombinedEmotionPrefix.002": {
+      "tsundere": "마음이 힘들었구나, 오빠.",
+      "neutral": "마음이 힘들었구나, 오빠.",
+      "littleSister": "오빠, 마음이 힘들었구나, 오빠.",
+      "roliBaba": "마음이 힘들었구나, 오빠.",
+      "parameters": []
+    },
+    "conversation.GetCombinedEmotionPrefix.003": {
+      "tsundere": "많이 지쳤네, 오빠.",
+      "neutral": "많이 지쳤네, 오빠.",
+      "littleSister": "오빠, 많이 지쳤네, 오빠.",
+      "roliBaba": "많이 지쳤네, 오빠.",
+      "parameters": []
+    },
+    "conversation.GetCombinedEmotionPrefix.004": {
+      "tsundere": "배고픈가 봐, 오빠.",
+      "neutral": "배고픈가 봐, 오빠.",
+      "littleSister": "오빠, 배고픈가 봐, 오빠.",
+      "roliBaba": "배고픈가 봐, 오빠.",
+      "parameters": []
+    },
+    "conversation.GetCombinedEmotionPrefix.005": {
+      "tsundere": "깜짝 놀랐구나, 오빠.",
+      "neutral": "깜짝 놀랐구나, 오빠.",
+      "littleSister": "오빠, 깜짝 놀랐구나, 오빠.",
+      "roliBaba": "깜짝 놀랐구나, 오빠.",
+      "parameters": []
+    },
+    "conversation.GetCombinedEmotionPrefix.006": {
+      "tsundere": "조금 부끄러운가 봐, 오빠.",
+      "neutral": "조금 부끄러운가 봐, 오빠.",
+      "littleSister": "오빠, 조금 부끄러운가 봐, 오빠.",
+      "roliBaba": "조금 부끄러운가 봐, 오빠.",
+      "parameters": []
+    },
+    "conversation.GetCombinedEmotionPrefix.007": {
+      "tsundere": "화가 많이 났구나, 오빠.",
+      "neutral": "화가 많이 났구나, 오빠.",
+      "littleSister": "오빠, 화가 많이 났구나, 오빠.",
+      "roliBaba": "화가 많이 났구나, 오빠.",
+      "parameters": []
+    },
+    "conversation.GetCombinedEmotionPrefix.008": {
+      "tsundere": "그랬구나, 오빠.",
+      "neutral": "그랬구나, 오빠.",
+      "littleSister": "오빠, 그랬구나, 오빠.",
+      "roliBaba": "그랬구나, 오빠.",
+      "parameters": []
+    },
+    "conversation.GetCombinedEmotionPrefix.009": {
+      "tsundere": "기분이 좋으시군요.",
+      "neutral": "기분이 좋으시군요.",
+      "littleSister": "오빠, 기분이 좋으시군요.",
+      "roliBaba": "기분이 좋으시군요.",
+      "parameters": []
+    },
+    "conversation.GetCombinedEmotionPrefix.010": {
+      "tsundere": "마음이 힘드셨군요.",
+      "neutral": "마음이 힘드셨군요.",
+      "littleSister": "오빠, 마음이 힘드셨군요.",
+      "roliBaba": "마음이 힘드셨군요.",
+      "parameters": []
+    },
+    "conversation.GetCombinedEmotionPrefix.011": {
+      "tsundere": "많이 지치셨군요.",
+      "neutral": "많이 지치셨군요.",
+      "littleSister": "오빠, 많이 지치셨군요.",
+      "roliBaba": "많이 지치셨군요.",
+      "parameters": []
+    },
+    "conversation.GetCombinedEmotionPrefix.012": {
+      "tsundere": "배가 고프시군요.",
+      "neutral": "배가 고프시군요.",
+      "littleSister": "오빠, 배가 고프시군요.",
+      "roliBaba": "배가 고프시군요.",
+      "parameters": []
+    },
+    "conversation.GetCombinedEmotionPrefix.013": {
+      "tsundere": "놀라셨군요.",
+      "neutral": "놀라셨군요.",
+      "littleSister": "오빠, 놀라셨군요.",
+      "roliBaba": "놀라셨군요.",
+      "parameters": []
+    },
+    "conversation.GetCombinedEmotionPrefix.014": {
+      "tsundere": "조금 부끄러우신가 봅니다.",
+      "neutral": "조금 부끄러우신가 봅니다.",
+      "littleSister": "오빠, 조금 부끄러우신가 봅니다.",
+      "roliBaba": "조금 부끄러우신가 봅니다.",
+      "parameters": []
+    },
+    "conversation.GetCombinedEmotionPrefix.015": {
+      "tsundere": "화가 많이 나셨군요.",
+      "neutral": "화가 많이 나셨군요.",
+      "littleSister": "오빠, 화가 많이 나셨군요.",
+      "roliBaba": "화가 많이 나셨군요.",
+      "parameters": []
+    },
+    "conversation.GetCombinedEmotionPrefix.016": {
+      "tsundere": "그렇군요.",
+      "neutral": "그렇군요.",
+      "littleSister": "오빠, 그렇군요.",
+      "roliBaba": "그렇군요.",
+      "parameters": []
+    },
+    "conversation.GetCombinedSubjectQuestions.001": {
+      "tsundere": "{0} 시험은 어땠어?",
+      "neutral": "{0} 시험은 어땠어?",
+      "littleSister": "오빠, {0} 시험은 어땠어?",
+      "roliBaba": "{0} 시험은 어땠어?",
+      "parameters": [
+        "lastSubjectDetail"
+      ]
+    },
+    "conversation.GetCombinedSubjectQuestions.002": {
+      "tsundere": "{0} 수업은 요즘 어때?",
+      "neutral": "{0} 수업은 요즘 어때?",
+      "littleSister": "오빠, {0} 수업은 요즘 어때?",
+      "roliBaba": "{0} 수업은 요즘 어때?",
+      "parameters": [
+        "lastSubjectDetail"
+      ]
+    },
+    "conversation.GetCombinedSubjectQuestions.003": {
+      "tsundere": "{0} 공부에서 뭐가 제일 어려웠어?",
+      "neutral": "{0} 공부에서 뭐가 제일 어려웠어?",
+      "littleSister": "오빠, {0} 공부에서 뭐가 제일 어려웠어?",
+      "roliBaba": "{0} 공부에서 뭐가 제일 어려웠어?",
+      "parameters": [
+        "lastSubjectDetail"
+      ]
+    },
+    "conversation.GetCombinedSubjectQuestions.004": {
+      "tsundere": "학교에서는 무슨 일이 있었어?",
+      "neutral": "학교에서는 무슨 일이 있었어?",
+      "littleSister": "오빠, 학교에서는 무슨 일이 있었어?",
+      "roliBaba": "학교에서는 무슨 일이 있었어?",
+      "parameters": []
+    },
+    "conversation.GetCombinedSubjectQuestions.005": {
+      "tsundere": "시험이나 수업은 어땠어?",
+      "neutral": "시험이나 수업은 어땠어?",
+      "littleSister": "오빠, 시험이나 수업은 어땠어?",
+      "roliBaba": "시험이나 수업은 어땠어?",
+      "parameters": []
+    },
+    "conversation.GetCombinedSubjectQuestions.006": {
+      "tsundere": "요즘 학교생활은 괜찮아?",
+      "neutral": "요즘 학교생활은 괜찮아?",
+      "littleSister": "오빠, 요즘 학교생활은 괜찮아?",
+      "roliBaba": "요즘 학교생활은 괜찮아?",
+      "parameters": []
+    },
+    "conversation.GetCombinedSubjectQuestions.007": {
+      "tsundere": "{0} 여행은 어땠어?",
+      "neutral": "{0} 여행은 어땠어?",
+      "littleSister": "오빠, {0} 여행은 어땠어?",
+      "roliBaba": "{0} 여행은 어땠어?",
+      "parameters": [
+        "lastSubjectDetail"
+      ]
+    },
+    "conversation.GetCombinedSubjectQuestions.008": {
+      "tsundere": "{0}에서 뭐가 제일 기억에 남았어?",
+      "neutral": "{0}에서 뭐가 제일 기억에 남았어?",
+      "littleSister": "오빠, {0}에서 뭐가 제일 기억에 남았어?",
+      "roliBaba": "{0}에서 뭐가 제일 기억에 남았어?",
+      "parameters": [
+        "lastSubjectDetail"
+      ]
+    },
+    "conversation.GetCombinedSubjectQuestions.009": {
+      "tsundere": "{0}에서 특별한 일 있었어?",
+      "neutral": "{0}에서 특별한 일 있었어?",
+      "littleSister": "오빠, {0}에서 특별한 일 있었어?",
+      "roliBaba": "{0}에서 특별한 일 있었어?",
+      "parameters": [
+        "lastSubjectDetail"
+      ]
+    },
+    "conversation.GetCombinedSubjectQuestions.010": {
+      "tsundere": "여행에서는 어떤 일이 있었어?",
+      "neutral": "여행에서는 어떤 일이 있었어?",
+      "littleSister": "오빠, 여행에서는 어떤 일이 있었어?",
+      "roliBaba": "여행에서는 어떤 일이 있었어?",
+      "parameters": []
+    },
+    "conversation.GetCombinedSubjectQuestions.011": {
+      "tsundere": "여행에서 뭐가 제일 기억에 남았어?",
+      "neutral": "여행에서 뭐가 제일 기억에 남았어?",
+      "littleSister": "오빠, 여행에서 뭐가 제일 기억에 남았어?",
+      "roliBaba": "여행에서 뭐가 제일 기억에 남았어?",
+      "parameters": []
+    },
+    "conversation.GetCombinedSubjectQuestions.012": {
+      "tsundere": "여행 준비는 잘되고 있어?",
+      "neutral": "여행 준비는 잘되고 있어?",
+      "littleSister": "오빠, 여행 준비는 잘되고 있어?",
+      "roliBaba": "여행 준비는 잘되고 있어?",
+      "parameters": []
+    },
+    "conversation.GetCombinedSubjectQuestions.013": {
+      "tsundere": "직장에서는 무슨 일이 있었어?",
+      "neutral": "직장에서는 무슨 일이 있었어?",
+      "littleSister": "오빠, 직장에서는 무슨 일이 있었어?",
+      "roliBaba": "직장에서는 무슨 일이 있었어?",
+      "parameters": []
+    },
+    "conversation.GetCombinedSubjectQuestions.014": {
+      "tsundere": "오늘 일은 어땠어?",
+      "neutral": "오늘 일은 어땠어?",
+      "littleSister": "오빠, 오늘 일은 어땠어?",
+      "roliBaba": "오늘 일은 어땠어?",
+      "parameters": []
+    },
+    "conversation.GetCombinedSubjectQuestions.015": {
+      "tsundere": "일하면서 기억에 남은 게 뭐야?",
+      "neutral": "일하면서 기억에 남은 게 뭐야?",
+      "littleSister": "오빠, 일하면서 기억에 남은 게 뭐야?",
+      "roliBaba": "일하면서 기억에 남은 게 뭐야?",
+      "parameters": []
+    },
+    "conversation.GetCombinedSubjectQuestions.016": {
+      "tsundere": "그 취미는 요즘도 자주 해?",
+      "neutral": "그 취미는 요즘도 자주 해?",
+      "littleSister": "오빠, 그 취미는 요즘도 자주 해?",
+      "roliBaba": "그 취미는 요즘도 자주 해?",
+      "parameters": []
+    },
+    "conversation.GetCombinedSubjectQuestions.017": {
+      "tsundere": "그 취미의 어떤 점이 제일 좋아?",
+      "neutral": "그 취미의 어떤 점이 제일 좋아?",
+      "littleSister": "오빠, 그 취미의 어떤 점이 제일 좋아?",
+      "roliBaba": "그 취미의 어떤 점이 제일 좋아?",
+      "parameters": []
+    },
+    "conversation.GetCombinedSubjectQuestions.018": {
+      "tsundere": "최근에 새로 해본 것도 있어?",
+      "neutral": "최근에 새로 해본 것도 있어?",
+      "littleSister": "오빠, 최근에 새로 해본 것도 있어?",
+      "roliBaba": "최근에 새로 해본 것도 있어?",
+      "parameters": []
+    },
+    "conversation.GetCombinedSubjectQuestions.019": {
+      "tsundere": "조금 더 이야기해 봐.",
+      "neutral": "조금 더 이야기해 봐.",
+      "littleSister": "오빠, 조금 더 이야기해 봐.",
+      "roliBaba": "조금 더 이야기해 봐.",
+      "parameters": []
+    },
+    "conversation.GetCombinedSubjectQuestions.020": {
+      "tsundere": "{0} 시험은 어떠셨습니까?",
+      "neutral": "{0} 시험은 어떠셨습니까?",
+      "littleSister": "오빠, {0} 시험은 어떠셨습니까?",
+      "roliBaba": "{0} 시험은 어떠셨습니까?",
+      "parameters": [
+        "lastSubjectDetail"
+      ]
+    },
+    "conversation.GetCombinedSubjectQuestions.021": {
+      "tsundere": "{0} 수업은 요즘 어떻습니까?",
+      "neutral": "{0} 수업은 요즘 어떻습니까?",
+      "littleSister": "오빠, {0} 수업은 요즘 어떻습니까?",
+      "roliBaba": "{0} 수업은 요즘 어떻습니까?",
+      "parameters": [
+        "lastSubjectDetail"
+      ]
+    },
+    "conversation.GetCombinedSubjectQuestions.022": {
+      "tsundere": "{0} 공부에서 가장 어려운 점은 무엇입니까?",
+      "neutral": "{0} 공부에서 가장 어려운 점은 무엇입니까?",
+      "littleSister": "오빠, {0} 공부에서 가장 어려운 점은 무엇입니까?",
+      "roliBaba": "{0} 공부에서 가장 어려운 점은 무엇입니까?",
+      "parameters": [
+        "lastSubjectDetail"
+      ]
+    },
+    "conversation.GetCombinedSubjectQuestions.023": {
+      "tsundere": "학교에서는 어떤 일이 있었습니까?",
+      "neutral": "학교에서는 어떤 일이 있었습니까?",
+      "littleSister": "오빠, 학교에서는 어떤 일이 있었습니까?",
+      "roliBaba": "학교에서는 어떤 일이 있었습니까?",
+      "parameters": []
+    },
+    "conversation.GetCombinedSubjectQuestions.024": {
+      "tsundere": "시험이나 수업은 어떠셨습니까?",
+      "neutral": "시험이나 수업은 어떠셨습니까?",
+      "littleSister": "오빠, 시험이나 수업은 어떠셨습니까?",
+      "roliBaba": "시험이나 수업은 어떠셨습니까?",
+      "parameters": []
+    },
+    "conversation.GetCombinedSubjectQuestions.025": {
+      "tsundere": "요즘 학교생활은 괜찮으십니까?",
+      "neutral": "요즘 학교생활은 괜찮으십니까?",
+      "littleSister": "오빠, 요즘 학교생활은 괜찮으십니까?",
+      "roliBaba": "요즘 학교생활은 괜찮으십니까?",
+      "parameters": []
+    },
+    "conversation.GetCombinedSubjectQuestions.026": {
+      "tsundere": "{0} 여행은 어떠셨습니까?",
+      "neutral": "{0} 여행은 어떠셨습니까?",
+      "littleSister": "오빠, {0} 여행은 어떠셨습니까?",
+      "roliBaba": "{0} 여행은 어떠셨습니까?",
+      "parameters": [
+        "lastSubjectDetail"
+      ]
+    },
+    "conversation.GetCombinedSubjectQuestions.027": {
+      "tsundere": "{0}에서 가장 기억에 남은 것은 무엇입니까?",
+      "neutral": "{0}에서 가장 기억에 남은 것은 무엇입니까?",
+      "littleSister": "오빠, {0}에서 가장 기억에 남은 것은 무엇입니까?",
+      "roliBaba": "{0}에서 가장 기억에 남은 것은 무엇입니까?",
+      "parameters": [
+        "lastSubjectDetail"
+      ]
+    },
+    "conversation.GetCombinedSubjectQuestions.028": {
+      "tsundere": "{0}에서 특별히 해 본 일이 있습니까?",
+      "neutral": "{0}에서 특별히 해 본 일이 있습니까?",
+      "littleSister": "오빠, {0}에서 특별히 해 본 일이 있습니까?",
+      "roliBaba": "{0}에서 특별히 해 본 일이 있습니까?",
+      "parameters": [
+        "lastSubjectDetail"
+      ]
+    },
+    "conversation.GetCombinedSubjectQuestions.029": {
+      "tsundere": "여행에서는 어떤 일이 있었습니까?",
+      "neutral": "여행에서는 어떤 일이 있었습니까?",
+      "littleSister": "오빠, 여행에서는 어떤 일이 있었습니까?",
+      "roliBaba": "여행에서는 어떤 일이 있었습니까?",
+      "parameters": []
+    },
+    "conversation.GetCombinedSubjectQuestions.030": {
+      "tsundere": "여행에서 가장 기억에 남은 곳은 어디입니까?",
+      "neutral": "여행에서 가장 기억에 남은 곳은 어디입니까?",
+      "littleSister": "오빠, 여행에서 가장 기억에 남은 곳은 어디입니까?",
+      "roliBaba": "여행에서 가장 기억에 남은 곳은 어디입니까?",
+      "parameters": []
+    },
+    "conversation.GetCombinedSubjectQuestions.031": {
+      "tsundere": "여행 준비는 잘되고 있습니까?",
+      "neutral": "여행 준비는 잘되고 있습니까?",
+      "littleSister": "오빠, 여행 준비는 잘되고 있습니까?",
+      "roliBaba": "여행 준비는 잘되고 있습니까?",
+      "parameters": []
+    },
+    "conversation.GetCombinedSubjectQuestions.032": {
+      "tsundere": "직장에서는 어떤 일이 있었습니까?",
+      "neutral": "직장에서는 어떤 일이 있었습니까?",
+      "littleSister": "오빠, 직장에서는 어떤 일이 있었습니까?",
+      "roliBaba": "일터에서 어떤 일이 있었느냐?",
+      "parameters": []
+    },
+    "conversation.GetCombinedSubjectQuestions.033": {
+      "tsundere": "오늘 업무는 어떠셨습니까?",
+      "neutral": "오늘 업무는 어떠셨습니까?",
+      "littleSister": "오빠, 오늘 업무는 어땠어?",
+      "roliBaba": "오늘 일과는 어땠느냐?",
+      "parameters": []
+    },
+    "conversation.GetCombinedSubjectQuestions.034": {
+      "tsundere": "일하면서 가장 기억에 남는 일은 무엇입니까?",
+      "neutral": "일하면서 가장 기억에 남는 일은 무엇입니까?",
+      "littleSister": "오빠, 일하면서 가장 기억에 남는 일은 무엇입니까?",
+      "roliBaba": "일하면서 가장 기억에 남는 일은 무엇이느냐?",
+      "parameters": []
+    },
+    "conversation.GetCombinedSubjectQuestions.035": {
+      "tsundere": "그 취미는 요즘도 자주 즐기십니까?",
+      "neutral": "그 취미는 요즘도 자주 즐기십니까?",
+      "littleSister": "오빠, 그 취미는 요즘도 자주해?",
+      "roliBaba": "그 취미는 요즘도 자주 즐기느냐?",
+      "parameters": []
+    },
+    "conversation.GetCombinedSubjectQuestions.036": {
+      "tsundere": "그 취미의 어떤 점이 가장 좋은가요?",
+      "neutral": "그 취미의 어떤 점이 가장 좋으십니까?",
+      "littleSister": "오빠, 그 취미의 어떤 점이 가장 좋아?",
+      "roliBaba": "그 취미는 뭐가 제일 좋더냐?",
+      "parameters": []
+    },
+    "conversation.GetCombinedSubjectQuestions.037": {
+      "tsundere": "최근에 새로 해 본 것이 있나요?",
+      "neutral": "최근에 새로 해 본 것이 있으습니까?",
+      "littleSister": "오빠, 최근에 새로 해 본 것이 있어?",
+      "roliBaba": "최근에 새로 해 본 것이 있느냐?",
+      "parameters": []
+    },
+    "conversation.GetCombinedSubjectQuestions.038": {
+      "tsundere": "조금 더 말씀해 주십시오.",
+      "neutral": "조금 더 말씀해 주십시오.",
+      "littleSister": "오빠, 조금 더 자세히 말해줘.",
+      "roliBaba": "조금 더 들려주거라.",
+      "parameters": []
+    },
+    "conversation.AddSadSubjectContext.001": {
+      "tsundere": "{0} 여행",
+      "neutral": "{0} 여행",
+      "littleSister": "{0} 여행",
+      "roliBaba": "{0} 여행",
+      "parameters": [
+        "lastSubjectDetail"
+      ]
+    },
+    "conversation.AddSadSubjectContext.002": {
+      "tsundere": "여행",
+      "neutral": "여행",
+      "littleSister": "여행",
+      "roliBaba": "여행",
+      "parameters": []
+    },
+    "conversation.AddSadSubjectContext.003": {
+      "tsundere": "{0} 공부",
+      "neutral": "{0} 공부",
+      "littleSister": "{0} 공부",
+      "roliBaba": "{0} 공부",
+      "parameters": [
+        "lastSubjectDetail"
+      ]
+    },
+    "conversation.AddSadSubjectContext.004": {
+      "tsundere": "학교",
+      "neutral": "학교",
+      "littleSister": "학교",
+      "roliBaba": "학교",
+      "parameters": []
+    },
+    "conversation.AddSadSubjectContext.005": {
+      "tsundere": "직장",
+      "neutral": "직장",
+      "littleSister": "직장",
+      "roliBaba": "직장",
+      "parameters": []
+    },
+    "conversation.AddSadSubjectContext.006": {
+      "tsundere": "취미",
+      "neutral": "취미",
+      "littleSister": "취미",
+      "roliBaba": "취미",
+      "parameters": []
+    },
+    "conversation.AddSadSubjectContext.007": {
+      "tsundere": "{0} 때문에 마음이 힘드셨군요. {1}",
+      "neutral": "{0} 때문에 마음이 힘드셨군요. {1}",
+      "littleSister": "{0} 때문에 마음이 힘드셨군요. {1}",
+      "roliBaba": "{0} 때문에 마음이 힘드셨군요. {1}",
+      "parameters": [
+        "subject",
+        "reply"
+      ]
+    },
+    "conversation.AddSadSubjectContext.008": {
+      "tsundere": "{0} 때문에 속상했구나, 오빠. {1}",
+      "neutral": "{0} 때문에 속상했구나, 오빠. {1}",
+      "littleSister": "{0} 때문에 속상했구나, 오빠. {1}",
+      "roliBaba": "{0} 때문에 속상했구나, 오빠. {1}",
+      "parameters": [
+        "subject",
+        "reply"
+      ]
+    },
+    "conversation.AddSadSubjectContext.009": {
+      "tsundere": "아, {0} 때문에 마음이 힘들었군요. {1}",
+      "neutral": "아, {0} 때문에 마음이 힘들었군요. {1}",
+      "littleSister": "아, {0} 때문에 마음이 힘들었군요. {1}",
+      "roliBaba": "아, {0} 때문에 마음이 힘들었군요. {1}",
+      "parameters": [
+        "subject",
+        "reply"
+      ]
+    },
+    "conversation.AddRememberedShortAnswer.001": {
+      "tsundere": "앞서 “{0}”라고 말했어요. {1}",
+      "neutral": "앞서 “{0}”라고 말씀하셨습니다. {1}",
+      "littleSister": "앞서 “{0}”라고 말씀하셨습니다. {1}",
+      "roliBaba": "앞서 “{0}”라고 말씀하셨습니다. {1}",
+      "parameters": [
+        "answer",
+        "reply"
+      ]
+    },
+    "conversation.AddRememberedShortAnswer.002": {
+      "tsundere": "아까 “{0}”라고 하셨죠. {1}",
+      "neutral": "아까 “{0}”라고 하셨습니다. {1}",
+      "littleSister": "아까 “{0}”라고 했지? {1}",
+      "roliBaba": "아까 “{0}”라고 했었느니라. {1}",
+      "parameters": [
+        "answer",
+        "reply"
+      ]
+    },
+    "conversation.AddRememberedShortAnswer.003": {
+      "tsundere": "아까 “{0}”라고 하셨죠. {1}",
+      "neutral": "아까 “{0}”라고 하셨습니다. {1}",
+      "littleSister": "아까 “{0}”라고 했지? {1}",
+      "roliBaba": "아까 “{0}”라고 했었느니라. {1}",
+      "parameters": [
+        "answer",
+        "reply"
+      ]
+    },
+    "legacy.GetDialogue.001": {
+      "tsundere": "오늘도 잘 부탁드려요.",
+      "neutral": "오늘도 잘 부탁드려요.",
+      "littleSister": "오빠, 오늘도 잘 부탁드려요.",
+      "roliBaba": "오늘도 잘 부탁드려요.",
+      "parameters": []
+    },
+    "legacy.GetDialogue.002": {
+      "tsundere": "부르셨나요?",
+      "neutral": "부르셨나요?",
+      "littleSister": "오빠, 부르셨나요?",
+      "roliBaba": "부르셨나요?",
+      "parameters": []
+    },
+    "legacy.GetDialogue.003": {
+      "tsundere": "읏, 그건?",
+      "neutral": "읏, 그건?",
+      "littleSister": "오빠, 읏, 그건?",
+      "roliBaba": "읏, 그건?",
+      "parameters": []
+    },
+    "legacy.GetDialogue.004": {
+      "tsundere": "휴식 시간인가요?",
+      "neutral": "휴식 시간인가요?",
+      "littleSister": "오빠, 휴식 시간인가요?",
+      "roliBaba": "휴식 시간인가요?",
+      "parameters": []
+    },
+    "legacy.GetDialogue.005": {
+      "tsundere": "......많이 바쁘신가요?",
+      "neutral": "......많이 바쁘신가요?",
+      "littleSister": "오빠, ......많이 바쁘신가요?",
+      "roliBaba": "......많이 바쁘느냐?",
+      "parameters": []
+    },
+    "legacy.GetDialogue.006": {
+      "tsundere": "벌써 가시는 건가요?",
+      "neutral": "벌써 가시는 건가요?",
+      "littleSister": "오빠, 벌써 가려구...?",
+      "roliBaba": "벌써 가는게냐?",
+      "parameters": []
+    },
+    "legacy.GetDialogue.007": {
+      "tsundere": "......",
+      "neutral": "......",
+      "littleSister": "......",
+      "roliBaba": "......",
+      "parameters": []
+    },
+    "api.GenerateReplyAsync.001": {
+      "tsundere": "OpenAI API 키를 입력해 주세요.",
+      "neutral": "OpenAI API 키를 입력해 주십시오.",
+      "littleSister": "오빠, OpenAI API 키를 입력해 줘.",
+      "roliBaba": "OpenAI API 키를 입력해 보거라.",
+      "parameters": []
+    },
+    "api.GenerateReplyAsync.002": {
+      "tsundere": "모델 이름을 입력해 주세요.",
+      "neutral": "모델 이름을 입력해 주십시오.",
+      "littleSister": "오빠, 모델 이름을 입력해 줘.",
+      "roliBaba": "모델 이름을 입력해 보거라.",
+      "parameters": []
+    },
+    "api.GenerateReplyAsync.003": {
+      "tsundere": "AI 답변에서 출력 내용을 찾지 못했어요.",
+      "neutral": "AI 답변에서 출력 내용을 찾지 못했습니다.",
+      "littleSister": "오빠, AI 답변에서 출력 내용을 찾지 못했어.",
+      "roliBaba": "AI 답변에서 출력 내용을 찾지 못했늬라.",
+      "parameters": []
+    },
+    "api.VerifyModelAccessAsync.001": {
+      "tsundere": "OpenAI API 키를 입력해 주세요.",
+      "neutral": "OpenAI API 키를 입력해 주십시오.",
+      "littleSister": "오빠, OpenAI API 키를 입력해 줘.",
+      "roliBaba": "OpenAI API 키를 입력해 보거라.",
+      "parameters": []
+    },
+    "api.VerifyModelAccessAsync.002": {
+      "tsundere": "모델 이름을 입력해 주세요.",
+      "neutral": "모델 이름을 입력해 주십시오.",
+      "littleSister": "오빠, 모델 이름을 입력해 줘.",
+      "roliBaba": "모델 이름을 입력해 보거라.",
+      "parameters": []
+    },
+    "api.GetFriendlyError.001": {
+      "tsundere": "API 키가 올바른지 확인해 주세요.",
+      "neutral": "API 키가 올바른지 확인해 주십시오.",
+      "littleSister": "오빠, API 키가 올바른지 확인해 줘.",
+      "roliBaba": "API 키가 올바른지 확인해 보거라.",
+      "parameters": []
+    },
+    "api.GetFriendlyError.002": {
+      "tsundere": "이 API 키에 해당 모델을 사용할 권한이 있는지 확인해 주세요.",
+      "neutral": "이 API 키에 해당 모델을 사용할 권한이 있는지 확인해 주십시오.",
+      "littleSister": "오빠, 이 API 키에 해당 모델을 사용할 권한이 있는지 확인해 줘.",
+      "roliBaba": "이 API 키에 해당 모델을 사용할 권한이 있는지 확인해 보거라.",
+      "parameters": []
+    },
+    "api.GetFriendlyError.003": {
+      "tsundere": "모델 이름을 찾지 못했어요. 모델 ID를 확인해 주세요.",
+      "neutral": "모델 이름을 찾지 못했습니다. 모델 ID를 확인해 주십시오.",
+      "littleSister": "오빠, 모델 이름을 찾지 못했어. 모델 ID를 확인해 줘.",
+      "roliBaba": "모델 이름을 찾지 못했느니라. 모델 ID를 확인해 보거라.",
+      "parameters": []
+    },
+    "api.GetFriendlyError.004": {
+      "tsundere": "API 사용 한도, 결제 상태 또는 요청 한도를 확인해 주세요.",
+      "neutral": "API 사용 한도, 결제 상태 또는 요청 한도를 확인해 주십시오.",
+      "littleSister": "오빠, API 사용 한도, 결제 상태 또는 요청 한도를 확인해 줘.",
+      "roliBaba": "API 사용 한도, 결제 상태 또는 요청 한도를 확인해 보거라.",
+      "parameters": []
+    },
+    "api.GetFriendlyError.005": {
+      "tsundere": "OpenAI API 요청에 실패했어요. (HTTP {0})",
+      "neutral": "OpenAI API 요청에 실패했어요. (HTTP {0})",
+      "littleSister": "OpenAI API 요청에 실패했어요. (HTTP {0})",
+      "roliBaba": "OpenAI API 요청에 실패했어요. (HTTP {0})",
+      "parameters": [
+        "(int)statusCode"
+      ]
+    },
+    "api.GetFriendlyError.006": {
+      "tsundere": "\n오류 코드: {0}",
+      "neutral": "\n오류 코드: {0}",
+      "littleSister": "\n오류 코드: {0}",
+      "roliBaba": "\n오류 코드: {0}",
+      "parameters": [
+        "apiCode"
+      ]
+    },
+    "api.GetFriendlyError.007": {
+      "tsundere": "\n안내: {0}",
+      "neutral": "\n안내: {0}",
+      "littleSister": "\n안내: {0}",
+      "roliBaba": "\n안내: {0}",
+      "parameters": [
+        "apiMessage"
+      ]
+    },
+    "conversation.GenerateReply.056": {
+      "tsundere": "기억하고 있어요! 좋아하는 건 {likes}이고, 싫어하는 건 {dislikes}예요.",
+      "neutral": "기억하고 있습니다. 좋아하는 건 {likes}이고, 싫어하는 건 {dislikes}입니다.",
+      "littleSister": "오빠, 기억하고 있어! 좋아하는 건 {likes}이고, 싫어하는 건 {dislikes}야.",
+      "roliBaba": "기억하고 있구나! 좋아하는 건 {likes}이고, 싫어하는 건 {dislikes}로구나.",
+      "parameters": []
+    },
+    "conversation.GenerateReply.057": {
+      "tsundere": "좋아하는 건 {likes}인 걸로 기억하고 있어요!",
+      "neutral": "좋아하는 건 {likes}인 걸로 기억하고 있습니다.",
+      "littleSister": "오빠, 좋아하는 건 {likes}인 걸로 기억하고 있어!",
+      "roliBaba": "좋아하는 건 {likes}인 걸로 기억하고 있느니라.",
+      "parameters": []
+    },
+    "conversation.GenerateReply.058": {
+      "tsundere": "싫어하는 건 {dislikes}인 걸로 기억하고 있어요.",
+      "neutral": "싫어하는 건 {dislikes}인 걸로 기억하고 있습니다.",
+      "littleSister": "오빠, 싫어하는 건 {dislikes}인 걸로 기억하고 있어.",
+      "roliBaba": "싫어하는 건 {dislikes}인 걸로 기억하고 있느니라.",
+      "parameters": []
+    },
+    "conversation.TryGetNanikaInterestReply.005": {
+      "tsundere": "좋아요. {newLike}도 제가 좋아하는 것으로 기억해 둘게요!",
+      "neutral": "알겠습니다. {newLike}도 제가 좋아하는 것으로 기억해 두겠습니다.",
+      "littleSister": "좋아, 오빠. {newLike}도 제가 좋아하는 것으로 기억해 둘게!",
+      "roliBaba": "좋구나. {newLike}도 제가 좋아하는 것으로 기억해 두겠느니라",
+      "parameters": []
+    },
+    "conversation.TryGetNanikaInterestReply.006": {
+      "tsundere": "제가 좋아하는 건 {0}예요.",
+      "neutral": "제가 좋아하는 건 {0}예요.",
+      "littleSister": "오빠, 내가 좋아하는 건 {0}야.",
+      "roliBaba": "이몸이 좋아하는 건 {0}느니라.",
+      "parameters": [
+        "likes"
+      ]
+    },
+    "conversation.TryGetNanikaInterestReply.007": {
+      "tsundere": "음, {0}를 좋아해요. 당신이 알려 준 취향도 기억하고 있어요.",
+      "neutral": "음, {0}를 좋아해요. 당신이 알려 준 취향도 기억하고 있어요.",
+      "littleSister": "음, 나는 {0}를 좋아해. 오빠가 알려 준 취향도 기억하고 있어.",
+      "roliBaba": "음, {0}를 좋아하구나. 네가 알려 준 취향도 기억하고 있구나.",
+      "parameters": [
+        "likes"
+      ]
+    },
+    "conversation.TryGetNanikaInterestReply.008": {
+      "tsundere": "저는 {0} 쪽이 좋아요. ...더 추가해 줘도 괜찮아요.",
+      "neutral": "저는 {0} 쪽이 좋습니다. ...더 추가해 주시면 감사하겠습니다.",
+      "littleSister": "오빠, 나는 {0} 쪽이 좋아. ...더 추가해 줄래?.",
+      "roliBaba": "나는 {0} 쪽이 좋더구나. ...더 추가해 주겠느냐?.",
+      "parameters": [
+        "likes"
+      ]
+    }
+  },
+  "conversation": {
+    "intents": [
+      {
+        "name": "Greeting",
+        "keywords": [
+          "안녕",
+          "안뇽",
+          "안뇽",
+          "하이",
+          "하이룽",
+          "방가",
+          "반가워",
+          "반가워요",
+          "헬로"
+        ],
+        "responses": [
+          "어서 오세요! 오늘은 어떤 하루를 보내셨어요?",
+          "안녕하세요! 기다리고 있었어요.",
+          "반가워요! 오늘도 함께 있어요."
+        ]
+      },
+      {
+        "Name": "answer_to_question",
+        "Keywords": [],
+        "Responses": [
+          "아, “{answerText}”라고 하셨군요. 조금 더 들려주세요.",
+          "그렇군요. “{answerText}”라고 하셨군요. 그때는 어땠어요?",
+          "오, “{answerText}”가 기억에 남았군요. 어떤 점이 가장 좋았어요?"
+        ]
+      },
+      {
+        "Name": "answer_to_question_long",
+        "Keywords": [],
+        "Responses": [
+          "“{answerText}”라고 하셨군요. 그중에서 어떤 점이 가장 기억에 남았어요?",
+          "그렇군요. “{answerText}”라고 느끼셨군요. 그때는 어땠어요?",
+          "아, 그런 일이 있었군요. 그 이야기를 조금 더 들려주세요."
+        ]
+      },
+      {
+        "Name": "followup_general",
+        "Keywords": [],
+        "Responses": [
+          "응, 듣고 있어요. 계속 이야기해 주세요.",
+          "그래서 어떻게 됐나요? 조금 더 들려주세요.",
+          "흐음, 그다음 이야기가 궁금해졌어요."
+        ]
+      },
+      {
+        "Name": "followup_school",
+        "Keywords": [],
+        "Responses": [
+          "학교에서는 무슨 일이 있었어요? 더 들려줘요.",
+          "요즘 수업은 어때요? 재미있는 일이 있었어요?",
+          "시험이나 숙제는 괜찮아요? 어떤 게 제일 신경 쓰여요?",
+          "학교에서 무슨 일이 있었어요? 조금 더 이야기해 봐요.",
+          "수업이나 시험 때문에 신경 쓰이는 일이 있었나요?",
+          "그랬군요. 학교 이야기를 더 들려줘요."
+        ]
+      },
+      {
+        "Name": "followup_sad_school",
+        "Keywords": [],
+        "Responses": [
+          "학교에서 마음이 힘든 일이 있었군요. 어떤 일이었는지 편하게 들려주세요.",
+          "그랬군요. 학교에서 어떤 순간이 가장 속상했는지 말해줄래요?",
+          "학교에서 있었던 일 중 지금 가장 마음에 걸리는 게 뭐예요?"
+        ]
+      },
+      {
+        "Name": "followup_tired_travel",
+        "Keywords": [],
+        "Responses": [
+          "여행 준비하느라 피곤한가 보네요. 어디로 가는 거예요?",
+          "많이 지쳤겠어요. 그래도 여행에서 가장 기대되는 건 뭐예요?",
+          "준비는 너무 무리하지 말아요. 여행은 언제 출발해요?"
+        ]
+      },
+      {
+        "Name": "followup_sad_travel",
+        "Keywords": [],
+        "Responses": [
+          "여행 이야기가 있었군요. 그런데 마음이 속상한 이유도 괜찮다면 들려줄래요?",
+          "여행을 앞두고 마음이 복잡한가 보네요. 무슨 일이 있었어요?",
+          "응, 제가 듣고 있어요. 여행 이야기든 속상한 마음이든 편하게 말해 봐요."
+        ]
+      },
+      {
+        "Name": "followup_sad",
+        "Keywords": [],
+        "Responses": [
+          "응, 계속 이야기해도 괜찮아요. 제가 듣고 있어요.",
+          "그랬군요… 더 이야기하고 싶으면 천천히 말해 봐요.",
+          "혼자서 다 참을 필요는 없어요. 무슨 마음인지 조금 더 들려주세요."
+        ]
+      },
+      {
+        "Name": "followup_tired",
+        "Keywords": [],
+        "Responses": [
+          "오늘 많이 지쳤나 보네요. 조금 쉬어도 괜찮아요.",
+          "응, 제가 듣고 있어요. 지금은 서두르지 않아도 돼요.",
+          "너무 무리하지 말아요. 잠깐 쉬면서 이야기해요.",
+          "그러니까 너무 무리하지 말아요. 잠깐 쉬면서 이야기해요."
+        ]
+      },
+      {
+        "Name": "followup_happy",
+        "Keywords": [],
+        "Responses": [
+          "좋은 일이면 더 자랑해도 괜찮아요. ...조금은 들어 줄게요.",
+          "그래서요? 그다음에는 어떻게 됐는데요?",
+          "그렇게 좋은 일이 있었다니 저도 더 듣고 싶네요.",
+          "흐흥, 그렇게 좋은 일이 있었다니 저도 조금 더 듣고 싶네요."
+        ]
+      },
+      {
+        "Name": "followup_hungry",
+        "Keywords": [],
+        "Responses": [
+          "그럼 어떤 게 제일 먹고 싶어요?",
+          "아직 뭘 먹을지 고민 중인가요?",
+          "배고프면 든든하게 챙겨 먹어요.",
+          "아직 뭘 먹을지 고민 중인가요? 좋아하는 음식부터 생각해 봐요.",
+          "흐음, 그럼 어떤 게 제일 먹고 싶어요?",
+          "배고프면 너무 오래 고민하지 말고 든든하게 챙겨 먹어요."
+        ]
+      },
+      {
+        "Name": "followup_surprised",
+        "Keywords": [],
+        "Responses": [
+          "그다음 이야기도 들려줘요!",
+          "정말 놀랄 만한 일이었나 보네요. 더 설명해 봐요.",
+          "저도 무슨 일이었는지 더 궁금해졌어요.",
+          "그렇죠? 저도 무슨 일이었는지 더 궁금해졌어요.",
+          "잠깐, 그다음 이야기도 들려줘요!",
+          "정말 놀랄 만한 일이었나 보네요. 조금 더 설명해 봐요."
+        ]
+      },
+      {
+        "Name": "followup_shy",
+        "Keywords": [],
+        "Responses": [
+          "그런 말 계속하면 저 진짜 부끄러워진다니까요…!",
+          "흥, 아직 할 말이 더 있는 거예요? ...들어는 줄게요.",
+          "자꾸 그러면 뭐라고 대답해야 할지 모르겠잖아요."
+        ]
+      },
+      {
+        "Name": "followup_travel",
+        "Keywords": [],
+        "Responses": [
+          "여행에서는 어떤 일이 있었는지 더 들려줘요.",
+          "여행에서 가장 기억에 남은 게 뭐예요?",
+          "여행 준비나 일정은 어땠어요?",
+          "어디로 다녀왔어요? 가장 기억에 남은 곳이 궁금해요.",
+          "여행 얘기네요. 거기서 어떤 일이 있었어요?",
+          "흐흥, 여행은 좋았겠네요. 조금 더 들려주세요."
+        ]
+      },
+      {
+        "Name": "followup_travel_detail",
+        "Keywords": [],
+        "Responses": [
+          "{subjectDetail}에서는 뭐가 가장 기억에 남았어요?",
+          "{subjectDetail} 여행은 어땠어요?",
+          "{subjectDetail}에서 특별히 해 본 게 있어요?"
+        ]
+      },
+      {
+        "Name": "followup_work",
+        "Keywords": [],
+        "Responses": [
+          "오늘 일은 어땠어요? 더 이야기해 줘요.",
+          "직장에서 어떤 일이 있었어요?",
+          "일하면서 가장 기억에 남은 일이 뭐예요?",
+          "오늘 일은 어땠어요? 무슨 일이 있었는지 궁금해요.",
+          "직장에서 있었던 일이군요. 조금 더 들려주세요.",
+          "일이 많이 신경 쓰였나 봐요. 제가 듣고 있어요."
+        ]
+      },
+      {
+        "Name": "followup_hobby",
+        "Keywords": [],
+        "Responses": [
+          "요즘 그 취미는 자주 즐겨요?",
+          "그 취미의 어떤 점이 제일 좋아요?",
+          "최근에 새로 해 본 것도 있어요?",
+          "그 취미는 언제부터 좋아했어요?",
+          "취미 얘기 더 해줘요. 요즘도 자주 해요?",
+          "흐음, 그걸 할 때 어떤 점이 제일 좋아요?"
+        ]
+      },
+      {
+        "Name": "travel_plan_detail",
+        "Keywords": [],
+        "Responses": [
+          "{subjectDetail} 여행을 계획 중이군요! 가장 기대되는 건 뭐예요?",
+          "{subjectDetail}에 가고 싶으시군요. 가서 꼭 해보고 싶은 게 있어요?",
+          "좋네요! {subjectDetail}에서 어떤 곳에 가보고 싶어요?"
+        ]
+      },
+      {
+        "name": "Thanks",
+        "keywords": [
+          "고마워",
+          "고맙",
+          "감사",
+          "땡큐",
+          "ㄱㅅ"
+        ],
+        "responses": [
+          "후훗, 별말씀을요!",
+          "도움이 되었다면 기뻐요.",
+          "앞으로도 곁에 있을게요."
+        ]
+      },
+      {
+        "name": "Tired",
+        "keywords": [
+          "졸려",
+          "피곤",
+          "지쳤어",
+          "힘들어",
+          "잠와"
+        ],
+        "responses": [
+          "많이 피곤하신가 봐요. 잠깐 쉬어 가세요.",
+          "오늘도 고생하셨어요. 무리하지 마세요.",
+          "따뜻한 물 한 잔 마시고 쉬는 건 어때요?"
+        ]
+      },
+      {
+        "name": "Affection",
+        "keywords": [
+          "좋아",
+          "귀여워",
+          "사랑해",
+          "예뻐"
+        ],
+        "responses": [
+          "정말요? 후후, 조금 부끄럽네요.",
+          "그렇게 말해 주시니 기분이 좋아요!",
+          "저도 함께 있는 시간이 좋아요."
+        ]
+      },
+      {
+        "name": "Name",
+        "keywords": [
+          "네 이름",
+          "이름이 뭐",
+          "누구야",
+          "누구세요"
+        ],
+        "responses": [
+          "저는 당신 곁에 있는 나니카예요!"
+        ]
+      }
+    ],
+    "fallbackResponses": [
+      "그렇군요. 조금 더 들려주시겠어요?",
+      "음음, 계속 이야기해 주세요.",
+      "그런 일이 있었군요. 어떤 기분이 드셨어요?",
+      "예, 당신에게 집중하고 있어요."
+    ]
+  }
+}
