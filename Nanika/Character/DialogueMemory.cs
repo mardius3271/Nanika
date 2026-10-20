@@ -72,14 +72,6 @@ namespace Nanika.Character
         // 오늘 각 시간대에 인사했는지 기억합니다.
         public string LastTimeGreetingKey { get; set; } = "";
 
-        // 나니카가 좋아하는 것
-        public List<string> NanikaLikes { get; set; } = new List<string>
-        {
-            "홍차",
-            "조용한 음악",
-            "예쁜 그림"
-        };
-
         // 나니카 창의 마지막 위치
         public double? WindowLeft { get; set; } = null;
         public double? WindowTop { get; set; } = null;

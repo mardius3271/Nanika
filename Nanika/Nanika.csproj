@@ -10,15 +10,11 @@
 
   <ItemGroup>
     <None Remove="Data\dialogue.json" />
-    <None Remove="Data\preferences.json" />
     <None Remove="Images\blink.png" />
   </ItemGroup>
 
   <ItemGroup>
     <Content Include="Data\dialogue.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Data\preferences.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\blink.png">

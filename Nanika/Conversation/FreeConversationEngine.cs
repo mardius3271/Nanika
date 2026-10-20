@@ -21,14 +21,10 @@ namespace Nanika.Conversation
         private string lastSubjectDetail = "";
         private readonly List<IntentPattern> intents = new();
         private readonly List<string> fallbackResponses = new();
-        private readonly PreferenceMemory preferenceMemory;
-        private readonly List<string> nanikaLikes;
         private readonly Func<string> dialogueStyleProvider;
         private readonly Dictionary<string, Dictionary<string, List<string>>> styleResponses = CreateStyleResponses();
-        public FreeConversationEngine(PreferenceMemory preferenceMemory, List<string> nanikaLikes, Func<string>? dialogueStyleProvider = null)
+        public FreeConversationEngine(Func<string>? dialogueStyleProvider = null)
         {
-            this.preferenceMemory = preferenceMemory;
-            this.nanikaLikes = nanikaLikes;
             this.dialogueStyleProvider = dialogueStyleProvider ?? (() => "tsundere");
             LoadIntents();
         }
@@ -53,12 +49,6 @@ namespace Nanika.Conversation
 
             string message = userMessage.Trim();
             string normalizedMessage = NormalizeMessage(message);
-            string? interestReply = TryGetNanikaInterestReply(message, normalizedMessage);
-            if (interestReply != null)
-            {
-                return interestReply;
-            }
-
             if (IsFeelingBetter(normalizedMessage))
             {
                 lastConversationTopic = "general";
@@ -96,42 +86,6 @@ namespace Nanika.Conversation
                     DialogueCatalog.Text("conversation.GenerateReply.006")
                 };
                 return Pick(sadReplies.ToList(), "sad_denial");
-            }
-
-            // 1. 기억하고 있는 취향을 물어보면 알려줍니다.
-            if (normalizedMessage.Contains("내취향") || normalizedMessage.Contains("내가좋아") || normalizedMessage.Contains("내가싫어") || normalizedMessage.Contains("내가뭘좋아") || normalizedMessage.Contains("기억하고있") || normalizedMessage.Contains("기억해"))
-            {
-                if (preferenceMemory.Likes.Count > 0 && preferenceMemory.Dislikes.Count > 0)
-                {
-                    string likes = string.Join(", ", preferenceMemory.Likes);
-                    string dislikes = string.Join(", ", preferenceMemory.Dislikes);
-                    return Pick(new List<string> { DialogueCatalog.Text("conversation.GenerateReply.056") }, "user_preferences_both").Replace("{likes}", likes).Replace("{dislikes}", dislikes);
-                }
-
-                if (preferenceMemory.Likes.Count > 0)
-                {
-                    string likes = string.Join(", ", preferenceMemory.Likes);
-                    return Pick(new List<string> { DialogueCatalog.Text("conversation.GenerateReply.057") }, "user_preferences_likes").Replace("{likes}", likes);
-                }
-
-                if (preferenceMemory.Dislikes.Count > 0)
-                {
-                    string dislikes = string.Join(", ", preferenceMemory.Dislikes);
-                    return Pick(new List<string> { DialogueCatalog.Text("conversation.GenerateReply.058") }, "user_preferences_dislikes").Replace("{dislikes}", dislikes);
-                }
-
-                return Pick(new List<string> { DialogueCatalog.Text("conversation.GenerateReply.007") }, "user_preferences_none");
-            }
-
-            // 2. 취향을 새로 알려 주면 기존처럼 반응합니다.
-            if (normalizedMessage.Contains("좋아해") || normalizedMessage.Contains("좋아해요") || normalizedMessage.Contains("좋아한다") || normalizedMessage.Contains("좋아합니다"))
-            {
-                return Pick(new List<string> { DialogueCatalog.Text("conversation.GenerateReply.008") }, "user_preference_like_ack");
-            }
-
-            if (normalizedMessage.Contains("싫어해") || normalizedMessage.Contains("싫어해요") || normalizedMessage.Contains("싫어한다") || normalizedMessage.Contains("싫어합니다"))
-            {
-                return Pick(new List<string> { DialogueCatalog.Text("conversation.GenerateReply.009") }, "user_preference_dislike_ack");
             }
 
             if (IsAngryMessage(normalizedMessage))
@@ -178,26 +132,10 @@ namespace Nanika.Conversation
                 return Pick(shyReplies.ToList(), "shy");
             }
 
-            // 6. 사용자가 피곤하거나 힘들다고 하면 좋아하는 음료를 활용합니다.
+            // 6. 사용자가 피곤하거나 힘들다고 하면 휴식을 권합니다.
             bool isTired = normalizedMessage.Contains("피곤") || normalizedMessage.Contains("힘들") || normalizedMessage.Contains("지쳤") || normalizedMessage.Contains("졸려") || normalizedMessage.Contains("스트레스") || normalizedMessage.Contains("쉬고싶");
             if (isTired)
             {
-                string? favoriteDrink = preferenceMemory.Likes.FirstOrDefault(item => item.Contains("홍차") || item.Contains("녹차") || item.Contains("커피") || item.Contains("차"));
-                if (!string.IsNullOrWhiteSpace(favoriteDrink))
-                {
-                    bool disliked = preferenceMemory.Dislikes.Any(item => string.Equals(item, favoriteDrink, StringComparison.OrdinalIgnoreCase));
-                    if (!disliked)
-                    {
-                        var replies = new[]
-                        {
-                            DialogueCatalog.Text("conversation.GenerateReply.022", favoriteDrink),
-                            DialogueCatalog.Text("conversation.GenerateReply.023", favoriteDrink),
-                            DialogueCatalog.Text("conversation.GenerateReply.024", favoriteDrink)
-                        };
-                        return Pick(replies.ToList(), "tired_emotion").Replace("{favoriteDrink}", favoriteDrink);
-                    }
-                }
-
                 var comfortReplies = new[]
                 {
                     DialogueCatalog.Text("conversation.GenerateReply.025"),
@@ -207,45 +145,17 @@ namespace Nanika.Conversation
                 return Pick(comfortReplies.ToList(), "tired_emotion");
             }
 
-            // 7. 배고프다고 하면 좋아하는 음식 취향을 활용합니다.
+            // 7. 배고프다고 하면 식사를 권합니다.
             bool isHungry = normalizedMessage.Contains("배고파") || normalizedMessage.Contains("배고프다") || normalizedMessage.Contains("뭐먹지") || normalizedMessage.Contains("뭐먹을까") || normalizedMessage.Contains("먹을거추천");
             if (isHungry)
             {
-                string? favoriteFood = preferenceMemory.Likes.FirstOrDefault(item => item.Contains("밥") || item.Contains("빵") || item.Contains("라면") || item.Contains("피자") || item.Contains("치킨") || item.Contains("초밥") || item.Contains("떡볶이") || item.Contains("초콜릿") || item.Contains("아이스크림"));
-                if (!string.IsNullOrWhiteSpace(favoriteFood))
-                {
-                    bool disliked = preferenceMemory.Dislikes.Any(item => string.Equals(item, favoriteFood, StringComparison.OrdinalIgnoreCase));
-                    if (!disliked)
-                    {
-                        var foodReplies = new[]
-                        {
-                            DialogueCatalog.Text("conversation.GenerateReply.028", favoriteFood),
-                            DialogueCatalog.Text("conversation.GenerateReply.029", favoriteFood),
-                            DialogueCatalog.Text("conversation.GenerateReply.030", favoriteFood)
-                        };
-                        return Pick(foodReplies.ToList(), "hungry_emotion").Replace("{favoriteFood}", favoriteFood);
-                    }
-                }
-
                 return Pick(new List<string> { DialogueCatalog.Text("conversation.GenerateReply.031") }, "hungry_emotion");
             }
 
-            // 8. 우울하거나 기분이 좋지 않을 때 좋아하는 음악을 활용합니다.
+            // 8. 우울하거나 기분이 좋지 않을 때 위로합니다.
             bool isSad = normalizedMessage.Contains("우울") || normalizedMessage.Contains("슬퍼") || normalizedMessage.Contains("슬펐") || normalizedMessage.Contains("속상") || normalizedMessage.Contains("어렵") || normalizedMessage.Contains("어려워") || normalizedMessage.Contains("어려웠") || normalizedMessage.Contains("막막") || normalizedMessage.Contains("기분이안좋") || normalizedMessage.Contains("기분안좋");
             if (isSad)
             {
-                string? favoriteMusic = preferenceMemory.Likes.FirstOrDefault(item => item.Contains("음악") || item.Contains("노래") || item.Contains("팝송") || item.Contains("클래식") || item.Contains("재즈") || item.Contains("케이팝") || item.Contains("K-pop"));
-                if (!string.IsNullOrWhiteSpace(favoriteMusic))
-                {
-                    var musicReplies = new[]
-                    {
-                        DialogueCatalog.Text("conversation.GenerateReply.032", favoriteMusic),
-                        DialogueCatalog.Text("conversation.GenerateReply.033", favoriteMusic),
-                        DialogueCatalog.Text("conversation.GenerateReply.034", favoriteMusic)
-                    };
-                    return AddSadSubjectContext(Pick(musicReplies.ToList(), "sad").Replace("{favoriteMusic}", favoriteMusic));
-                }
-
                 var sadReplies = new[]
                 {
                     DialogueCatalog.Text("conversation.GenerateReply.035"),
@@ -298,19 +208,7 @@ namespace Nanika.Conversation
             }
 
             string normalizedMessage = NormalizeMessage(userMessage);
-            string? interestReply = TryGetNanikaInterestReply(userMessage, normalizedMessage);
-            if (interestReply != null)
-            {
-                return interestReply;
-            }
-
             if (IsFeelingBetter(normalizedMessage))
-            {
-                return GenerateReply(userMessage);
-            }
-
-            // 취향 기억 및 취향 등록 처리는 기존 메서드에 맡깁니다.
-            if (normalizedMessage.Contains("내취향") || normalizedMessage.Contains("내가좋아") || normalizedMessage.Contains("내가싫어") || normalizedMessage.Contains("기억해") || normalizedMessage.Contains("좋아해") || normalizedMessage.Contains("싫어해"))
             {
                 return GenerateReply(userMessage);
             }
@@ -333,24 +231,24 @@ namespace Nanika.Conversation
                 case "angry":
                     return Pick(new List<string> { DialogueCatalog.Text("conversation.GenerateReply.041"), DialogueCatalog.Text("conversation.GenerateReply.042"), DialogueCatalog.Text("conversation.GenerateReply.043") }, "angry");
                 case "sad":
-                {
-                    // 기쁨과 불안이 함께 표현된 경우를 먼저 확인합니다.
-                    bool hasMixedEmotion = (normalizedMessage.Contains("기쁘") || normalizedMessage.Contains("기뻐") || normalizedMessage.Contains("행복") || normalizedMessage.Contains("기대")) && (normalizedMessage.Contains("불안") || normalizedMessage.Contains("걱정") || normalizedMessage.Contains("두려"));
-                    if (hasMixedEmotion)
                     {
-                        return Pick(new List<string> { DialogueCatalog.Text("conversation.GenerateReply.044"), DialogueCatalog.Text("conversation.GenerateReply.045"), DialogueCatalog.Text("conversation.GenerateReply.046") }, "sad_mixed");
-                    }
+                        // 기쁨과 불안이 함께 표현된 경우를 먼저 확인합니다.
+                        bool hasMixedEmotion = (normalizedMessage.Contains("기쁘") || normalizedMessage.Contains("기뻐") || normalizedMessage.Contains("행복") || normalizedMessage.Contains("기대")) && (normalizedMessage.Contains("불안") || normalizedMessage.Contains("걱정") || normalizedMessage.Contains("두려"));
+                        if (hasMixedEmotion)
+                        {
+                            return Pick(new List<string> { DialogueCatalog.Text("conversation.GenerateReply.044"), DialogueCatalog.Text("conversation.GenerateReply.045"), DialogueCatalog.Text("conversation.GenerateReply.046") }, "sad_mixed");
+                        }
 
-                    // 기쁨을 부정하는 표현은 위로 대사를 선택합니다.
-                    bool deniesHappiness = normalizedMessage.Contains("행복하지") || normalizedMessage.Contains("행복하진") || normalizedMessage.Contains("행복하지는") || normalizedMessage.Contains("기쁘지") || normalizedMessage.Contains("기쁘진") || normalizedMessage.Contains("기쁘지는") || normalizedMessage.Contains("기뻐하지") || normalizedMessage.Contains("신나지") || normalizedMessage.Contains("즐겁지");
-                    if (deniesHappiness)
-                    {
-                        return Pick(new List<string> { DialogueCatalog.Text("conversation.GenerateReply.047"), DialogueCatalog.Text("conversation.GenerateReply.048"), DialogueCatalog.Text("conversation.GenerateReply.049") }, "sad_denial");
-                    }
+                        // 기쁨을 부정하는 표현은 위로 대사를 선택합니다.
+                        bool deniesHappiness = normalizedMessage.Contains("행복하지") || normalizedMessage.Contains("행복하진") || normalizedMessage.Contains("행복하지는") || normalizedMessage.Contains("기쁘지") || normalizedMessage.Contains("기쁘진") || normalizedMessage.Contains("기쁘지는") || normalizedMessage.Contains("기뻐하지") || normalizedMessage.Contains("신나지") || normalizedMessage.Contains("즐겁지");
+                        if (deniesHappiness)
+                        {
+                            return Pick(new List<string> { DialogueCatalog.Text("conversation.GenerateReply.047"), DialogueCatalog.Text("conversation.GenerateReply.048"), DialogueCatalog.Text("conversation.GenerateReply.049") }, "sad_denial");
+                        }
 
-                    // 그 외의 슬픔 표현은 기존 대화 처리에 맡깁니다.
-                    return GenerateReply(userMessage);
-                }
+                        // 그 외의 슬픔 표현은 기존 대화 처리에 맡깁니다.
+                        return GenerateReply(userMessage);
+                    }
 
                 case "surprised":
                     return Pick(new List<string> { DialogueCatalog.Text("conversation.GenerateReply.050"), DialogueCatalog.Text("conversation.GenerateReply.051"), DialogueCatalog.Text("conversation.GenerateReply.052") }, "surprised");
@@ -361,53 +259,9 @@ namespace Nanika.Conversation
             }
         }
 
-        private string? TryGetNanikaInterestReply(string userMessage, string normalizedMessage)
-        {
-            string input = userMessage.Trim();
-            const string addPrefix = "서포터 취향 추가 ";
-            if (input.Equals("서포터 취향 추가", StringComparison.Ordinal))
-            {
-                return Pick(new List<string> { DialogueCatalog.Text("conversation.TryGetNanikaInterestReply.001") }, "supporter_like_add_help");
-            }
-
-            if (input.StartsWith(addPrefix, StringComparison.Ordinal))
-            {
-                string newLike = input.Substring(addPrefix.Length).Trim();
-                if (string.IsNullOrWhiteSpace(newLike))
-                {
-                    return Pick(new List<string> { DialogueCatalog.Text("conversation.TryGetNanikaInterestReply.002") }, "supporter_like_empty");
-                }
-
-                bool alreadyExists = nanikaLikes.Any(item => string.Equals(item, newLike, StringComparison.OrdinalIgnoreCase));
-                if (alreadyExists)
-                {
-                    return Pick(new List<string> { DialogueCatalog.Text("conversation.TryGetNanikaInterestReply.003") }, "supporter_like_duplicate");
-                }
-
-                nanikaLikes.Add(newLike);
-                return Pick(new List<string> { DialogueCatalog.Text("conversation.TryGetNanikaInterestReply.005") }, "supporter_like_added").Replace("{newLike}", newLike);
-            }
-
-            bool asksWhat = normalizedMessage.Contains("뭐") || normalizedMessage.Contains("무엇") || normalizedMessage.Contains("어떤");
-            bool mentionsNanika = normalizedMessage.Contains("너는") || normalizedMessage.Contains("넌") || normalizedMessage.Contains("너가") || normalizedMessage.Contains("네가") || normalizedMessage.Contains("너의");
-            bool asksAboutPreference = normalizedMessage.Contains("좋아") || normalizedMessage.Contains("취향");
-            if (!asksWhat || !mentionsNanika || !asksAboutPreference)
-            {
-                return null;
-            }
-
-            if (nanikaLikes.Count == 0)
-            {
-                return Pick(new List<string> { DialogueCatalog.Text("conversation.TryGetNanikaInterestReply.004") }, "supporter_likes_empty");
-            }
-
-            string likes = string.Join(", ", nanikaLikes);
-            return Pick(new List<string> { DialogueCatalog.Text("conversation.TryGetNanikaInterestReply.006", likes), DialogueCatalog.Text("conversation.TryGetNanikaInterestReply.007", likes), DialogueCatalog.Text("conversation.TryGetNanikaInterestReply.008", likes) }, "supporter_likes_list").Replace("{likes}", likes);
-        }
-
         private static string NormalizeMessage(string message)
         {
-            return new string (message.Where(character => !char.IsWhiteSpace(character)).ToArray());
+            return new string(message.Where(character => !char.IsWhiteSpace(character)).ToArray());
         }
 
         private static bool IsAngryMessage(string normalizedMessage)
@@ -495,7 +349,7 @@ namespace Nanika.Conversation
         private void RememberConversationTopic(string normalizedMessage)
         {
             // 문장부호와 공백을 정리해 맞장구를 일관되게 인식합니다.
-            string cleanedMessage = new string (normalizedMessage.Where(c => !char.IsPunctuation(c) && !char.IsWhiteSpace(c)).ToArray());
+            string cleanedMessage = new string(normalizedMessage.Where(c => !char.IsPunctuation(c) && !char.IsWhiteSpace(c)).ToArray());
             // 짧은 맞장구는 기존 대화 주제를 유지합니다.
             if (cleanedMessage == "응" || cleanedMessage == "응응" || cleanedMessage == "맞아" || cleanedMessage == "맞아요" || cleanedMessage == "그래" || cleanedMessage == "그래요" || cleanedMessage == "그랬어" || cleanedMessage == "그랬어요" || cleanedMessage == "진짜" || cleanedMessage == "정말" || cleanedMessage == "아하" || cleanedMessage == "그렇구나" || cleanedMessage == "그렇군요" || cleanedMessage == "그랬구나" || cleanedMessage == "그랬군요")
             {
@@ -536,7 +390,7 @@ namespace Nanika.Conversation
         private string? TryGetFollowUpReply(string normalizedMessage)
         {
             // 문장부호와 공백을 정리합니다.
-            string cleanedMessage = new string (normalizedMessage.Where(c => !char.IsPunctuation(c) && !char.IsWhiteSpace(c)).ToArray());
+            string cleanedMessage = new string(normalizedMessage.Where(c => !char.IsPunctuation(c) && !char.IsWhiteSpace(c)).ToArray());
             // 짧은 이어 말하기 표현인지 확인합니다.
             bool isFollowUp = cleanedMessage == "응" || cleanedMessage == "응응" || cleanedMessage == "맞아" || cleanedMessage == "맞아요" || cleanedMessage == "그래" || cleanedMessage == "그래요" || cleanedMessage == "그랬어" || cleanedMessage == "그랬어요" || cleanedMessage == "진짜" || cleanedMessage == "정말" || cleanedMessage == "아하" || cleanedMessage == "그렇구나" || cleanedMessage == "그렇군요" || cleanedMessage == "그랬구나" || cleanedMessage == "그랬군요" || cleanedMessage == "그런데" || cleanedMessage == "근데" || cleanedMessage == "그래서" || cleanedMessage.StartsWith("그래서말인데") || cleanedMessage.StartsWith("그런데말이야") || cleanedMessage.StartsWith("근데말이야");
             if (!isFollowUp)
@@ -642,10 +496,10 @@ namespace Nanika.Conversation
             switch (lastSubjectTopic)
             {
                 case "travel":
-                {
-                    string travelCategory = string.IsNullOrWhiteSpace(lastSubjectDetail) ? "followup_travel" : "followup_travel_detail";
-                    return Pick(travelCategory).Replace("{subjectDetail}", lastSubjectDetail ?? string.Empty);
-                }
+                    {
+                        string travelCategory = string.IsNullOrWhiteSpace(lastSubjectDetail) ? "followup_travel" : "followup_travel_detail";
+                        return Pick(travelCategory).Replace("{subjectDetail}", lastSubjectDetail ?? string.Empty);
+                    }
 
                 case "school":
                     return Pick("followup_school");
@@ -683,7 +537,7 @@ namespace Nanika.Conversation
                 case "shy":
                     lastConversationTopic = "shy";
                     break;
-            // Neutral이나 알 수 없는 값이면 기존 기억을 유지합니다.
+                    // Neutral이나 알 수 없는 값이면 기존 기억을 유지합니다.
             }
         }
 
@@ -702,7 +556,7 @@ namespace Nanika.Conversation
                 return null;
             }
 
-            string cleanedMessage = new string (normalizedMessage.Where(c => !char.IsPunctuation(c) && !char.IsWhiteSpace(c)).ToArray());
+            string cleanedMessage = new string(normalizedMessage.Where(c => !char.IsPunctuation(c) && !char.IsWhiteSpace(c)).ToArray());
             // 너무 긴 글은 기존 대화 처리에 맡깁니다.
             if (cleanedMessage.Length == 0 || cleanedMessage.Length > 60)
             {
@@ -722,7 +576,7 @@ namespace Nanika.Conversation
                 return null;
             }
 
-            string answerText = new string (userMessage.Trim().Where(c => !char.IsPunctuation(c)).ToArray()).Trim();
+            string answerText = new string(userMessage.Trim().Where(c => !char.IsPunctuation(c)).ToArray()).Trim();
             if (string.IsNullOrWhiteSpace(answerText))
             {
                 return null;
@@ -907,7 +761,8 @@ namespace Nanika.Conversation
                     "surprised" => DialogueCatalog.Text("conversation.GetCombinedEmotionPrefix.005"),
                     "shy" => DialogueCatalog.Text("conversation.GetCombinedEmotionPrefix.006"),
                     "angry" => DialogueCatalog.Text("conversation.GetCombinedEmotionPrefix.007"),
-                    _ => DialogueCatalog.Text("conversation.GetCombinedEmotionPrefix.008")};
+                    _ => DialogueCatalog.Text("conversation.GetCombinedEmotionPrefix.008")
+                };
             }
 
             return emotion switch
@@ -919,7 +774,8 @@ namespace Nanika.Conversation
                 "surprised" => DialogueCatalog.Text("conversation.GetCombinedEmotionPrefix.013"),
                 "shy" => DialogueCatalog.Text("conversation.GetCombinedEmotionPrefix.014"),
                 "angry" => DialogueCatalog.Text("conversation.GetCombinedEmotionPrefix.015"),
-                _ => DialogueCatalog.Text("conversation.GetCombinedEmotionPrefix.016")};
+                _ => DialogueCatalog.Text("conversation.GetCombinedEmotionPrefix.016")
+            };
         }
 
         private List<string> GetCombinedSubjectQuestions(string subject, bool isLittleSister)

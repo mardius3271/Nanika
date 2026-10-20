@@ -38,13 +38,13 @@ namespace Nanika
         private OpenAiSettings openAiSettings = new();
         private readonly OpenAiApiClient openAiApiClient = new();
         private bool isAiReplyInProgress;
+        private int conversationHistoryVersion;
         private bool isCompactView;
         private bool isApplyingWindowLayout;
         private bool hasInitializedWindowLayout;
         private double expandedWindowWidth = 380;
         private double expandedWindowHeight = 620;
         private readonly System.Windows.Threading.DispatcherTimer windowSizeSaveTimer = new();
-        private readonly PreferenceMemory preferenceMemory = new PreferenceMemory();
         private readonly Random random = new Random();
         private static readonly HttpClient weatherHttpClient = new HttpClient();
         private readonly System.Windows.Threading.DispatcherTimer eyeBlinkTimer = new();
@@ -535,36 +535,6 @@ namespace Nanika
                 return;
             }
 
-            // 삭제 명령은 일반 대화보다 먼저 확인합니다.
-            string command = userMessage.Replace(" ", "").Replace(".", "").Replace("!", "").Replace("?", "");
-            string? deleteTarget = null;
-            if (command.Contains("모든대화기록을삭제") || command.Contains("모든대화기록삭제") || command.Contains("대화기록을모두삭제") || command.Contains("대화기록전부삭제"))
-            {
-                deleteTarget = "History";
-            }
-            else if (command.Contains("싫어하는것을지워") || command.Contains("싫어하는것을삭제") || command.Contains("싫어하는것지워") || command.Contains("싫어하는기억을지워"))
-            {
-                deleteTarget = "Dislikes";
-            }
-            else if (command.Contains("좋아하는것을지워") || command.Contains("좋아하는것을삭제") || command.Contains("좋아하는것지워") || command.Contains("좋아하는기억을지워"))
-            {
-                deleteTarget = "Likes";
-            }
-            else if (command.Contains("서포터취향을지워") || command.Contains("서포터취향을삭제") || command.Contains("서포터취향지워") || command.Contains("서포터취향삭제"))
-            {
-                deleteTarget = "NanikaLikes";
-            }
-            else if (command.Contains("취향을전부잊어") || command.Contains("취향을모두삭제") || command.Contains("취향을전부삭제") || command.Contains("모든취향을지워"))
-            {
-                deleteTarget = "AllPreferences";
-            }
-
-            if (deleteTarget != null)
-            {
-                ConfirmAndDeleteMemory(deleteTarget);
-                return;
-            }
-
             // 할 일, 일정, 기념일 명령은 일반 대화보다 먼저 처리합니다.
             if (TryHandlePlannerCommand(userMessage))
             {
@@ -732,25 +702,6 @@ namespace Nanika
                 }
             }
 
-            // 사용자가 좋아하거나 싫어하는 것을 말했는지 확인합니다.
-            string normalizedMessage = userMessage.Replace(" ", "");
-            if (normalizedMessage.Contains("좋아해") || normalizedMessage.Contains("좋아해요") || normalizedMessage.Contains("좋아한다") || normalizedMessage.Contains("좋아합니다"))
-            {
-                string item = ExtractPreferenceItem(userMessage, new[] { "좋아해요", "좋아합니다", "좋아해", "좋아한다" });
-                if (!string.IsNullOrWhiteSpace(item))
-                {
-                    preferenceMemory.AddLike(item);
-                }
-            }
-            else if (normalizedMessage.Contains("싫어해") || normalizedMessage.Contains("싫어한다") || normalizedMessage.Contains("싫어합니다"))
-            {
-                string item = ExtractPreferenceItem(userMessage, new[] { "싫어합니다", "싫어해요", "싫어한다", "싫어해" });
-                if (!string.IsNullOrWhiteSpace(item))
-                {
-                    preferenceMemory.AddDislike(item);
-                }
-            }
-
             RecoverNanikaMood();
             if (TryHandleInformationFollowUp(userMessage))
             {
@@ -830,6 +781,7 @@ namespace Nanika
             }
 
             // 앱 명령은 위에서 먼저 처리하고, 일반 대화만 AI로 보냅니다.
+            int replyHistoryVersion = conversationHistoryVersion;
             string reply;
             if (openAiSettings.Enabled && !string.IsNullOrWhiteSpace(openAiSettings.ApiKey))
             {
@@ -854,6 +806,11 @@ namespace Nanika
                 }
                 catch (Exception ex)
                 {
+                    if (replyHistoryVersion != conversationHistoryVersion)
+                    {
+                        return;
+                    }
+
                     // 연결에 실패하면 기존 대화 엔진으로 답해 기능을 계속 사용할 수 있게 합니다.
                     string localReply = conversationService.ReplyTo(userMessage, emotion.ToString());
                     reply = DialogueCatalog.Text("main.SendUserMessage.020", ex.Message, localReply);
@@ -866,6 +823,12 @@ namespace Nanika
             else
             {
                 reply = conversationService.ReplyTo(userMessage, emotion.ToString());
+            }
+
+            // 답변 대기 중 기록을 삭제했다면 이전 대화를 다시 저장하지 않습니다.
+            if (replyHistoryVersion != conversationHistoryVersion)
+            {
+                return;
             }
 
             // 사용자 메시지 기록
@@ -885,18 +848,53 @@ namespace Nanika
 
         private string BuildOpenAiInstructions()
         {
-            string styleInstructions = memory.DialogueStyle switch
+            string styleInstructions = ReadOpenAiCharacterInstructions();
+            string commonInstructions =
+                DialogueCatalog.Text("main.BuildOpenAiInstructions.008") +
+                DialogueCatalog.Text("main.BuildOpenAiInstructions.009") +
+                DialogueCatalog.Text("main.BuildOpenAiInstructions.010") +
+                DialogueCatalog.Text("main.BuildOpenAiInstructions.011");
+            // 선택한 역할만 전달하고, 변하지 않는 지시를 앞에 모읍니다.
+            return string.Join(Environment.NewLine + Environment.NewLine,
+                styleInstructions, commonInstructions,
+                DialogueCatalog.Text("main.BuildOpenAiInstructions.012", memory.AffinityStage, memory.CurrentMood));
+        }
+
+        private string ReadOpenAiCharacterInstructions()
+        {
+            // 말투별 파일 이름을 고정해 설정값이 다른 파일 경로로 사용되지 않게 합니다.
+            (string fileName, string fallbackKey) = memory.DialogueStyle?.Trim() switch
             {
-                "neutral" => DialogueCatalog.Text("main.BuildOpenAiInstructions.001"),
-                "littleSister" => DialogueCatalog.Text("main.BuildOpenAiInstructions.002"),
-                "roliBaba" => DialogueCatalog.Text("main.BuildOpenAiInstructions.003"),
-                _ => DialogueCatalog.Text("main.BuildOpenAiInstructions.004")
+                "neutral" => ("neutral.md", "main.BuildOpenAiInstructions.001"),
+                "littleSister" => ("littleSister.md", "main.BuildOpenAiInstructions.002"),
+                "roliBaba" => ("roliBaba.md", "main.BuildOpenAiInstructions.003"),
+                _ => ("tsundere.md", "main.BuildOpenAiInstructions.004")
             };
-            List<string> rememberedSupporterLikes = memory.NanikaLikes ?? new List<string>();
-            string supporterLikes = rememberedSupporterLikes.Count == 0 ? DialogueCatalog.Text("main.BuildOpenAiInstructions.005") : string.Join(", ", rememberedSupporterLikes.Take(8));
-            string userLikes = preferenceMemory.Likes.Count == 0 ? DialogueCatalog.Text("main.BuildOpenAiInstructions.006") : string.Join(", ", preferenceMemory.Likes.Take(8));
-            string userDislikes = preferenceMemory.Dislikes.Count == 0 ? DialogueCatalog.Text("main.BuildOpenAiInstructions.007") : string.Join(", ", preferenceMemory.Dislikes.Take(8));
-            return DialogueCatalog.Text("main.BuildOpenAiInstructions.008") + DialogueCatalog.Text("main.BuildOpenAiInstructions.009") + DialogueCatalog.Text("main.BuildOpenAiInstructions.010") + DialogueCatalog.Text("main.BuildOpenAiInstructions.011") + styleInstructions + " " + DialogueCatalog.Text("main.BuildOpenAiInstructions.012", memory.AffinityStage, memory.CurrentMood) + DialogueCatalog.Text("main.BuildOpenAiInstructions.013", supporterLikes) + DialogueCatalog.Text("main.BuildOpenAiInstructions.014", userLikes) + DialogueCatalog.Text("main.BuildOpenAiInstructions.015", userDislikes) + DialogueCatalog.Text("main.BuildOpenAiInstructions.016");
+            string filePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory,
+                "Data", "AiCharacters", fileName);
+
+            try
+            {
+                // 요청마다 다시 읽으므로 실행 폴더의 MD 수정도 다음 대화에 반영됩니다.
+                string instructions = File.ReadAllText(filePath).Trim();
+                if (!string.IsNullOrWhiteSpace(instructions))
+                {
+                    return instructions;
+                }
+
+                Debug.WriteLine($"AI character file is empty: {filePath}");
+            }
+            catch (IOException ex)
+            {
+                Debug.WriteLine($"AI character file could not be read: {filePath}. {ex.Message}");
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                Debug.WriteLine($"AI character file access was denied: {filePath}. {ex.Message}");
+            }
+
+            // MD가 없거나 읽을 수 없으면 기존 JSON의 짧은 말투 설정으로 연결을 유지합니다.
+            return DialogueCatalog.Text(fallbackKey);
         }
 
         private string BuildOpenAiConversationInput(string currentUserMessage, string emotion)
@@ -1715,69 +1713,26 @@ namespace Nanika
             }
         }
 
-        private void ConfirmAndDeleteMemory(string target)
+        private bool DeleteConversationHistory()
         {
-            string title;
-            string message;
-            switch (target)
+            List<DialogueRecord> previousHistory = memory.History.ToList();
+            string previousLastDialogue = memory.LastDialogue;
+            memory.History.Clear();
+            memory.LastDialogue = "";
+
+            if (!SaveMemory())
             {
-                case "History":
-                    title = "대화 기록 삭제";
-                    message = DialogueCatalog.Text("main.ConfirmAndDeleteMemory.001") + DialogueCatalog.Text("main.ConfirmAndDeleteMemory.002");
-                    break;
-                case "Likes":
-                    title = DialogueCatalog.Text("main.ConfirmAndDeleteMemory.003");
-                    message = DialogueCatalog.Text("main.ConfirmAndDeleteMemory.004") + DialogueCatalog.Text("main.ConfirmAndDeleteMemory.005");
-                    break;
-                case "Dislikes":
-                    title = DialogueCatalog.Text("main.ConfirmAndDeleteMemory.006");
-                    message = DialogueCatalog.Text("main.ConfirmAndDeleteMemory.007") + DialogueCatalog.Text("main.ConfirmAndDeleteMemory.008");
-                    break;
-                case "AllPreferences":
-                    title = "취향 전체 삭제";
-                    message = DialogueCatalog.Text("main.ConfirmAndDeleteMemory.009") + DialogueCatalog.Text("main.ConfirmAndDeleteMemory.010") + DialogueCatalog.Text("main.ConfirmAndDeleteMemory.011");
-                    break;
-                case "NanikaLikes":
-                    title = DialogueCatalog.Text("main.ConfirmAndDeleteMemory.012");
-                    message = DialogueCatalog.Text("main.ConfirmAndDeleteMemory.013") + DialogueCatalog.Text("main.ConfirmAndDeleteMemory.014");
-                    break;
-                default:
-                    return;
+                // 저장에 실패하면 화면의 기록도 유지합니다.
+                memory.History.AddRange(previousHistory);
+                memory.LastDialogue = previousLastDialogue;
+                return false;
             }
 
-            MessageBoxResult result = MessageBox.Show(message, title, MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No);
-            if (result != MessageBoxResult.Yes)
-            {
-                ShowDialogue(DialogueCatalog.Text("main.ConfirmAndDeleteMemory.015"));
-                return;
-            }
-
-            switch (target)
-            {
-                case "History":
-                    memory.History.Clear();
-                    memory.LastDialogue = "";
-                    SaveMemory();
-                    ShowDialogue(DialogueCatalog.Text("main.ConfirmAndDeleteMemory.016"));
-                    break;
-                case "Likes":
-                    preferenceMemory.ClearLikes();
-                    ShowDialogue(DialogueCatalog.Text("main.ConfirmAndDeleteMemory.017"));
-                    break;
-                case "Dislikes":
-                    preferenceMemory.ClearDislikes();
-                    ShowDialogue(DialogueCatalog.Text("main.ConfirmAndDeleteMemory.018"));
-                    break;
-                case "AllPreferences":
-                    preferenceMemory.ClearAll();
-                    ShowDialogue(DialogueCatalog.Text("main.ConfirmAndDeleteMemory.019"));
-                    break;
-                case "NanikaLikes":
-                    memory.NanikaLikes.Clear();
-                    SaveMemory();
-                    ShowDialogue(DialogueCatalog.Text("main.ConfirmAndDeleteMemory.020"));
-                    break;
-            }
+            conversationHistoryVersion++;
+            conversationService.ResetConversationTopic();
+            lastUserMessageTime = DateTime.MinValue;
+            hasReceivedConversationAffinity = false;
+            return true;
         }
 
         // 대사 출력 관련
@@ -1794,68 +1749,6 @@ namespace Nanika
         private DialogueData dialogueData = new DialogueData();
         // 캐릭터의 기억 데이터
         private DialogueMemory memory = new DialogueMemory();
-        private string ExtractPreferenceItem(string message, string[] markers)
-        {
-            foreach (string marker in markers)
-            {
-                int index = message.IndexOf(marker, StringComparison.OrdinalIgnoreCase);
-                if (index < 0)
-                    continue;
-                // 좋아해/싫어해 표현 앞부분만 가져옵니다.
-                string item = message.Substring(0, index).Trim();
-                // 앞에 붙은 인사말이나 자기소개 표현을 정리합니다.
-                string[] prefixes =
-                {
-                    "안녕하세요",
-                    "안녕!",
-                    "안녕",
-                    "저는",
-                    "제가",
-                    "나는",
-                    "난",
-                    "내가",
-                    "저"
-                };
-                foreach (string prefix in prefixes)
-                {
-                    item = item.TrimStart();
-                    if (item.StartsWith(prefix, StringComparison.Ordinal))
-                    {
-                        item = item.Substring(prefix.Length).Trim();
-                    }
-                }
-
-                // 문장 끝의 조사와 문장부호를 정리합니다.
-                item = item.Trim(' ', '.', '!', '?', ',', '，');
-                string[] particles =
-                {
-                    "으로",
-                    "에서",
-                    "에게",
-                    "까지",
-                    "은",
-                    "는",
-                    "이",
-                    "가",
-                    "을",
-                    "를",
-                    "도"
-                };
-                foreach (string particle in particles)
-                {
-                    if (item.EndsWith(particle, StringComparison.Ordinal) && item.Length > particle.Length)
-                    {
-                        item = item.Substring(0, item.Length - particle.Length).Trim();
-                        break;
-                    }
-                }
-
-                return item;
-            }
-
-            return string.Empty;
-        }
-
         public MainWindow()
         {
             dialogueTimer = new System.Windows.Threading.DispatcherTimer();
@@ -1908,7 +1801,7 @@ namespace Nanika
             InitializeEyeBlinkAnimation();
             eventManager = new Nanika.Events.EventManager();
             dialogueManager = new DialogueManager();
-            conversationService = new ConversationService(new FreeConversationEngine(preferenceMemory, memory.NanikaLikes, () => memory.DialogueStyle));
+            conversationService = new ConversationService(new FreeConversationEngine(() => memory.DialogueStyle));
             eventManager.EventTriggered += OnEventTriggered;
             // 이전 실행 이후 얼마나 시간이 지났는지 계산
             TimeSpan timeSinceLastLaunch = memory.LastLaunchTime.HasValue ? DateTime.Now - memory.LastLaunchTime.Value : TimeSpan.Zero;
@@ -2439,7 +2332,7 @@ namespace Nanika
             AffinityProgressBar.Value = memory.Affinity;
         }
 
-        private void SaveMemory()
+        private bool SaveMemory()
         {
             string dataFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Data");
             string filePath = Path.Combine(dataFolder, "memory.json");
@@ -2448,15 +2341,18 @@ namespace Nanika
                 Directory.CreateDirectory(dataFolder);
                 string json = JsonSerializer.Serialize(memory, new JsonSerializerOptions { WriteIndented = true });
                 File.WriteAllText(filePath, json);
-                // 실제 파일이 생성되었는지 확인
                 if (!File.Exists(filePath))
                 {
                     MessageBox.Show(DialogueCatalog.Text("main.SaveMemory.001", filePath));
+                    return false;
                 }
+
+                return true;
             }
             catch (Exception ex)
             {
                 MessageBox.Show(DialogueCatalog.Text("main.SaveMemory.002", ex.Message, filePath));
+                return false;
             }
         }
 
@@ -2572,7 +2468,7 @@ namespace Nanika
                 return;
             }
 
-            if ((eventType == EventType.OnIdle || eventType == EventType.OnAutoTalk) && (TryShowMoodAutoTalk() || TryShowInterestAutoTalk() || TryShowDailyGoalAutoTalk()))
+            if ((eventType == EventType.OnIdle || eventType == EventType.OnAutoTalk) && (TryShowMoodAutoTalk() || TryShowDailyGoalAutoTalk()))
             {
                 return;
             }
@@ -4039,38 +3935,6 @@ namespace Nanika
             return true;
         }
 
-        private bool TryShowInterestAutoTalk()
-        {
-            // 평상시 기분이고, 저장된 취향이 있을 때 사용합니다.
-            if (memory.CurrentMood != "normal" || memory.NanikaLikes == null || memory.NanikaLikes.Count == 0)
-            {
-                return false;
-            }
-
-            // 기존 자동 대사도 계속 나오도록 절반 확률로 실행합니다.
-            if (random.Next(2) != 0)
-            {
-                return false;
-            }
-
-            string interest = memory.NanikaLikes[random.Next(memory.NanikaLikes.Count)];
-            string dialogue = DialogueCatalog.Text("main.TryShowInterestAutoTalk.001", interest);
-            // 바로 직전 대사와 같으면 기존 대사를 사용합니다.
-            if (dialogue == memory.LastDialogue)
-            {
-                return false;
-            }
-
-            string expression = memory.CurrentMood;
-            memory.History.Add(new DialogueRecord { Time = DateTime.Now, EventName = "InterestAutoTalk", Dialogue = dialogue, Expression = expression });
-            memory.LastDialogue = dialogue;
-            memory.InteractionCount++;
-            SaveMemory();
-            SetCharacterImage(expression);
-            ShowDialogue(dialogue);
-            return true;
-        }
-
         private bool TryShowDailyGoalAutoTalk()
         {
             if (string.IsNullOrWhiteSpace(memory.DailyGoal))
@@ -4274,7 +4138,7 @@ namespace Nanika
             };
             historyItem.Click += (s, args) =>
             {
-                HistoryWindow historyWindow = new HistoryWindow(memory.History);
+                HistoryWindow historyWindow = new HistoryWindow(memory.History, DeleteConversationHistory);
                 historyWindow.Owner = this;
                 historyWindow.ShowDialog();
             };
@@ -4398,48 +4262,6 @@ namespace Nanika
             {
                 ShowHelpWindow();
             };
-            // 기록 삭제 서브메뉴
-            MenuItem deleteMenu = new MenuItem
-            {
-                Header = "기록 삭제"
-            };
-            MenuItem deleteHistoryItem = new MenuItem
-            {
-                Header = "대화 기록 삭제"
-            };
-            deleteHistoryItem.Click += (s, args) =>
-            {
-                ConfirmAndDeleteMemory("History");
-            };
-            MenuItem deleteLikesItem = new MenuItem
-            {
-                Header = "좋아하는 취향 삭제"
-            };
-            deleteLikesItem.Click += (s, args) =>
-            {
-                ConfirmAndDeleteMemory("Likes");
-            };
-            MenuItem deleteDislikesItem = new MenuItem
-            {
-                Header = "싫어하는 취향 삭제"
-            };
-            deleteDislikesItem.Click += (s, args) =>
-            {
-                ConfirmAndDeleteMemory("Dislikes");
-            };
-            MenuItem deleteNanikaLikesItem = new MenuItem
-            {
-                Header = "서포터 취향 삭제"
-            };
-            deleteNanikaLikesItem.Click += (s, args) =>
-            {
-                ConfirmAndDeleteMemory("NanikaLikes");
-            };
-            // 삭제 항목을 서브메뉴에 추가
-            deleteMenu.Items.Add(deleteHistoryItem);
-            deleteMenu.Items.Add(deleteLikesItem);
-            deleteMenu.Items.Add(deleteDislikesItem);
-            deleteMenu.Items.Add(deleteNanikaLikesItem);
             // 종료
             MenuItem exitItem = new MenuItem
             {
@@ -4462,7 +4284,6 @@ namespace Nanika
             menu.Items.Add(clipboardMonitorItem);
             menu.Items.Add(openAiSettingsItem);
             menu.Items.Add(helpItem);
-            menu.Items.Add(deleteMenu);
             menu.Items.Add(new Separator());
             menu.Items.Add(exitItem);
             menu.IsOpen = true;
@@ -4872,7 +4693,7 @@ namespace Nanika
 
         private void ShowHelpWindow()
         {
-            string helpText = string.Join("\n\n", new[] { "대화와 취향\n" + "평소처럼 말을 걸면 감정과 화제를 기억해 대답해요. 좋아하거나 싫어하는 것을 말하면 취향으로 기억합니다.", "AI 연결\n" + "우클릭 메뉴의 AI 연결에서 본인의 API 키와 모델을 설정하면 일반 대화를 AI가 답해요. " + "기본 모델은 gpt-6-luna이며, 답변이 도착하면 입력·출력 토큰과 요청 횟수 누적값을 입력창 아래에서 확인할 수 있어요. " + "API 키는 이 Windows 계정으로 보호해 저장하고, 입력·최근 대화 일부·말투·취향·호감도·기분이 OpenAI로 전송됩니다. API 사용료는 별도로 발생할 수 있어요.", "창과 표시 방식\n" + "창 가장자리를 드래그하면 가로·세로 크기를 조절할 수 있어요. 우클릭 메뉴의 ‘입력창만 보기’는 캐릭터와 호감도를 접고 입력창만 남깁니다. " + "‘포트레이트 이미지 선택...’으로 작은 이미지를 고르면 입력창 옆에 표시돼요. 포트레이트를 드래그하면 간소화된 창을 옮길 수 있어요.", "말투와 대화 기록\n" + "우클릭 메뉴에서 쿨데레 메이드, 오빠 좋아 여동생, 존댓말 츤데레, 로리바바 말투를 고를 수 있어요. " + "대화 기록은 과거부터 최신 순서로 표시되고, 사용자 메시지는 회색, 서포터 메시지는 옅은 파란색이에요. 기록을 우클릭하면 복사할 수 있어요.", "일정 관리\n" + BuildPlannerHelpText(), "날씨와 인터넷 정보\n" + "지역설정 서울\n" + "날씨 서울 / 날씨 내일 서울 / 주간 날씨 서울\n" + "미세먼지 서울\n" + "뉴스\n정보 제주도\n검색 제주도 여행 코스\n환율 100달러\n오늘 브리핑", "프로그램 실행과 반응\n" + "메모장 열어줘\n계산기 열어줘\n스팀 열어줘\n롤 경로 설정, 롤 켜줘\n" + "스팀, 롤, 문서·개발 프로그램을 새로 실행하면 상황에 맞춰 반응해요.", "표정 이미지 변경\n" + "우클릭 메뉴에서 이미지 변경을 누르고 기본, 행복, 한숨, 놀람, 부끄러움, 눈 감음 이미지를 차례로 선택하면 돼요. 눈 감음 이미지는 기본 이미지와 크기 및 캐릭터 위치를 맞춰 주세요.", "클립보드와 파일\n" + "우클릭 메뉴에서 클립보드 반응을 켜면 링크 열기, 유튜브 링크, 번역, 긴 글 복사에 반응해요.\n" + "캐릭터에게 .txt, .zip, .7z 파일을 끌어다 놓으면 내용을 미리 보거나 압축을 풀 수 있어요.", "음악과 컴퓨터 상태\n" + "음악 재생과 일시정지에 반응하고 곡 정보를 보여 줘요. 컴퓨터 사용량이 높아도 알려줘요.\n" + "오래 사용하면 물 마시기와 스트레칭도 알려줍니다. 시간대와 계절에 따른 인사도 해요." });
+            string helpText = string.Join("\n\n", new[] { "대화\n" + "평소처럼 말을 걸면 감정과 화제를 참고해 대답해요.", "AI 연결\n" + "우클릭 메뉴의 AI 연결에서 본인의 API 키와 모델을 설정하면 일반 대화를 AI가 답해요. " + "기본 모델은 gpt-6-luna이며, 답변이 도착하면 입력·출력 토큰과 요청 횟수 누적값을 입력창 아래에서 확인할 수 있어요. " + "API 키는 이 Windows 계정으로 보호해 저장하고, 입력·최근 대화 일부·선택한 MD 말투 설정·호감도·기분이 OpenAI로 전송됩니다. API 사용료는 별도로 발생할 수 있어요.", "창과 표시 방식\n" + "창 가장자리를 드래그하면 가로·세로 크기를 조절할 수 있어요. 우클릭 메뉴의 ‘입력창만 보기’는 캐릭터와 호감도를 접고 입력창만 남깁니다. " + "‘포트레이트 이미지 선택...’으로 작은 이미지를 고르면 입력창 옆에 표시돼요. 포트레이트를 드래그하면 간소화된 창을 옮길 수 있어요.", "말투와 대화 기록\n" + "우클릭 메뉴에서 쿨데레 메이드, 오빠 좋아 여동생, 존댓말 츤데레, 로리바바 말투를 고를 수 있어요. " + "대화 기록은 과거부터 최신 순서로 표시되고, 사용자 메시지는 회색, 서포터 메시지는 옅은 파란색이에요. 기록을 우클릭하면 대화 내용만 복사할 수 있어요. 대화 기록 창 하단의 ‘대화 기록 삭제’로 전체 기록을 지울 수 있어요.", "일정 관리\n" + BuildPlannerHelpText(), "날씨와 인터넷 정보\n" + "지역설정 서울\n" + "날씨 서울 / 날씨 내일 서울 / 주간 날씨 서울\n" + "미세먼지 서울\n" + "뉴스\n정보 제주도\n검색 제주도 여행 코스\n환율 100달러\n오늘 브리핑", "프로그램 실행과 반응\n" + "메모장 열어줘\n계산기 열어줘\n스팀 열어줘\n롤 경로 설정, 롤 켜줘\n" + "스팀, 롤, 문서·개발 프로그램을 새로 실행하면 상황에 맞춰 반응해요.", "표정 이미지 변경\n" + "우클릭 메뉴에서 이미지 변경을 누르고 기본, 행복, 한숨, 놀람, 부끄러움, 눈 감음 이미지를 차례로 선택하면 돼요. 눈 감음 이미지는 기본 이미지와 크기 및 캐릭터 위치를 맞춰 주세요.", "클립보드와 파일\n" + "우클릭 메뉴에서 클립보드 반응을 켜면 링크 열기, 유튜브 링크, 번역, 긴 글 복사에 반응해요.\n" + "캐릭터에게 .txt, .zip, .7z 파일을 끌어다 놓으면 내용을 미리 보거나 압축을 풀 수 있어요.", "음악과 컴퓨터 상태\n" + "음악 재생과 일시정지에 반응하고 곡 정보를 보여 줘요. 컴퓨터 사용량이 높아도 알려줘요.\n" + "오래 사용하면 물 마시기와 스트레칭도 알려줍니다. 시간대와 계절에 따른 인사도 해요." });
             Window helpWindow = new Window
             {
                 Title = "데스크톱 서포터 도움말",

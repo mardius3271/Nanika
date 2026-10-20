@@ -139,7 +139,7 @@ namespace Nanika.Services
 
             root.Children.Add(new TextBlock
             {
-                Text = "키는 이 Windows 계정으로 보호해 저장합니다. 일반 대화 입력, 최근 대화 일부, 선택한 말투, 저장된 취향, 호감도 단계와 기분 상태가 답변을 위해 OpenAI로 전송됩니다. OpenAI API 요금은 ChatGPT 구독과 별도입니다.",
+                Text = "키는 이 Windows 계정으로 보호해 저장합니다. 일반 대화 입력, 최근 대화 일부, 선택한 MD 말투 설정, 호감도 단계와 기분 상태가 답변을 위해 OpenAI로 전송됩니다. OpenAI API 요금은 ChatGPT 구독과 별도입니다.",
                 TextWrapping = TextWrapping.Wrap,
                 Foreground = Brushes.DimGray,
                 Margin = new Thickness(0, 0, 0, 12)

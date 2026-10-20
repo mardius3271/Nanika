@@ -1,19 +1,25 @@
 ﻿using System.Collections.Generic;
+using System;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Threading;
 using Nanika.Character;
+using Nanika.Services;
 
 namespace Nanika
 {
     public partial class HistoryWindow : Window
     {
         private List<DialogueRecord> allHistory = new();
+        private readonly Func<bool> deleteHistory;
 
         public HistoryWindow(
-            IEnumerable<DialogueRecord> history)
+            IEnumerable<DialogueRecord> history,
+            Func<bool> deleteHistory)
         {
+            this.deleteHistory = deleteHistory;
             InitializeComponent();
 
             allHistory = history
@@ -21,6 +27,24 @@ namespace Nanika
                 .ToList();
 
             ApplyFilter();
+
+            // 창을 그린 뒤 이동해야 긴 대사도 올바르게 배치됩니다.
+            ContentRendered += HistoryWindow_ContentRendered;
+        }
+
+        private void HistoryWindow_ContentRendered(object? sender, EventArgs e)
+        {
+            Dispatcher.BeginInvoke(DispatcherPriority.ContextIdle, new Action(() =>
+            {
+                if (!IsVisible || HistoryGrid.Items.Count == 0)
+                {
+                    return;
+                }
+
+                object latestRecord = HistoryGrid.Items[HistoryGrid.Items.Count - 1];
+                HistoryGrid.SelectedItem = latestRecord;
+                HistoryGrid.ScrollIntoView(latestRecord);
+            }));
         }
 
         private void SearchBox_TextChanged(
@@ -68,6 +92,34 @@ namespace Nanika
             EmptyMessage.Visibility = filteredList.Count == 0
                 ? Visibility.Visible
                 : Visibility.Collapsed;
+            EmptyMessage.Text = allHistory.Count == 0
+                ? "아직 대화 기록이 없습니다."
+                : "검색 결과가 없습니다.";
+            DeleteHistoryButton.IsEnabled = allHistory.Count > 0;
+        }
+
+        private void DeleteHistoryButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (allHistory.Count == 0)
+            {
+                return;
+            }
+
+            MessageBoxResult result = MessageBox.Show(
+                this,
+                DialogueCatalog.Text("history.DeleteHistory.Confirm"),
+                "대화 기록 삭제",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Warning,
+                MessageBoxResult.No);
+
+            if (result != MessageBoxResult.Yes || !deleteHistory())
+            {
+                return;
+            }
+
+            allHistory.Clear();
+            ApplyFilter();
         }
 
         private void HistoryGrid_PreviewMouseRightButtonDown(
@@ -89,18 +141,16 @@ namespace Nanika
 
         private void CopySelectedRecord_Click(object sender, RoutedEventArgs e)
         {
-            if (HistoryGrid.SelectedItem is not DialogueRecord record)
+            if (HistoryGrid.SelectedItem is not DialogueRecord record ||
+                string.IsNullOrEmpty(record.Dialogue))
             {
                 return;
             }
 
-            string copiedText =
-                $"[{record.Time:yyyy-MM-dd HH:mm:ss}] {record.EventName}" +
-                Environment.NewLine + record.Dialogue;
-
             try
             {
-                Clipboard.SetText(copiedText);
+                // 시각과 이벤트 이름을 제외하고 대화 원문만 복사합니다.
+                Clipboard.SetText(record.Dialogue);
             }
             catch (System.Runtime.InteropServices.ExternalException)
             {

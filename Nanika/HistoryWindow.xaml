@@ -62,7 +62,7 @@
                 </DataGrid.RowStyle>
                 <DataGrid.ContextMenu>
                     <ContextMenu>
-                        <MenuItem Header="기록 복사" Click="CopySelectedRecord_Click"/>
+                        <MenuItem Header="대화 내용 복사" Click="CopySelectedRecord_Click"/>
                     </ContextMenu>
                 </DataGrid.ContextMenu>
                 <DataGrid.Columns>
@@ -97,11 +97,24 @@
                IsHitTestVisible="False"/>
         </Grid>
 
-        <Button Grid.Row="2"
+        <Grid Grid.Row="2" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="DeleteHistoryButton"
+                Content="대화 기록 삭제"
+                MinWidth="140"
+                Padding="10,5"
+                Click="DeleteHistoryButton_Click"/>
+
+            <Button Grid.Column="2"
                 Content="닫기"
                 Width="90"
-                Margin="0,12,0,0"
                 HorizontalAlignment="Right"
                 IsCancel="True"/>
+        </Grid>
     </Grid>
 </Window>
