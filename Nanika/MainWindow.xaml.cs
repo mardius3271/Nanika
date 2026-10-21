@@ -2303,9 +2303,32 @@ namespace Nanika
             };
         }
 
+        private static string GetMemoryFilePath()
+        {
+#if DEBUG
+            const string profileFolder = "Debug";
+#else
+            const string profileFolder = "UserData";
+#endif
+            return Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "DesktopSupporter", profileFolder, "memory.json");
+        }
+
         private DialogueMemory LoadMemory()
         {
-            string filePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Data", "memory.json");
+            string filePath = GetMemoryFilePath();
+#if DEBUG
+            // 기존 개발 기록은 디버그에서만 읽어 새 저장 위치로 이어갑니다.
+            if (!File.Exists(filePath))
+            {
+                string legacyPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Data", "memory.json");
+                if (File.Exists(legacyPath))
+                {
+                    filePath = legacyPath;
+                }
+            }
+#endif
             if (!File.Exists(filePath))
             {
                 return new DialogueMemory();
@@ -2315,10 +2338,11 @@ namespace Nanika
             {
                 string json = File.ReadAllText(filePath);
                 DialogueMemory loadedMemory = JsonSerializer.Deserialize<DialogueMemory>(json) ?? new DialogueMemory();
+                loadedMemory.History ??= new List<DialogueRecord>();
                 loadedMemory.PlannerItems ??= new List<PlannerItem>();
                 return loadedMemory;
             }
-            catch (JsonException)
+            catch (Exception ex) when (ex is JsonException || ex is IOException || ex is UnauthorizedAccessException)
             {
                 MessageBox.Show(DialogueCatalog.Text("main.LoadMemory.001"));
                 return new DialogueMemory();
@@ -2334,8 +2358,8 @@ namespace Nanika
 
         private bool SaveMemory()
         {
-            string dataFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Data");
-            string filePath = Path.Combine(dataFolder, "memory.json");
+            string filePath = GetMemoryFilePath();
+            string dataFolder = Path.GetDirectoryName(filePath)!;
             try
             {
                 Directory.CreateDirectory(dataFolder);
