@@ -21,7 +21,7 @@ namespace Nanika
             }
             catch (Exception ex)
             {
-                MessageBox.Show("대사 파일 또는 프로그램을 불러오지 못했어요.\n" + "Data/dialogue.json의 쉼표, 따옴표, 변수 자리를 확인해 주세요.\n\n" + ex.Message, "서포터 시작 오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("프로그램 시작에 필요한 데이터를 불러오지 못했어요.\n" + "아래 오류의 파일 경로와 내용을 확인해 주세요.\n\n" + ex.Message, "서포터 시작 오류", MessageBoxButton.OK, MessageBoxImage.Error);
                 Shutdown(-1);
             }
         }

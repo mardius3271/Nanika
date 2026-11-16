@@ -32,8 +32,11 @@ namespace Nanika.Services
             "openai-settings.json");
 
         public static OpenAiSettings Load()
+            => Load(SettingsPath);
+
+        internal static OpenAiSettings Load(string path)
         {
-            if (!File.Exists(SettingsPath))
+            if (!File.Exists(path))
             {
                 return new OpenAiSettings();
             }
@@ -42,7 +45,7 @@ namespace Nanika.Services
             {
                 PersistedSettings saved =
                     JsonSerializer.Deserialize<PersistedSettings>(
-                        File.ReadAllText(SettingsPath), JsonOptions)
+                        File.ReadAllText(path), JsonOptions)
                     ?? new PersistedSettings();
 
                 string apiKey = string.IsNullOrWhiteSpace(saved.ProtectedApiKey)
@@ -65,10 +68,13 @@ namespace Nanika.Services
         }
 
         public static void Save(OpenAiSettings settings)
+            => Save(settings, SettingsPath);
+
+        internal static void Save(OpenAiSettings settings, string path)
         {
             ArgumentNullException.ThrowIfNull(settings);
 
-            string folder = Path.GetDirectoryName(SettingsPath)!;
+            string folder = Path.GetDirectoryName(Path.GetFullPath(path))!;
             Directory.CreateDirectory(folder);
 
             string protectedKey = string.IsNullOrWhiteSpace(settings.ApiKey)
@@ -83,11 +89,9 @@ namespace Nanika.Services
                 ProtectedApiKey = protectedKey
             };
 
-            string temporaryPath = SettingsPath + ".tmp";
-            File.WriteAllText(
-                temporaryPath,
+            AtomicFileWriter.WriteAllText(
+                path,
                 JsonSerializer.Serialize(saved, JsonOptions));
-            File.Move(temporaryPath, SettingsPath, overwrite: true);
         }
 
         private sealed class PersistedSettings

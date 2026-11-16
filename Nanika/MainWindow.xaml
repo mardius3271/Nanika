@@ -12,6 +12,7 @@
         Background="Transparent"
         Topmost="True"
         ShowInTaskbar="False"
+        PreviewKeyDown="ChoiceConversation_PreviewKeyDown"
         PreviewMouseLeftButtonDown="Window_PreviewMouseLeftButtonDown"
         PreviewMouseMove="Window_PreviewMouseMove"
         PreviewMouseLeftButtonUp="Window_PreviewMouseLeftButtonUp"
@@ -78,6 +79,7 @@
                     </Grid.RenderTransform>
 
                     <!-- 대사할 때 크기 변화를 줄 영역 -->
+                    <Grid x:Name="CharacterReactionLayer">
                     <Grid x:Name="CharacterPulseLayer"
           RenderTransformOrigin="0.5,0.5">
                         <Grid.RenderTransform>
@@ -106,6 +108,7 @@
        VerticalAlignment="Center"
        Visibility="Collapsed"
        IsHitTestVisible="False"/>
+                    </Grid>
                     </Grid>
                 </Grid>
             </Grid>
@@ -143,6 +146,12 @@
                    VerticalAlignment="Center"/>
                     </ScrollViewer>
 
+                    <StackPanel x:Name="ChoiceConversationPanel" Orientation="Horizontal"
+                                PreviewKeyDown="ChoiceConversation_PreviewKeyDown" ToolTip="Alt+1 / Alt+2로 답변 선택 · Esc로 질문 넘기기"
+                                HorizontalAlignment="Center" Margin="0,8,0,0" Visibility="Collapsed">
+                        <Button x:Name="ChoiceFirstButton" Padding="10,6" Margin="0,0,8,0" ToolTip="첫 번째 답변: Alt+1" Click="ChoiceFirstButton_Click"/>
+                        <Button x:Name="ChoiceSecondButton" Padding="10,6" ToolTip="두 번째 답변: Alt+2" Click="ChoiceSecondButton_Click"/>
+                    </StackPanel>
                     <Button x:Name="SpeechActionButton"
             Content="열기"
             Visibility="Collapsed"
@@ -219,6 +228,7 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
@@ -263,6 +273,25 @@
                            Foreground="#BBBBBB"
                            Margin="2,5,0,0"
                            TextTrimming="CharacterEllipsis"/>
+                <TextBlock x:Name="InformationRequestText" Grid.Row="1" Grid.ColumnSpan="3"
+                           Foreground="LightSkyBlue" FontSize="11" Margin="2,5,0,0"
+                           TextTrimming="CharacterEllipsis" Visibility="Collapsed"
+                           AutomationProperties.LiveSetting="Polite"/>
+                <Grid x:Name="FocusTimerPanel" Grid.Row="2" Grid.ColumnSpan="3"
+                      Margin="2,6,0,0" Visibility="Collapsed"
+                      ToolTip="새 타이머는 우클릭 → 집중·휴식 타이머에서 시작합니다. 앱을 종료하면 타이머도 종료됩니다.">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="FocusTimerText" VerticalAlignment="Center" FontSize="13"
+                               Foreground="LightSkyBlue" TextTrimming="CharacterEllipsis"/>
+                    <Button x:Name="FocusTimerPauseButton" Grid.Column="1" Content="일시정지"
+                            Padding="6,3" Margin="4,0,0,0" Click="FocusTimerPause_Click"/>
+                    <Button Grid.Column="2" Content="종료" Padding="6,3" Margin="4,0,0,0"
+                            Click="FocusTimerStop_Click"/>
+                </Grid>
             </Grid>
         </Border>
     </Grid>

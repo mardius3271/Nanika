@@ -46,6 +46,8 @@ namespace Nanika
         private double expandedWindowHeight = 620;
         private readonly System.Windows.Threading.DispatcherTimer windowSizeSaveTimer = new();
         private readonly Random random = new Random();
+        private readonly InteractionReactionState interactionReactions = new();
+        private CharacterReactionMotion? reactionMotion;
         private static readonly HttpClient weatherHttpClient = new HttpClient();
         private readonly System.Windows.Threading.DispatcherTimer eyeBlinkTimer = new();
         private readonly System.Windows.Threading.DispatcherTimer eyeBlinkRestoreTimer = new();
@@ -81,17 +83,8 @@ namespace Nanika
         private Rect resizeStartBounds;
         private int GetResizeEdges(Point point)
         {
-            const double border = 10;
-            int edges = 0;
-            if (point.X <= border)
-                edges |= 1;
-            else if (point.X >= ActualWidth - border)
-                edges |= 2;
-            if (point.Y <= border)
-                edges |= 4;
-            else if (point.Y >= ActualHeight - border)
-                edges |= 8;
-            return edges;
+            if (memory.PositionLocked) return 0;
+            return WindowPointerPolicy.GetResizeEdges(point, ActualWidth, ActualHeight);
         }
 
         private void UpdateResizeCursor(int edges)
@@ -219,6 +212,8 @@ namespace Nanika
 
         private string NormalizeNaturalLanguageCommand(string userMessage)
         {
+            string? weatherCommand = WeatherCommandParser.Normalize(userMessage);
+            if (weatherCommand != null) return weatherCommand;
             string compactMessage = new string(userMessage.Where(c => !char.IsWhiteSpace(c) && !char.IsPunctuation(c)).ToArray());
             switch (compactMessage)
             {
@@ -527,7 +522,18 @@ namespace Nanika
                 return;
             }
 
+            if (TryAnswerChoiceText(userMessage)) return;
             UserInputBox.Clear();
+            interactionReactions.RecordConversation(EffectiveDialogueStyle, userMessage);
+            CancelChoiceConversation();
+            if (TryHandleTimerConversation(userMessage)) return;
+            string? starterTopic = ConversationStarter.FindTopic(userMessage);
+            if (starterTopic != null)
+            {
+                lastInteractionTime = DateTime.Now;
+                if (!TryShowChoiceConversation(true, starterTopic == "cycle" ? null : starterTopic)) ShowDialogue(DialogueCatalog.Text("choice.busy"));
+                return;
+            }
             string originalUserMessage = userMessage;
             userMessage = NormalizeNaturalLanguageCommand(userMessage);
             if (TryHandleAppLaunchCommand(userMessage))
@@ -559,8 +565,8 @@ namespace Nanika
                     return;
                 }
 
-                memory.WeatherCity = city;
-                SaveMemory();
+                if (!SaveSetting(() => memory.WeatherCity, value => memory.WeatherCity = value, city))
+                    return;
                 ShowDialogue(DialogueCatalog.Text("main.SendUserMessage.002", city));
                 return;
             }
@@ -783,7 +789,14 @@ namespace Nanika
             // 앱 명령은 위에서 먼저 처리하고, 일반 대화만 AI로 보냅니다.
             int replyHistoryVersion = conversationHistoryVersion;
             string reply;
-            if (openAiSettings.Enabled && !string.IsNullOrWhiteSpace(openAiSettings.ApiKey))
+            var customReply = ActiveCustomPersona?.MatchChat(originalUserMessage);
+            if (customReply != null)
+            {
+                var selectedAnswer = customReply.ChooseAnswer();
+                reply = selectedAnswer.Reply;
+                expression = selectedAnswer.Expression;
+            }
+            else if (openAiSettings.Enabled && !string.IsNullOrWhiteSpace(openAiSettings.ApiKey))
             {
                 isAiReplyInProgress = true;
                 if (!isProtectedDialogueActive)
@@ -862,6 +875,9 @@ namespace Nanika
 
         private string ReadOpenAiCharacterInstructions()
         {
+            if (ActiveCustomPersona is { } persona)
+                return $"캐릭터 이름: {persona.Name}\n역할과 호칭: {persona.Role}\n성격: {persona.Personality}\n취향: {persona.Preferences}\n말투: {persona.SpeechStyle}\n말투 예시:\n" +
+                    string.Join("\n", persona.Lines.Values.Where(line => !string.IsNullOrWhiteSpace(line)));
             // 말투별 파일 이름을 고정해 설정값이 다른 파일 경로로 사용되지 않게 합니다.
             (string fileName, string fallbackKey) = memory.DialogueStyle?.Trim() switch
             {
@@ -992,8 +1008,8 @@ namespace Nanika
                 return;
             }
 
-            memory.LeagueClientPath = dialog.FileName;
-            SaveMemory();
+            if (!SaveSetting(() => memory.LeagueClientPath, value => memory.LeagueClientPath = value, dialog.FileName))
+                return;
             ShowDialogue(DialogueCatalog.Text("main.SelectLeagueClientPath.003"));
         }
 
@@ -1044,558 +1060,6 @@ namespace Nanika
             {
                 double insideHeight = availableHeight - bubbleBorder.Padding.Top - bubbleBorder.Padding.Bottom - bubbleBorder.BorderThickness.Top - bubbleBorder.BorderThickness.Bottom;
                 bubbleScrollViewer.MaxHeight = Math.Max(0, insideHeight);
-            }
-        }
-
-        private async Task ShowCurrentWeatherAsync(string city)
-        {
-            try
-            {
-                string encodedCity = Uri.EscapeDataString(city);
-                string geocodingUrl = $"https://geocoding-api.open-meteo.com/v1/search?name={encodedCity}&count=1&language=ko&format=json";
-                string geocodingJson = await weatherHttpClient.GetStringAsync(geocodingUrl);
-                double latitude;
-                double longitude;
-                string placeName;
-                using (JsonDocument document = JsonDocument.Parse(geocodingJson))
-                {
-                    JsonElement root = document.RootElement;
-                    if (!root.TryGetProperty("results", out JsonElement results) || results.GetArrayLength() == 0)
-                    {
-                        ShowDialogue(DialogueCatalog.Text("main.ShowCurrentWeatherAsync.001", city));
-                        return;
-                    }
-
-                    JsonElement place = results[0];
-                    latitude = place.GetProperty("latitude").GetDouble();
-                    longitude = place.GetProperty("longitude").GetDouble();
-                    placeName = place.GetProperty("name").GetString() ?? city;
-                }
-
-                string latitudeText = latitude.ToString(System.Globalization.CultureInfo.InvariantCulture);
-                string longitudeText = longitude.ToString(System.Globalization.CultureInfo.InvariantCulture);
-                string weatherUrl = "https://api.open-meteo.com/v1/forecast" + $"?latitude={latitudeText}&longitude={longitudeText}" + "&current=temperature_2m,apparent_temperature,weather_code" + "&timezone=auto";
-                string weatherJson = await weatherHttpClient.GetStringAsync(weatherUrl);
-                double temperature;
-                double apparentTemperature;
-                int weatherCode;
-                using (JsonDocument document = JsonDocument.Parse(weatherJson))
-                {
-                    JsonElement current = document.RootElement.GetProperty("current");
-                    temperature = current.GetProperty("temperature_2m").GetDouble();
-                    apparentTemperature = current.GetProperty("apparent_temperature").GetDouble();
-                    weatherCode = current.GetProperty("weather_code").GetInt32();
-                }
-
-                string description = DescribeWeatherCode(weatherCode);
-                // 날씨 정보를 가져온 뒤, 같은 지역의 대기질도 확인합니다.
-                string airQualitySummary = DialogueCatalog.Text("main.ShowCurrentWeatherAsync.002");
-                try
-                {
-                    string airQualityUrl = "https://air-quality-api.open-meteo.com/v1/air-quality" + $"?latitude={latitudeText}&longitude={longitudeText}" + "&current=pm10,pm2_5&timezone=auto";
-                    string airQualityJson = await weatherHttpClient.GetStringAsync(airQualityUrl);
-                    double pm10;
-                    double pm25;
-                    using (JsonDocument document = JsonDocument.Parse(airQualityJson))
-                    {
-                        JsonElement current = document.RootElement.GetProperty("current");
-                        pm10 = current.GetProperty("pm10").GetDouble();
-                        pm25 = current.GetProperty("pm2_5").GetDouble();
-                    }
-
-                    string pm10Grade = pm10 <= 30 ? "좋음" : pm10 <= 80 ? "보통" : pm10 <= 150 ? "나쁨" : "매우 나쁨";
-                    string pm25Grade = pm25 <= 15 ? "좋음" : pm25 <= 35 ? "보통" : pm25 <= 75 ? "나쁨" : "매우 나쁨";
-                    airQualitySummary = DialogueCatalog.Text("main.ShowCurrentWeatherAsync.003", pm10, pm10Grade) + DialogueCatalog.Text("main.ShowCurrentWeatherAsync.004", pm25, pm25Grade);
-                }
-                catch (Exception)
-                {
-                    // 대기질 조회에 실패해도 날씨 정보는 아래에서 표시합니다.
-                }
-
-                string dialogue = DialogueCatalog.Text("main.ShowCurrentWeatherAsync.005", placeName, description) + DialogueCatalog.Text("main.ShowCurrentWeatherAsync.006", temperature, apparentTemperature) + airQualitySummary;
-                DateTime now = DateTime.Now;
-                memory.History.Add(new DialogueRecord { Time = now, EventName = "WeatherCheck", Dialogue = DialogueCatalog.Text("main.ShowCurrentWeatherAsync.007", city), Expression = "normal" });
-                memory.History.Add(new DialogueRecord { Time = now, EventName = "WeatherReply", Dialogue = dialogue, Expression = "normal" });
-                memory.LastDialogue = dialogue;
-                memory.InteractionCount++;
-                SaveMemory();
-                SetCharacterImage("normal");
-                ShowDialogue(dialogue);
-            }
-            catch (Exception)
-            {
-                ShowDialogue(DialogueCatalog.Text("main.ShowCurrentWeatherAsync.008"));
-            }
-        }
-
-        private async Task ShowTomorrowWeatherAsync(string city)
-        {
-            try
-            {
-                string encodedCity = Uri.EscapeDataString(city);
-                string geocodingUrl = $"https://geocoding-api.open-meteo.com/v1/search?name={encodedCity}&count=1&language=ko&format=json";
-                string geocodingJson = await weatherHttpClient.GetStringAsync(geocodingUrl);
-                double latitude;
-                double longitude;
-                string placeName;
-                using (JsonDocument document = JsonDocument.Parse(geocodingJson))
-                {
-                    JsonElement root = document.RootElement;
-                    if (!root.TryGetProperty("results", out JsonElement results) || results.GetArrayLength() == 0)
-                    {
-                        ShowDialogue(DialogueCatalog.Text("main.ShowTomorrowWeatherAsync.001", city));
-                        return;
-                    }
-
-                    JsonElement place = results[0];
-                    latitude = place.GetProperty("latitude").GetDouble();
-                    longitude = place.GetProperty("longitude").GetDouble();
-                    placeName = place.GetProperty("name").GetString() ?? city;
-                }
-
-                string latitudeText = latitude.ToString(System.Globalization.CultureInfo.InvariantCulture);
-                string longitudeText = longitude.ToString(System.Globalization.CultureInfo.InvariantCulture);
-                string weatherUrl = "https://api.open-meteo.com/v1/forecast" + $"?latitude={latitudeText}&longitude={longitudeText}" + "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" + "&forecast_days=2&timezone=auto";
-                string weatherJson = await weatherHttpClient.GetStringAsync(weatherUrl);
-                DateTime forecastDate;
-                double minimumTemperature;
-                double maximumTemperature;
-                int weatherCode;
-                int? precipitationProbability;
-                using (JsonDocument document = JsonDocument.Parse(weatherJson))
-                {
-                    JsonElement daily = document.RootElement.GetProperty("daily");
-                    JsonElement dates = daily.GetProperty("time");
-                    if (dates.GetArrayLength() < 2)
-                    {
-                        ShowDialogue(DialogueCatalog.Text("main.ShowTomorrowWeatherAsync.002"));
-                        return;
-                    }
-
-                    string dateText = dates[1].GetString() ?? "";
-                    forecastDate = DateTime.ParseExact(dateText, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
-                    minimumTemperature = daily.GetProperty("temperature_2m_min")[1].GetDouble();
-                    maximumTemperature = daily.GetProperty("temperature_2m_max")[1].GetDouble();
-                    weatherCode = daily.GetProperty("weather_code")[1].GetInt32();
-                    JsonElement probability = daily.GetProperty("precipitation_probability_max")[1];
-                    precipitationProbability = probability.ValueKind == JsonValueKind.Number ? probability.GetInt32() : null;
-                }
-
-                string description = DescribeWeatherCode(weatherCode);
-                string precipitationText = precipitationProbability.HasValue ? DialogueCatalog.Text("main.ShowTomorrowWeatherAsync.003", precipitationProbability.Value) : DialogueCatalog.Text("main.ShowTomorrowWeatherAsync.004");
-                string dialogue = DialogueCatalog.Text("main.ShowTomorrowWeatherAsync.005", placeName, forecastDate.Month, forecastDate.Day, description) + DialogueCatalog.Text("main.ShowTomorrowWeatherAsync.006", minimumTemperature, maximumTemperature) + precipitationText;
-                DateTime now = DateTime.Now;
-                memory.History.Add(new DialogueRecord { Time = now, EventName = "WeatherForecastCheck", Dialogue = DialogueCatalog.Text("main.ShowTomorrowWeatherAsync.007", city), Expression = "normal" });
-                memory.History.Add(new DialogueRecord { Time = now, EventName = "WeatherForecastReply", Dialogue = dialogue, Expression = "normal" });
-                memory.LastDialogue = dialogue;
-                memory.InteractionCount++;
-                SaveMemory();
-                SetCharacterImage("normal");
-                ShowDialogue(dialogue);
-            }
-            catch (Exception)
-            {
-                ShowDialogue(DialogueCatalog.Text("main.ShowTomorrowWeatherAsync.008"));
-            }
-        }
-
-        private async Task ShowLatestNewsAsync()
-        {
-            try
-            {
-                const string newsUrl = "https://news.sbs.co.kr/news/headlineRssFeed.do?plink=RSSREADER";
-                string newsXml = await weatherHttpClient.GetStringAsync(newsUrl);
-                XDocument newsDocument = XDocument.Parse(newsXml);
-                List<string> titles = newsDocument.Descendants("item").Select(item => item.Element("title")?.Value.Trim() ?? "").Where(title => title.Length > 0).Take(3).ToList();
-                if (titles.Count == 0)
-                {
-                    ShowDialogue(DialogueCatalog.Text("main.ShowLatestNewsAsync.001"));
-                    return;
-                }
-
-                string dialogue = DialogueCatalog.Text("main.ShowLatestNewsAsync.002") + string.Join("\n", titles.Select((title, index) => $"{index + 1}. {title}"));
-                DateTime now = DateTime.Now;
-                memory.History.Add(new DialogueRecord { Time = now, EventName = "NewsCheck", Dialogue = "뉴스", Expression = "normal" });
-                memory.History.Add(new DialogueRecord { Time = now, EventName = "NewsReply", Dialogue = dialogue, Expression = "normal" });
-                memory.LastDialogue = dialogue;
-                memory.InteractionCount++;
-                SaveMemory();
-                SetCharacterImage("normal");
-                ShowDialogue(dialogue);
-            }
-            catch (Exception)
-            {
-                ShowDialogue(DialogueCatalog.Text("main.ShowLatestNewsAsync.003"));
-            }
-        }
-
-        private async Task ShowDailyBriefingAsync()
-        {
-            DateTime today = DateTime.Today;
-            string city = memory.WeatherCity?.Trim() ?? "";
-            string weatherSummary;
-            if (string.IsNullOrWhiteSpace(city))
-            {
-                weatherSummary = DialogueCatalog.Text("main.ShowDailyBriefingAsync.001");
-            }
-            else
-            {
-                try
-                {
-                    weatherSummary = await GetTodayWeatherSummaryAsync(city);
-                }
-                catch (Exception)
-                {
-                    weatherSummary = DialogueCatalog.Text("main.ShowDailyBriefingAsync.002");
-                }
-            }
-
-            List<PlannerItem> todayReminders = memory.PlannerItems.Where(item => item.Type == PlannerItemType.Reminder && !item.IsCompleted && item.Date.HasValue && item.Date.Value.Date == today).OrderBy(item => item.Date).ToList();
-            string scheduleSummary = todayReminders.Count == 0 ? DialogueCatalog.Text("main.ShowDailyBriefingAsync.003") : DialogueCatalog.Text("main.ShowDailyBriefingAsync.004") + string.Join("\n", todayReminders.Select(item => $"• {item.Date?.ToString("HH:mm") ?? "시간 미정"}  {item.Title}"));
-            List<PlannerItem> pendingTodos = memory.PlannerItems.Where(item => item.Type == PlannerItemType.Todo && !item.IsCompleted).ToList();
-            string todoSummary = pendingTodos.Count == 0 ? DialogueCatalog.Text("main.ShowDailyBriefingAsync.005") : DialogueCatalog.Text("main.ShowDailyBriefingAsync.006") + string.Join("\n", pendingTodos.Select((item, index) => $"{index + 1}. {item.Title}" + (item.Date.HasValue ? DialogueCatalog.Text("main.ShowDailyBriefingAsync.007", item.Date.Value) : "")));
-            List<PlannerItem> todaysImportantDates = memory.PlannerItems.Where(item => item.Type == PlannerItemType.ImportantDate && item.Date.HasValue && (item.RepeatsAnnually ? item.Date.Value.Month == today.Month && item.Date.Value.Day == today.Day : item.Date.Value.Date == today)).ToList();
-            string importantDateSummary = todaysImportantDates.Count == 0 ? DialogueCatalog.Text("main.ShowDailyBriefingAsync.008") : DialogueCatalog.Text("main.ShowDailyBriefingAsync.009") + string.Join("\n", todaysImportantDates.Select(item => $"• {item.Title}"));
-            string dialogue = DialogueCatalog.Text("main.ShowDailyBriefingAsync.010", today.Month, today.Day) + $"{weatherSummary}\n\n{scheduleSummary}\n\n" + $"{todoSummary}\n\n{importantDateSummary}";
-            DateTime now = DateTime.Now;
-            memory.History.Add(new DialogueRecord { Time = now, EventName = "DailyBriefing", Dialogue = "오늘 브리핑", Expression = "normal" });
-            memory.History.Add(new DialogueRecord { Time = now, EventName = "DailyBriefingReply", Dialogue = dialogue, Expression = "normal" });
-            memory.LastDialogue = dialogue;
-            memory.InteractionCount++;
-            SaveMemory();
-            SetCharacterImage("normal");
-            ShowDialogue(dialogue);
-        }
-
-        private async Task<string> GetTodayWeatherSummaryAsync(string city)
-        {
-            string encodedCity = Uri.EscapeDataString(city);
-            string geocodingUrl = $"https://geocoding-api.open-meteo.com/v1/search?name={encodedCity}&count=1&language=ko&format=json";
-            string geocodingJson = await weatherHttpClient.GetStringAsync(geocodingUrl);
-            double latitude;
-            double longitude;
-            string placeName;
-            using (JsonDocument document = JsonDocument.Parse(geocodingJson))
-            {
-                JsonElement root = document.RootElement;
-                if (!root.TryGetProperty("results", out JsonElement results) || results.GetArrayLength() == 0)
-                {
-                    return DialogueCatalog.Text("main.GetTodayWeatherSummaryAsync.001", city);
-                }
-
-                JsonElement place = results[0];
-                latitude = place.GetProperty("latitude").GetDouble();
-                longitude = place.GetProperty("longitude").GetDouble();
-                placeName = place.GetProperty("name").GetString() ?? city;
-            }
-
-            string latitudeText = latitude.ToString(System.Globalization.CultureInfo.InvariantCulture);
-            string longitudeText = longitude.ToString(System.Globalization.CultureInfo.InvariantCulture);
-            string weatherUrl = "https://api.open-meteo.com/v1/forecast" + $"?latitude={latitudeText}&longitude={longitudeText}" + "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" + "&forecast_days=1&timezone=auto";
-            string weatherJson = await weatherHttpClient.GetStringAsync(weatherUrl);
-            double minimumTemperature;
-            double maximumTemperature;
-            int weatherCode;
-            double? precipitationProbability;
-            using (JsonDocument document = JsonDocument.Parse(weatherJson))
-            {
-                JsonElement daily = document.RootElement.GetProperty("daily");
-                if (daily.GetProperty("time").GetArrayLength() == 0)
-                {
-                    return DialogueCatalog.Text("main.GetTodayWeatherSummaryAsync.002");
-                }
-
-                minimumTemperature = daily.GetProperty("temperature_2m_min")[0].GetDouble();
-                maximumTemperature = daily.GetProperty("temperature_2m_max")[0].GetDouble();
-                weatherCode = daily.GetProperty("weather_code")[0].GetInt32();
-                JsonElement probability = daily.GetProperty("precipitation_probability_max")[0];
-                precipitationProbability = probability.ValueKind == JsonValueKind.Number ? probability.GetDouble() : null;
-            }
-
-            string description = DescribeWeatherCode(weatherCode);
-            string precipitationText = precipitationProbability.HasValue ? DialogueCatalog.Text("main.GetTodayWeatherSummaryAsync.003", precipitationProbability.Value) : DialogueCatalog.Text("main.GetTodayWeatherSummaryAsync.004");
-            return DialogueCatalog.Text("main.GetTodayWeatherSummaryAsync.005", placeName, description) + DialogueCatalog.Text("main.GetTodayWeatherSummaryAsync.006", minimumTemperature, maximumTemperature) + precipitationText;
-        }
-
-        private async Task ShowCurrentAirQualityAsync(string city)
-        {
-            try
-            {
-                string encodedCity = Uri.EscapeDataString(city);
-                string geocodingUrl = $"https://geocoding-api.open-meteo.com/v1/search?name={encodedCity}&count=1&language=ko&format=json";
-                string geocodingJson = await weatherHttpClient.GetStringAsync(geocodingUrl);
-                double latitude;
-                double longitude;
-                string placeName;
-                using (JsonDocument document = JsonDocument.Parse(geocodingJson))
-                {
-                    JsonElement root = document.RootElement;
-                    if (!root.TryGetProperty("results", out JsonElement results) || results.GetArrayLength() == 0)
-                    {
-                        ShowDialogue(DialogueCatalog.Text("main.ShowCurrentAirQualityAsync.001", city));
-                        return;
-                    }
-
-                    JsonElement place = results[0];
-                    latitude = place.GetProperty("latitude").GetDouble();
-                    longitude = place.GetProperty("longitude").GetDouble();
-                    placeName = place.GetProperty("name").GetString() ?? city;
-                }
-
-                string latitudeText = latitude.ToString(System.Globalization.CultureInfo.InvariantCulture);
-                string longitudeText = longitude.ToString(System.Globalization.CultureInfo.InvariantCulture);
-                string airQualityUrl = "https://air-quality-api.open-meteo.com/v1/air-quality" + $"?latitude={latitudeText}&longitude={longitudeText}" + "&current=pm10,pm2_5&timezone=auto";
-                string airQualityJson = await weatherHttpClient.GetStringAsync(airQualityUrl);
-                double pm10;
-                double pm25;
-                using (JsonDocument document = JsonDocument.Parse(airQualityJson))
-                {
-                    JsonElement current = document.RootElement.GetProperty("current");
-                    pm10 = current.GetProperty("pm10").GetDouble();
-                    pm25 = current.GetProperty("pm2_5").GetDouble();
-                }
-
-                string pm10Grade = pm10 <= 30 ? "좋음" : pm10 <= 80 ? "보통" : pm10 <= 150 ? "나쁨" : "매우 나쁨";
-                string pm25Grade = pm25 <= 15 ? "좋음" : pm25 <= 35 ? "보통" : pm25 <= 75 ? "나쁨" : "매우 나쁨";
-                string dialogue = DialogueCatalog.Text("main.ShowCurrentAirQualityAsync.002", placeName) + DialogueCatalog.Text("main.ShowCurrentAirQualityAsync.003", pm10, pm10Grade) + DialogueCatalog.Text("main.ShowCurrentAirQualityAsync.004", pm25, pm25Grade) + DialogueCatalog.Text("main.ShowCurrentAirQualityAsync.005");
-                DateTime now = DateTime.Now;
-                memory.History.Add(new DialogueRecord { Time = now, EventName = "AirQualityCheck", Dialogue = DialogueCatalog.Text("main.ShowCurrentAirQualityAsync.006", city), Expression = "normal" });
-                memory.History.Add(new DialogueRecord { Time = now, EventName = "AirQualityReply", Dialogue = dialogue, Expression = "normal" });
-                memory.LastDialogue = dialogue;
-                memory.InteractionCount++;
-                SaveMemory();
-                SetCharacterImage("normal");
-                ShowDialogue(dialogue);
-            }
-            catch (Exception)
-            {
-                ShowDialogue(DialogueCatalog.Text("main.ShowCurrentAirQualityAsync.007"));
-            }
-        }
-
-        private async Task ShowWeeklyWeatherAsync(string city)
-        {
-            try
-            {
-                string encodedCity = Uri.EscapeDataString(city);
-                string geocodingUrl = $"https://geocoding-api.open-meteo.com/v1/search?name={encodedCity}&count=1&language=ko&format=json";
-                string geocodingJson = await weatherHttpClient.GetStringAsync(geocodingUrl);
-                double latitude;
-                double longitude;
-                string placeName;
-                using (JsonDocument document = JsonDocument.Parse(geocodingJson))
-                {
-                    JsonElement root = document.RootElement;
-                    if (!root.TryGetProperty("results", out JsonElement results) || results.GetArrayLength() == 0)
-                    {
-                        ShowDialogue(DialogueCatalog.Text("main.ShowWeeklyWeatherAsync.001", city));
-                        return;
-                    }
-
-                    JsonElement place = results[0];
-                    latitude = place.GetProperty("latitude").GetDouble();
-                    longitude = place.GetProperty("longitude").GetDouble();
-                    placeName = place.GetProperty("name").GetString() ?? city;
-                }
-
-                string latitudeText = latitude.ToString(System.Globalization.CultureInfo.InvariantCulture);
-                string longitudeText = longitude.ToString(System.Globalization.CultureInfo.InvariantCulture);
-                string forecastUrl = "https://api.open-meteo.com/v1/forecast" + $"?latitude={latitudeText}&longitude={longitudeText}" + "&daily=weather_code,temperature_2m_max,temperature_2m_min" + "&forecast_days=7&timezone=auto";
-                string forecastJson = await weatherHttpClient.GetStringAsync(forecastUrl);
-                List<string> forecastLines = new List<string>();
-                using (JsonDocument document = JsonDocument.Parse(forecastJson))
-                {
-                    JsonElement daily = document.RootElement.GetProperty("daily");
-                    JsonElement dates = daily.GetProperty("time");
-                    JsonElement weatherCodes = daily.GetProperty("weather_code");
-                    JsonElement maxTemperatures = daily.GetProperty("temperature_2m_max");
-                    JsonElement minTemperatures = daily.GetProperty("temperature_2m_min");
-                    for (int i = 0; i < dates.GetArrayLength(); i++)
-                    {
-                        string dateText = dates[i].GetString() ?? "";
-                        DateTime date = DateTime.ParseExact(dateText, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
-                        int weatherCode = weatherCodes[i].GetInt32();
-                        double maxTemperature = maxTemperatures[i].GetDouble();
-                        double minTemperature = minTemperatures[i].GetDouble();
-                        forecastLines.Add($"{date:MM/dd}: {DescribeWeatherCode(weatherCode)}, " + DialogueCatalog.Text("main.ShowWeeklyWeatherAsync.002", minTemperature, maxTemperature));
-                    }
-                }
-
-                string dialogue = DialogueCatalog.Text("main.ShowWeeklyWeatherAsync.003", placeName) + string.Join("\n", forecastLines) + DialogueCatalog.Text("main.ShowWeeklyWeatherAsync.004");
-                DateTime now = DateTime.Now;
-                memory.History.Add(new DialogueRecord { Time = now, EventName = "WeeklyWeatherCheck", Dialogue = DialogueCatalog.Text("main.ShowWeeklyWeatherAsync.005", city), Expression = "normal" });
-                memory.History.Add(new DialogueRecord { Time = now, EventName = "WeeklyWeatherReply", Dialogue = dialogue, Expression = "normal" });
-                memory.LastDialogue = dialogue;
-                memory.InteractionCount++;
-                SaveMemory();
-                SetCharacterImage("normal");
-                ShowDialogue(dialogue);
-            }
-            catch (Exception)
-            {
-                ShowDialogue(DialogueCatalog.Text("main.ShowWeeklyWeatherAsync.006"));
-            }
-        }
-
-        private string DescribeWeatherCode(int code)
-        {
-            if (code == 0)
-                return DialogueCatalog.Text("main.DescribeWeatherCode.001");
-            if (code >= 1 && code <= 3)
-                return DialogueCatalog.Text("main.DescribeWeatherCode.002");
-            if (code == 45 || code == 48)
-                return DialogueCatalog.Text("main.DescribeWeatherCode.003");
-            if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82))
-                return DialogueCatalog.Text("main.DescribeWeatherCode.004");
-            if ((code >= 71 && code <= 77) || code == 85 || code == 86)
-                return DialogueCatalog.Text("main.DescribeWeatherCode.005");
-            if (code >= 95 && code <= 99)
-                return DialogueCatalog.Text("main.DescribeWeatherCode.006");
-            return DialogueCatalog.Text("main.DescribeWeatherCode.007");
-        }
-
-        private async Task ConvertCurrencyAsync(string requestText)
-        {
-            try
-            {
-                string compactText = requestText.Replace(" ", "").Replace(",", "");
-                var match = System.Text.RegularExpressions.Regex.Match(compactText, DialogueCatalog.Text("main.ConvertCurrencyAsync.001"), System.Text.RegularExpressions.RegexOptions.IgnoreCase);
-                if (!match.Success)
-                {
-                    ShowDialogue(DialogueCatalog.Text("main.ConvertCurrencyAsync.002"));
-                    return;
-                }
-
-                decimal amount;
-                bool hasValidAmount = decimal.TryParse(match.Groups["amount"].Value, System.Globalization.NumberStyles.Number, System.Globalization.CultureInfo.InvariantCulture, out amount);
-                if (!hasValidAmount || amount <= 0)
-                {
-                    ShowDialogue(DialogueCatalog.Text("main.ConvertCurrencyAsync.003"));
-                    return;
-                }
-
-                string currencyInput = match.Groups["currency"].Value.ToUpperInvariant();
-                string currencyCode;
-                string currencyName;
-                if (currencyInput == "USD" || currencyInput == "달러")
-                {
-                    currencyCode = "USD";
-                    currencyName = "미국 달러";
-                }
-                else if (currencyInput == "JPY" || currencyInput == "엔" || currencyInput == "엔화")
-                {
-                    currencyCode = "JPY";
-                    currencyName = "일본 엔";
-                }
-                else
-                {
-                    currencyCode = "EUR";
-                    currencyName = "유로";
-                }
-
-                string url = $"https://api.frankfurter.dev/v2/rate/{currencyCode.ToLowerInvariant()}/krw";
-                string json = await weatherHttpClient.GetStringAsync(url);
-                decimal rate;
-                string rateDate;
-                using (JsonDocument document = JsonDocument.Parse(json))
-                {
-                    JsonElement root = document.RootElement;
-                    rate = root.GetProperty("rate").GetDecimal();
-                    rateDate = root.GetProperty("date").GetString() ?? "";
-                }
-
-                decimal convertedAmount = amount * rate;
-                string dialogue = DialogueCatalog.Text("main.ConvertCurrencyAsync.004", rateDate, amount, currencyName) + DialogueCatalog.Text("main.ConvertCurrencyAsync.005", convertedAmount);
-                DateTime now = DateTime.Now;
-                memory.History.Add(new DialogueRecord { Time = now, EventName = "CurrencyConversion", Dialogue = DialogueCatalog.Text("main.ConvertCurrencyAsync.006", requestText), Expression = "normal" });
-                memory.History.Add(new DialogueRecord { Time = now, EventName = "CurrencyReply", Dialogue = dialogue, Expression = "normal" });
-                memory.LastDialogue = dialogue;
-                memory.InteractionCount++;
-                SaveMemory();
-                SetCharacterImage("normal");
-                ShowDialogue(dialogue);
-            }
-            catch (Exception)
-            {
-                ShowDialogue(DialogueCatalog.Text("main.ConvertCurrencyAsync.007"));
-            }
-        }
-
-        private async Task SearchWikipediaAsync(string searchTerm)
-        {
-            try
-            {
-                string encodedTerm = Uri.EscapeDataString(searchTerm);
-                string searchUrl = $"https://ko.wikipedia.org/w/rest.php/v1/search/page?q={encodedTerm}&limit=1";
-                string searchJson = await GetWikipediaJsonAsync(searchUrl);
-                string title;
-                string pageKey;
-                using (JsonDocument document = JsonDocument.Parse(searchJson))
-                {
-                    JsonElement pages = document.RootElement.GetProperty("pages");
-                    if (pages.GetArrayLength() == 0)
-                    {
-                        ShowDialogue(DialogueCatalog.Text("main.SearchWikipediaAsync.001", searchTerm));
-                        return;
-                    }
-
-                    JsonElement page = pages[0];
-                    title = page.GetProperty("title").GetString() ?? searchTerm;
-                    pageKey = page.GetProperty("key").GetString() ?? title;
-                }
-
-                string encodedPageKey = Uri.EscapeDataString(pageKey);
-                string summaryUrl = $"https://ko.wikipedia.org/api/rest_v1/page/summary/{encodedPageKey}";
-                string summaryJson = await GetWikipediaJsonAsync(summaryUrl);
-                string extract;
-                using (JsonDocument document = JsonDocument.Parse(summaryJson))
-                {
-                    JsonElement root = document.RootElement;
-                    if (root.TryGetProperty("title", out JsonElement titleElement))
-                    {
-                        title = titleElement.GetString() ?? title;
-                    }
-
-                    extract = root.TryGetProperty("extract", out JsonElement extractElement) ? extractElement.GetString() ?? "" : "";
-                }
-
-                extract = System.Net.WebUtility.HtmlDecode(extract).Trim();
-                if (string.IsNullOrWhiteSpace(extract))
-                {
-                    extract = DialogueCatalog.Text("main.SearchWikipediaAsync.002");
-                }
-
-                DateTime searchCheckedAt = DateTime.Now;
-                memory.LastInformationSearchTerm = searchTerm;
-                memory.LastInformationSearchTitle = title;
-                memory.LastInformationSearchExtract = extract;
-                memory.LastInformationSearchAt = searchCheckedAt;
-                string dialogue = DialogueCatalog.Text("main.SearchWikipediaAsync.003", title, extract) + DialogueCatalog.Text("main.SearchWikipediaAsync.004", searchCheckedAt) + DialogueCatalog.Text("main.SearchWikipediaAsync.005");
-                DateTime now = DateTime.Now;
-                memory.History.Add(new DialogueRecord { Time = now, EventName = "EncyclopediaSearch", Dialogue = DialogueCatalog.Text("main.SearchWikipediaAsync.006", searchTerm), Expression = "normal" });
-                memory.History.Add(new DialogueRecord { Time = now, EventName = "EncyclopediaReply", Dialogue = dialogue, Expression = "normal" });
-                memory.LastDialogue = dialogue;
-                memory.InteractionCount++;
-                SaveMemory();
-                SetCharacterImage("normal");
-                ShowDialogue(dialogue);
-            }
-            catch (Exception)
-            {
-                ShowDialogue(DialogueCatalog.Text("main.SearchWikipediaAsync.007"));
-            }
-        }
-
-        private async Task<string> GetWikipediaJsonAsync(string url)
-        {
-            using (HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, url))
-            {
-                request.Headers.UserAgent.ParseAdd("NanikaWpf/1.0");
-                using (HttpResponseMessage response = await weatherHttpClient.SendAsync(request))
-                {
-                    response.EnsureSuccessStatusCode();
-                    return await response.Content.ReadAsStringAsync();
-                }
             }
         }
 
@@ -1767,7 +1231,8 @@ namespace Nanika
             InitializeComponent();
             dialogueData = LoadDialogues();
             memory = LoadMemory();
-            DialogueCatalog.StyleProvider = () => memory.DialogueStyle;
+            DialogueCatalog.StyleProvider = () => EffectiveDialogueStyle;
+            DialogueCatalog.CustomTextProvider = key => ActiveCustomPersona?.Line(key);
             openAiSettings = OpenAiSettingsStore.Load();
             EnsureDailyGoal();
             if (memory.WindowWidth is > 0 and < 10000)
@@ -1801,7 +1266,7 @@ namespace Nanika
             InitializeEyeBlinkAnimation();
             eventManager = new Nanika.Events.EventManager();
             dialogueManager = new DialogueManager();
-            conversationService = new ConversationService(new FreeConversationEngine(() => memory.DialogueStyle));
+            conversationService = new ConversationService(new FreeConversationEngine(() => EffectiveDialogueStyle));
             eventManager.EventTriggered += OnEventTriggered;
             // 이전 실행 이후 얼마나 시간이 지났는지 계산
             TimeSpan timeSinceLastLaunch = memory.LastLaunchTime.HasValue ? DateTime.Now - memory.LastLaunchTime.Value : TimeSpan.Zero;
@@ -1928,27 +1393,12 @@ namespace Nanika
 
             try
             {
-                var lines = new List<string>();
+                string preview;
                 using (var reader = new System.IO.StreamReader(filePath))
                 {
-                    for (int i = 0; i < 5 && !reader.EndOfStream; i++)
-                    {
-                        string? line = reader.ReadLine();
-                        if (line == null)
-                        {
-                            break;
-                        }
-
-                        if (line.Length > 180)
-                        {
-                            line = line.Substring(0, 180) + "…";
-                        }
-
-                        lines.Add(line);
-                    }
+                    preview = TextFilePreview.Read(reader);
                 }
 
-                string preview = string.Join(Environment.NewLine, lines);
                 string dialogue = string.IsNullOrWhiteSpace(preview) ? DialogueCatalog.Text("main.TextFile_Drop.001") : DialogueCatalog.Text("main.TextFile_Drop.002", preview);
                 ShowDialogue(dialogue);
             }
@@ -2320,33 +1770,11 @@ namespace Nanika
             string filePath = GetMemoryFilePath();
 #if DEBUG
             // 기존 개발 기록은 디버그에서만 읽어 새 저장 위치로 이어갑니다.
-            if (!File.Exists(filePath))
-            {
-                string legacyPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Data", "memory.json");
-                if (File.Exists(legacyPath))
-                {
-                    filePath = legacyPath;
-                }
-            }
+            string legacyPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Data", "memory.json");
+            return DialogueMemoryStore.Load(filePath, legacyPath);
+#else
+            return DialogueMemoryStore.Load(filePath);
 #endif
-            if (!File.Exists(filePath))
-            {
-                return new DialogueMemory();
-            }
-
-            try
-            {
-                string json = File.ReadAllText(filePath);
-                DialogueMemory loadedMemory = JsonSerializer.Deserialize<DialogueMemory>(json) ?? new DialogueMemory();
-                loadedMemory.History ??= new List<DialogueRecord>();
-                loadedMemory.PlannerItems ??= new List<PlannerItem>();
-                return loadedMemory;
-            }
-            catch (Exception ex) when (ex is JsonException || ex is IOException || ex is UnauthorizedAccessException)
-            {
-                MessageBox.Show(DialogueCatalog.Text("main.LoadMemory.001"));
-                return new DialogueMemory();
-            }
         }
 
         private void UpdateAffinityDisplay()
@@ -2357,21 +1785,29 @@ namespace Nanika
         }
 
         private bool SaveMemory()
+            => RunSaveOperation(SaveMemoryCore);
+
+        private bool SavePlannerChange(Func<Func<bool>, bool> change)
+            => RunSaveOperation(() => change(SaveMemoryCore));
+
+        private bool SaveSetting<T>(Func<T> read, Action<T> write, T value)
+            => RunSaveOperation(() => SettingPersistence.TrySet(read, write, value, SaveMemoryCore));
+
+        private bool SaveMemoryCore()
         {
             string filePath = GetMemoryFilePath();
-            string dataFolder = Path.GetDirectoryName(filePath)!;
+            Directory.CreateDirectory(Path.GetDirectoryName(filePath)!);
+            string json = JsonSerializer.Serialize(memory, new JsonSerializerOptions { WriteIndented = true });
+            AtomicFileWriter.WriteAllText(filePath, json);
+            return true;
+        }
+
+        private bool RunSaveOperation(Func<bool> operation)
+        {
+            string filePath = GetMemoryFilePath();
             try
             {
-                Directory.CreateDirectory(dataFolder);
-                string json = JsonSerializer.Serialize(memory, new JsonSerializerOptions { WriteIndented = true });
-                File.WriteAllText(filePath, json);
-                if (!File.Exists(filePath))
-                {
-                    MessageBox.Show(DialogueCatalog.Text("main.SaveMemory.001", filePath));
-                    return false;
-                }
-
-                return true;
+                return operation();
             }
             catch (Exception ex)
             {
@@ -2492,7 +1928,13 @@ namespace Nanika
                 return;
             }
 
-            if ((eventType == EventType.OnIdle || eventType == EventType.OnAutoTalk) && (TryShowMoodAutoTalk() || TryShowDailyGoalAutoTalk()))
+            bool automaticReaction = eventType is EventType.OnIdle or EventType.OnAutoTalk;
+            if (automaticReaction && (SpeechBubblePopup.IsOpen || isDragging)) return;
+            string customEventKey = eventType is EventType.OnFirstLaunch or EventType.OnReturnLaunch or EventType.OnLongAbsence
+                ? "OnBoot" : eventType.ToString();
+            string? customLine = ActiveCustomPersona?.Line(customEventKey);
+            string? reactionKey = interactionReactions.Select(eventType.ToString(), EffectiveDialogueStyle, memory.Affinity);
+            if (customLine == null && reactionKey == null && automaticReaction && (TryShowMoodAutoTalk() || TryShowDailyGoalAutoTalk()))
             {
                 return;
             }
@@ -2520,13 +1962,24 @@ namespace Nanika
             }
 
             string eventName = eventType.ToString();
-            string styleId = string.IsNullOrWhiteSpace(memory.DialogueStyle) ? "tsundere" : memory.DialogueStyle.Trim();
+            string styleId = EffectiveDialogueStyle;
             string stageEventName = $"{eventName}_{GetAffinityKey()}";
             string styledStageEventName = $"{stageEventName}_{styleId}";
             string styledEventName = $"{eventName}_{styleId}";
             List<DialogueEntry> choices;
+            bool usesReaction = false;
             // 말투와 친밀도 단계에 맞는 대사가 있으면 우선 사용합니다.
-            if (dialogueData.Events.TryGetValue(styledStageEventName, out var styledStageChoices) && styledStageChoices.Count > 0)
+            if (customLine != null)
+            {
+                choices = new List<DialogueEntry> { new DialogueEntry { dialogue = customLine, expression = ActiveCustomPersona!.Expression(customEventKey) } };
+                usesReaction = reactionKey != null;
+            }
+            else if (reactionKey != null && dialogueData.Events.TryGetValue(reactionKey, out var reactionChoices) && reactionChoices.Count > 0)
+            {
+                choices = reactionChoices;
+                usesReaction = true;
+            }
+            else if (dialogueData.Events.TryGetValue(styledStageEventName, out var styledStageChoices) && styledStageChoices.Count > 0)
             {
                 choices = styledStageChoices;
             }
@@ -2579,25 +2032,32 @@ namespace Nanika
                 eventType == EventType.OnAffinityStageUp ||
                 isPettingGesture)
             {
-                ShowProtectedDialogue(selectedDialogue, selectedExpression);
+                ShowProtectedDialogue(selectedDialogue, selectedExpression, eventType != EventType.OnAffinityStageUp);
             }
             else
             {
                 SetCharacterImage(selectedExpression);
                 ShowDialogue(selectedDialogue);
             }
+            if (usesReaction && !isDragging)
+            {
+                reactionMotion ??= new CharacterReactionMotion(CharacterReactionLayer);
+                reactionMotion.Play(reactionKey, SystemParameters.ClientAreaAnimation);
+            }
         }
 
-        private void ShowProtectedDialogue(string dialogue, string expression)
+        private void ShowProtectedDialogue(string dialogue, string expression, bool touchReaction = false)
         {
             if (isProtectedDialogueActive)
             {
-                deferredProtectedDialogues.Enqueue(() => ShowProtectedDialogue(dialogue, expression));
+                deferredProtectedDialogues.Enqueue(() => ShowProtectedDialogue(dialogue, expression, touchReaction));
                 return;
             }
 
             SetCharacterImage(expression);
             ShowDialogue(dialogue);
+            if (touchReaction)
+                speechHideTimer.Interval = TimeSpan.FromSeconds(2);
             isProtectedDialogueActive = SpeechBubblePopup.IsOpen;
         }
 
@@ -2653,6 +2113,7 @@ namespace Nanika
 
             if (string.IsNullOrWhiteSpace(dialogue))
             {
+                CancelChoiceConversation();
                 dialogueTimer.Stop();
                 speechHideTimer.Stop();
                 pendingSpeechAction = null;
@@ -2661,7 +2122,9 @@ namespace Nanika
                 return;
             }
 
+            reactionMotion?.Stop();
             dialogueTimer.Stop();
+            CancelChoiceConversation();
             speechHideTimer.Stop();
             speechHideTimer.Interval = TimeSpan.FromSeconds(5);
             pendingSpeechAction = null;
@@ -2685,12 +2148,15 @@ namespace Nanika
             else
             {
                 dialogueTimer.Stop();
+                if (ChoiceConversationPanel.Visibility == Visibility.Visible)
+                    ChoiceFirstButton.IsEnabled = ChoiceSecondButton.IsEnabled = true;
                 speechHideTimer.Start();
             }
         }
 
         private void SpeechHideTimer_Tick(object? sender, EventArgs e)
         {
+            CancelChoiceConversation();
             speechHideTimer.Stop();
             SpeechBubblePopup.IsOpen = false;
             isProtectedDialogueActive = false;
@@ -2703,6 +2169,9 @@ namespace Nanika
         // ==========================================
         private void Window_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
+            // Leave button/text input untouched before resizing or capturing the mouse.
+            if (WindowPointerPolicy.IsControlInput(e.OriginalSource as DependencyObject)) return;
+            reactionMotion?.Stop();
             Point pointerPosition = e.GetPosition(this);
             activeResizeEdges = GetResizeEdges(pointerPosition);
             if (activeResizeEdges != 0)
@@ -2863,7 +2332,7 @@ namespace Nanika
             }
 
             // 기존 창 드래그 처리
-            if (Math.Abs(dx) > 5 || Math.Abs(dy) > 5)
+            if (WindowPositionPolicy.CanDrag(memory.PositionLocked, dx, dy))
             {
                 isDragging = true;
                 double newLeft = windowStartLeft + dx;
@@ -2876,7 +2345,7 @@ namespace Nanika
 
         private async System.Threading.Tasks.Task ShowPettingReactionAfterDelayAsync(int gestureId, DateTime startedAt)
         {
-            TimeSpan delay = TimeSpan.FromSeconds(1.5) - (DateTime.Now - startedAt);
+            TimeSpan delay = TimeSpan.FromSeconds(0.8) - (DateTime.Now - startedAt);
             if (delay > TimeSpan.Zero)
             {
                 await System.Threading.Tasks.Task.Delay(delay);
@@ -2967,6 +2436,7 @@ namespace Nanika
             // 한 방향으로만 움직였다면 창을 이동합니다.
             else if (wasDragging || (wasPettingCandidate && mouseMoved))
             {
+                if (memory.PositionLocked) { ResetAutoTalkTimer(); return; }
                 if (!wasDragging)
                 {
                     double newLeft = windowStartLeft + dx;
@@ -2989,7 +2459,7 @@ namespace Nanika
                 }
 
                 // 짧게 누른 동작은 기존 클릭으로 처리합니다.
-                if (mouseDownOnCharacterArea)
+                if (mouseDownOnCharacterArea && !(memory.PositionLocked && mouseMoved))
                 {
                     if (IsHeadClick(characterClickPosition))
                     {
@@ -3086,605 +2556,12 @@ namespace Nanika
         private DateTime lastDialogueTime = DateTime.MinValue;
         // 대사 사이에 확보할 최소 간격
         private readonly TimeSpan dialogueCooldown = TimeSpan.FromSeconds(10);
-        private bool TryHandlePlannerCommand(string userMessage)
-        {
-            string input = userMessage.Trim().TrimEnd('.', '!', '?', '。', '！', '？');
-            if (TryRegisterRelativeReminder(input))
-            {
-                return true;
-            }
-
-            // 예전에 쓰던 할 일 명령도 통합 목록으로 연결합니다.
-            if (input == "할 일 목록" || input == "기념일 목록" || input == "관리 목록" || input == "일정 목록")
-            {
-                ShowPlannerList();
-                return true;
-            }
-
-            if (input.StartsWith("할 일 추가 ", StringComparison.Ordinal))
-            {
-                return AddPlannerTask(input.Substring("할 일 추가 ".Length));
-            }
-
-            if (input.StartsWith("할 일 완료 ", StringComparison.Ordinal))
-            {
-                input = "일정 완료 " + input.Substring("할 일 완료 ".Length);
-            }
-            else if (input.StartsWith("할 일 삭제 ", StringComparison.Ordinal))
-            {
-                input = "일정 삭제 " + input.Substring("할 일 삭제 ".Length);
-            }
-            else if (input.StartsWith("할 일 마감 변경 ", StringComparison.Ordinal))
-            {
-                input = DialogueCatalog.Text("main.TryHandlePlannerCommand.001") + input.Substring(DialogueCatalog.Text("main.TryHandlePlannerCommand.002").Length);
-            }
-
-            if (input.StartsWith("기념일 삭제 ", StringComparison.Ordinal))
-            {
-                input = "일정 삭제 " + input.Substring("기념일 삭제 ".Length);
-            }
-            else if (input.StartsWith("매년 기념일 등록 ", StringComparison.Ordinal))
-            {
-                return AddPlannerImportantDate(input.Substring(DialogueCatalog.Text("main.TryHandlePlannerCommand.003").Length), true);
-            }
-            else if (input.StartsWith("기념일 등록 ", StringComparison.Ordinal))
-            {
-                return AddPlannerImportantDate(input.Substring("기념일 등록 ".Length), false);
-            }
-
-            if (input == "일정")
-            {
-                ShowPlannerHelp();
-                return true;
-            }
-
-            if (!input.StartsWith("일정 ", StringComparison.Ordinal))
-            {
-                return false;
-            }
-
-            string command = input.Substring("일정 ".Length).Trim();
-            if (command == "목록")
-            {
-                ShowPlannerList();
-                return true;
-            }
-
-            if (command == "추가" || command == "추가 알림" || command == "추가 할 일" || command == "추가 기념일" || command == "추가 매년기념일")
-            {
-                ShowPlannerHelp();
-                return true;
-            }
-
-            const string taskPrefix = "추가 할 일 ";
-            if (command.StartsWith(taskPrefix, StringComparison.Ordinal))
-            {
-                return AddPlannerTask(command.Substring(taskPrefix.Length));
-            }
-
-            const string annualDatePrefix = "추가 매년기념일 ";
-            if (command.StartsWith(annualDatePrefix, StringComparison.Ordinal))
-            {
-                return AddPlannerImportantDate(command.Substring(annualDatePrefix.Length), true);
-            }
-
-            const string importantDatePrefix = "추가 기념일 ";
-            if (command.StartsWith(importantDatePrefix, StringComparison.Ordinal))
-            {
-                return AddPlannerImportantDate(command.Substring(importantDatePrefix.Length), false);
-            }
-
-            const string reminderPrefix = "추가 알림 ";
-            if (command.StartsWith(reminderPrefix, StringComparison.Ordinal))
-            {
-                return AddPlannerReminder(command.Substring(reminderPrefix.Length));
-            }
-
-            if (LooksLikeReminderDate(command))
-            {
-                return AddPlannerReminder(command);
-            }
-
-            if (command.StartsWith("추가 ", StringComparison.Ordinal))
-            {
-                return AddPlannerReminder(command.Substring("추가 ".Length));
-            }
-
-            const string completePrefix = "완료 ";
-            if (command.StartsWith(completePrefix, StringComparison.Ordinal))
-            {
-                if (!TryGetPlannerItem(command.Substring(completePrefix.Length).Trim(), out PlannerItem? item))
-                {
-                    return true;
-                }
-
-                if (item!.Type == PlannerItemType.ImportantDate)
-                {
-                    ShowDialogue(DialogueCatalog.Text("main.TryHandlePlannerCommand.004"));
-                    return true;
-                }
-
-                item.IsCompleted = true;
-                SaveMemory();
-                ShowDialogue(DialogueCatalog.Text("main.TryHandlePlannerCommand.005", item.Title));
-                return true;
-            }
-
-            const string deletePrefix = "삭제 ";
-            if (command.StartsWith(deletePrefix, StringComparison.Ordinal))
-            {
-                if (!TryGetPlannerItem(command.Substring(deletePrefix.Length).Trim(), out PlannerItem? item))
-                {
-                    return true;
-                }
-
-                memory.PlannerItems.Remove(item!);
-                SaveMemory();
-                ShowDialogue(DialogueCatalog.Text("main.TryHandlePlannerCommand.006", item!.Title));
-                return true;
-            }
-
-            const string dueChangePrefix = "마감 변경 ";
-            if (command.StartsWith(dueChangePrefix, StringComparison.Ordinal))
-            {
-                return ChangePlannerTaskDueDate(command.Substring(dueChangePrefix.Length));
-            }
-
-            ShowPlannerHelp();
-            return true;
-        }
-
-        private bool TryRegisterRelativeReminder(string input)
-        {
-            const string marker = "분 뒤에";
-            int markerIndex = input.IndexOf(marker, StringComparison.Ordinal);
-            if (markerIndex <= 0)
-            {
-                return false;
-            }
-
-            string requestText = input.Substring(markerIndex + marker.Length).Trim();
-            string[] endings =
-            {
-                "알려 주세요",
-                "알려주세요",
-                "알려 줘요",
-                "알려줘요",
-                "알려 줘",
-                "알려줘",
-                "알림해 주세요",
-                "알림해줘요",
-                "알림해 줘",
-                "알림해줘"
-            };
-            string? matchedEnding = endings.FirstOrDefault(ending => requestText.EndsWith(ending, StringComparison.Ordinal));
-            if (matchedEnding == null)
-            {
-                return false;
-            }
-
-            string minuteText = input.Substring(0, markerIndex).Trim();
-            if (!int.TryParse(minuteText, out int minutes) || minutes < 1 || minutes > 1440)
-            {
-                ShowDialogue(DialogueCatalog.Text("main.TryRegisterRelativeReminder.007"));
-                return true;
-            }
-
-            string title = requestText.Substring(0, requestText.Length - matchedEnding.Length).Trim().TrimEnd('.', '!', '?', '。', '！', '？');
-            if (title.EndsWith("라고", StringComparison.Ordinal))
-            {
-                title = title.Substring(0, title.Length - "라고".Length).Trim();
-                title = title == "쉬" ? "휴식" : title + "기";
-            }
-
-            if (string.IsNullOrWhiteSpace(title))
-            {
-                ShowDialogue(DialogueCatalog.Text("main.TryRegisterRelativeReminder.008"));
-                return true;
-            }
-
-            DateTime reminderTime = DateTime.Now.AddMinutes(minutes);
-            memory.PlannerItems.Add(new PlannerItem { Type = PlannerItemType.Reminder, Title = title, Date = reminderTime });
-            lastInteractionTime = DateTime.Now;
-            SaveMemory();
-            ShowDialogue(DialogueCatalog.Text("main.TryRegisterRelativeReminder.009", minutes, title));
-            return true;
-        }
-
-        private bool AddPlannerTask(string details)
-        {
-            string title = details.Trim();
-            DateTime? dueDate = null;
-            if (title.StartsWith("오늘 ", StringComparison.Ordinal))
-            {
-                dueDate = DateTime.Today;
-                title = title.Substring("오늘 ".Length).Trim();
-            }
-            else if (title.StartsWith("내일 ", StringComparison.Ordinal))
-            {
-                dueDate = DateTime.Today.AddDays(1);
-                title = title.Substring("내일 ".Length).Trim();
-            }
-            else if (title.StartsWith("모레 ", StringComparison.Ordinal))
-            {
-                dueDate = DateTime.Today.AddDays(2);
-                title = title.Substring("모레 ".Length).Trim();
-            }
-
-            if (string.IsNullOrWhiteSpace(title))
-            {
-                ShowDialogue(DialogueCatalog.Text("main.AddPlannerTask.001"));
-                return true;
-            }
-
-            memory.PlannerItems.Add(new PlannerItem { Type = PlannerItemType.Todo, Title = title, Date = dueDate });
-            SaveMemory();
-            ShowDialogue(dueDate.HasValue ? DialogueCatalog.Text("main.AddPlannerTask.002", title, dueDate.Value) : DialogueCatalog.Text("main.AddPlannerTask.003", title));
-            return true;
-        }
-
-        private bool AddPlannerReminder(string details)
-        {
-            string[] parts = details.Split(new[] { ' ' }, 3, StringSplitOptions.RemoveEmptyEntries);
-            if (parts.Length < 3 || !TryParsePlannerDate(parts[0], out DateTime reminderDate))
-            {
-                ShowDialogue(DialogueCatalog.Text("main.AddPlannerReminder.001"));
-                return true;
-            }
-
-            bool validTime = DateTime.TryParseExact(parts[1], new[] { "H:mm", "HH:mm" }, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out DateTime parsedTime);
-            if (!validTime)
-            {
-                ShowDialogue(DialogueCatalog.Text("main.AddPlannerReminder.002"));
-                return true;
-            }
-
-            DateTime reminderTime = reminderDate.Date.Add(parsedTime.TimeOfDay);
-            if (reminderTime <= DateTime.Now)
-            {
-                ShowDialogue(DialogueCatalog.Text("main.AddPlannerReminder.003"));
-                return true;
-            }
-
-            memory.PlannerItems.Add(new PlannerItem { Type = PlannerItemType.Reminder, Title = parts[2].Trim(), Date = reminderTime });
-            SaveMemory();
-            ShowDialogue(DialogueCatalog.Text("main.AddPlannerReminder.004", reminderTime, parts[2]));
-            return true;
-        }
-
-        private bool AddPlannerImportantDate(string details, bool repeatsAnnually)
-        {
-            string[] parts = details.Split(new[] { ' ' }, 2, StringSplitOptions.RemoveEmptyEntries);
-            if (parts.Length < 2 || string.IsNullOrWhiteSpace(parts[1]))
-            {
-                ShowPlannerHelp();
-                return true;
-            }
-
-            DateTime date;
-            if (repeatsAnnually)
-            {
-                string[] dateParts = parts[0].Split('-');
-                if (dateParts.Length != 2 || !int.TryParse(dateParts[0], out int month) || !int.TryParse(dateParts[1], out int day))
-                {
-                    ShowDialogue(DialogueCatalog.Text("main.AddPlannerImportantDate.001"));
-                    return true;
-                }
-
-                try
-                {
-                    date = new DateTime(2000, month, day);
-                }
-                catch
-                {
-                    ShowDialogue(DialogueCatalog.Text("main.AddPlannerImportantDate.002"));
-                    return true;
-                }
-            }
-            else if (!DateTime.TryParseExact(parts[0], "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out date))
-            {
-                ShowDialogue(DialogueCatalog.Text("main.AddPlannerImportantDate.003"));
-                return true;
-            }
-            else if (date.Date < DateTime.Today)
-            {
-                ShowDialogue(DialogueCatalog.Text("main.AddPlannerImportantDate.004"));
-                return true;
-            }
-
-            memory.PlannerItems.Add(new PlannerItem { Type = PlannerItemType.ImportantDate, Title = parts[1].Trim(), Date = date, RepeatsAnnually = repeatsAnnually });
-            SaveMemory();
-            ShowDialogue(repeatsAnnually ? DialogueCatalog.Text("main.AddPlannerImportantDate.005", date, parts[1]) : DialogueCatalog.Text("main.AddPlannerImportantDate.006", date, parts[1]));
-            return true;
-        }
-
-        private bool TryParsePlannerDate(string text, out DateTime date)
-        {
-            if (text == "오늘")
-            {
-                date = DateTime.Today;
-                return true;
-            }
-
-            if (text == "내일")
-            {
-                date = DateTime.Today.AddDays(1);
-                return true;
-            }
-
-            if (text == "모레")
-            {
-                date = DateTime.Today.AddDays(2);
-                return true;
-            }
-
-            return DateTime.TryParseExact(text, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out date);
-        }
-
-        private bool LooksLikeReminderDate(string command)
-        {
-            string[] parts = command.Split(new[] { ' ' }, 2, StringSplitOptions.RemoveEmptyEntries);
-            if (parts.Length == 0)
-                return false;
-            string firstPart = parts[0];
-            return firstPart == "오늘" || firstPart == "내일" || firstPart == "모레" || DateTime.TryParseExact(firstPart, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out _);
-        }
-
-        private List<PlannerItem> GetActivePlannerItems()
-        {
-            memory.PlannerItems ??= new List<PlannerItem>();
-            return memory.PlannerItems.Where(item => !item.IsCompleted).ToList();
-        }
-
-        private bool TryGetPlannerItem(string numberText, out PlannerItem? item)
-        {
-            List<PlannerItem> items = GetActivePlannerItems();
-            if (!int.TryParse(numberText, out int number) || number < 1 || number > items.Count)
-            {
-                ShowDialogue(DialogueCatalog.Text("main.TryGetPlannerItem.001"));
-                item = null;
-                return false;
-            }
-
-            item = items[number - 1];
-            return true;
-        }
-
-        private bool ChangePlannerTaskDueDate(string details)
-        {
-            string[] parts = details.Split(new[] { ' ' }, 2, StringSplitOptions.RemoveEmptyEntries);
-            if (parts.Length < 2 || !TryGetPlannerItem(parts[0], out PlannerItem? item))
-            {
-                ShowDialogue(DialogueCatalog.Text("main.ChangePlannerTaskDueDate.001"));
-                return true;
-            }
-
-            if (item!.Type != PlannerItemType.Todo)
-            {
-                ShowDialogue(DialogueCatalog.Text("main.ChangePlannerTaskDueDate.002"));
-                return true;
-            }
-
-            if (parts[1] == "없음")
-            {
-                item.Date = null;
-            }
-            else if (TryParsePlannerDate(parts[1], out DateTime newDate))
-            {
-                item.Date = newDate;
-            }
-            else
-            {
-                ShowDialogue(DialogueCatalog.Text("main.ChangePlannerTaskDueDate.003"));
-                return true;
-            }
-
-            SaveMemory();
-            ShowDialogue(DialogueCatalog.Text("main.ChangePlannerTaskDueDate.004", item.Title));
-            return true;
-        }
-
-        private void ShowPlannerList()
-        {
-            List<PlannerItem> items = GetActivePlannerItems();
-            if (items.Count == 0)
-            {
-                ShowDialogue(DialogueCatalog.Text("main.ShowPlannerList.001"));
-                return;
-            }
-
-            string listText = string.Join(Environment.NewLine, items.Select((item, index) => $"{index + 1}. {FormatPlannerItem(item)}"));
-            ShowDialogue(DialogueCatalog.Text("main.ShowPlannerList.002", listText));
-        }
-
-        private string FormatPlannerItem(PlannerItem item)
-        {
-            if (item.Type == PlannerItemType.Todo)
-            {
-                return item.Date.HasValue ? DialogueCatalog.Text("main.FormatPlannerItem.001", item.Title, item.Date.Value) : DialogueCatalog.Text("main.FormatPlannerItem.002", item.Title);
-            }
-
-            if (item.Type == PlannerItemType.Reminder)
-            {
-                return item.Date.HasValue ? DialogueCatalog.Text("main.FormatPlannerItem.003", item.Date.Value, item.Title) : DialogueCatalog.Text("main.FormatPlannerItem.004", item.Title);
-            }
-
-            if (!item.Date.HasValue)
-                return DialogueCatalog.Text("main.FormatPlannerItem.005", item.Title);
-            return item.RepeatsAnnually ? DialogueCatalog.Text("main.FormatPlannerItem.006", item.Date.Value, item.Title) : DialogueCatalog.Text("main.FormatPlannerItem.007", item.Date.Value, item.Title);
-        }
-
-        private string BuildPlannerHelpText()
-        {
-            return string.Join(Environment.NewLine, new[] { DialogueCatalog.Text("main.BuildPlannerHelpText.001"), DialogueCatalog.Text("main.BuildPlannerHelpText.002"), DialogueCatalog.Text("main.BuildPlannerHelpText.003"), DialogueCatalog.Text("main.BuildPlannerHelpText.004"), DialogueCatalog.Text("main.BuildPlannerHelpText.005"), DialogueCatalog.Text("main.BuildPlannerHelpText.006"), DialogueCatalog.Text("main.BuildPlannerHelpText.007"), DialogueCatalog.Text("main.BuildPlannerHelpText.008"), DialogueCatalog.Text("main.BuildPlannerHelpText.009"), DialogueCatalog.Text("main.BuildPlannerHelpText.010") });
-        }
-
-        private void ShowPlannerHelp()
-        {
-            ShowDialogue(BuildPlannerHelpText());
-        }
-
-        private void ShowReminderManager()
-        {
-            DateTime defaultReminderTime = DateTime.Now.AddHours(1);
-            Window plannerWindow = new Window
-            {
-                Title = "일정 관리",
-                Width = 420,
-                Height = 600,
-                Owner = this,
-                WindowStartupLocation = WindowStartupLocation.CenterOwner
-            };
-            StackPanel panel = new StackPanel
-            {
-                Margin = new Thickness(12)
-            };
-            panel.Children.Add(new TextBlock { Text = "새 알림 등록", FontSize = 16, FontWeight = FontWeights.Bold, Margin = new Thickness(0, 0, 0, 8) });
-            panel.Children.Add(new TextBlock { Text = "날짜" });
-            DatePicker datePicker = new DatePicker
-            {
-                SelectedDate = defaultReminderTime.Date,
-                Margin = new Thickness(0, 2, 0, 8)
-            };
-            panel.Children.Add(datePicker);
-            panel.Children.Add(new TextBlock { Text = "시간 (예: 14:30)" });
-            TextBox timeBox = new TextBox
-            {
-                Text = defaultReminderTime.ToString("HH:mm"),
-                Margin = new Thickness(0, 2, 0, 8)
-            };
-            panel.Children.Add(timeBox);
-            panel.Children.Add(new TextBlock { Text = "일정 이름" });
-            TextBox titleBox = new TextBox
-            {
-                Margin = new Thickness(0, 2, 0, 8)
-            };
-            panel.Children.Add(titleBox);
-            Button addButton = new Button
-            {
-                Content = "알림 추가",
-                Height = 32,
-                Margin = new Thickness(0, 0, 0, 8)
-            };
-            panel.Children.Add(addButton);
-            TextBlock statusText = new TextBlock
-            {
-                TextWrapping = TextWrapping.Wrap,
-                Margin = new Thickness(0, 0, 0, 8)
-            };
-            panel.Children.Add(statusText);
-            panel.Children.Add(new Separator { Margin = new Thickness(0, 4, 0, 8) });
-            panel.Children.Add(new TextBlock { Text = "통합 목록 (할 일 · 알림 · 기념일)", FontWeight = FontWeights.Bold, Margin = new Thickness(0, 0, 0, 6) });
-            ListBox itemList = new ListBox
-            {
-                Height = 220,
-                Margin = new Thickness(0, 0, 0, 8)
-            };
-            panel.Children.Add(itemList);
-            Button deleteButton = new Button
-            {
-                Content = "선택한 항목 삭제",
-                Height = 32
-            };
-            panel.Children.Add(deleteButton);
-            List<PlannerItem> activeItems = new List<PlannerItem>();
-            void RefreshList()
-            {
-                activeItems = GetActivePlannerItems().OrderBy(item => item.Date ?? DateTime.MaxValue).ToList();
-                itemList.Items.Clear();
-                if (activeItems.Count == 0)
-                {
-                    itemList.Items.Add(DialogueCatalog.Text("main.ShowReminderManager.001"));
-                    deleteButton.IsEnabled = false;
-                    return;
-                }
-
-                foreach (PlannerItem item in activeItems)
-                {
-                    itemList.Items.Add(FormatPlannerItem(item));
-                }
-
-                deleteButton.IsEnabled = true;
-            }
-
-            addButton.Click += (sender, args) =>
-            {
-                if (!datePicker.SelectedDate.HasValue)
-                {
-                    statusText.Text = "날짜를 선택해 주세요.";
-                    return;
-                }
-
-                bool validTime = DateTime.TryParseExact(timeBox.Text.Trim(), new[] { "H:mm", "HH:mm" }, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out DateTime parsedTime);
-                if (!validTime)
-                {
-                    statusText.Text = "시간은 14:30 형식으로 입력해 주세요.";
-                    return;
-                }
-
-                string title = titleBox.Text.Trim();
-                if (string.IsNullOrWhiteSpace(title))
-                {
-                    statusText.Text = "일정 이름을 입력해 주세요.";
-                    return;
-                }
-
-                DateTime reminderTime = datePicker.SelectedDate.Value.Date.Add(parsedTime.TimeOfDay);
-                if (reminderTime <= DateTime.Now)
-                {
-                    statusText.Text = "현재 시각보다 나중인 날짜와 시간을 선택해 주세요.";
-                    return;
-                }
-
-                memory.PlannerItems.Add(new PlannerItem { Type = PlannerItemType.Reminder, Date = reminderTime, Title = title });
-                SaveMemory();
-                RefreshList();
-                titleBox.Clear();
-                statusText.Text = $"{reminderTime:MM월 dd일 HH:mm}에 알림을 등록했어요.";
-            };
-            deleteButton.Click += (sender, args) =>
-            {
-                int selectedIndex = itemList.SelectedIndex;
-                if (selectedIndex < 0 || selectedIndex >= activeItems.Count)
-                {
-                    statusText.Text = "삭제할 항목을 먼저 선택해 주세요.";
-                    return;
-                }
-
-                PlannerItem selectedItem = activeItems[selectedIndex];
-                MessageBoxResult result = MessageBox.Show(plannerWindow, DialogueCatalog.Text("main.ShowReminderManager.002", selectedItem.Title), "항목 삭제", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No);
-                if (result != MessageBoxResult.Yes)
-                    return;
-                memory.PlannerItems.Remove(selectedItem);
-                SaveMemory();
-                RefreshList();
-                statusText.Text = "선택한 항목을 삭제했어요.";
-            };
-            RefreshList();
-            plannerWindow.Content = panel;
-            plannerWindow.ShowDialog();
-        }
-
-        private void CheckDueReminders()
-        {
-            if (SpeechBubblePopup.IsOpen)
-                return;
-            DateTime now = DateTime.Now;
-            PlannerItem? dueReminder = memory.PlannerItems.Where(item => item.Type == PlannerItemType.Reminder && !item.IsCompleted && item.Date.HasValue && item.Date.Value <= now).OrderBy(item => item.Date).FirstOrDefault();
-            if (dueReminder == null)
-                return;
-            dueReminder.IsCompleted = true;
-            string dialogue = DialogueCatalog.Text("main.CheckDueReminders.001", dueReminder.Title);
-            memory.History.Add(new DialogueRecord { Time = now, EventName = "ScheduleReminder", Dialogue = dialogue, Expression = "normal" });
-            memory.LastDialogue = dialogue;
-            memory.InteractionCount++;
-            SaveMemory();
-            SetCharacterImage("normal");
-            ShowDialogue(dialogue);
-        }
-
         private void IdleTimer_Tick(object? sender, EventArgs e)
         {
+            UpdateFocusTimer();
+            // 사용자 클릭으로 재시작되는 자동 대사 타이머와 예약 알림을 분리합니다.
+            if (isCheckingDueReminders || CheckDueReminders())
+                return;
             RecoverNanikaMood();
             TimeSpan idleTime = DateTime.Now - lastInteractionTime;
             TimeSpan timeSinceDialogue = DateTime.Now - lastDialogueTime;
@@ -3997,7 +2874,6 @@ namespace Nanika
                 return;
             }
 
-            CheckDueReminders();
             // 말풍선이 표시 중이면 대기
             if (SpeechBubblePopup.IsOpen)
             {
@@ -4029,7 +2905,7 @@ namespace Nanika
 
             // 시간대 인사를 할 때는 인사를 표시하고,
             // 해당하지 않으면 기존 자동 대사를 실행합니다.
-            if (!TryShowTimeGreeting() && !TryShowSeasonGreeting())
+            if (!TryShowTimeGreeting() && !TryShowSeasonGreeting() && !TryShowChoiceConversation())
             {
                 eventManager.Trigger(EventType.OnAutoTalk);
             }
@@ -4040,20 +2916,9 @@ namespace Nanika
 
         private void AppWatchTimer_Tick(object? sender, EventArgs e)
         {
-            var currentlyRunning = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            foreach (var app in watchedAppReactions)
-            {
-                var processes = System.Diagnostics.Process.GetProcessesByName(app.Key);
-                if (processes.Length > 0)
-                {
-                    currentlyRunning.Add(app.Key);
-                }
-
-                foreach (var process in processes)
-                {
-                    process.Dispose();
-                }
-            }
+            // 조회 실패는 "모두 종료됨"이 아닙니다. 마지막 정상 상태와 대기 중인 반응을 유지합니다.
+            if (!RunningAppSnapshot.TryRead(watchedAppReactions.Keys, out var currentlyRunning))
+                return;
 
             // 서포터가 켜질 때 이미 실행 중인 프로그램에는 반응하지 않습니다.
             if (!hasInitializedAppWatch)
@@ -4202,6 +3067,7 @@ namespace Nanika
             AddDialogueStyleOption(dialogueStyleMenu, DialogueCatalog.Text("main.Window_PreviewMouseRightButtonDown.003"), "littleSister");
             AddDialogueStyleOption(dialogueStyleMenu, "존댓말 츤데레 ", "tsundere");
             AddDialogueStyleOption(dialogueStyleMenu, "로리바바", "roliBaba");
+            AddCustomPersonaMenu(dialogueStyleMenu);
             MenuItem compactViewItem = new MenuItem
             {
                 Header = memory.CompactViewEnabled ? "전체 화면으로 복귀" : "입력창만 보기",
@@ -4211,6 +3077,20 @@ namespace Nanika
             compactViewItem.Click += (_, _) =>
             {
                 ApplyCompactView(compactViewItem.IsChecked);
+            };
+            MenuItem alwaysOnTopItem = new MenuItem
+            {
+                Header = "항상 위에 표시",
+                IsCheckable = true,
+                IsChecked = Topmost,
+                ToolTip = "끄면 작업 표시줄에서 나니카를 다시 찾을 수 있습니다. 재실행하면 기본값으로 돌아갑니다."
+            };
+            alwaysOnTopItem.Click += (_, _) =>
+            {
+                // 다른 창 뒤에 가려져도 작업 표시줄로 복귀할 수 있도록 먼저 표시합니다.
+                if (!alwaysOnTopItem.IsChecked) ShowInTaskbar = true;
+                Topmost = alwaysOnTopItem.IsChecked;
+                if (alwaysOnTopItem.IsChecked) ShowInTaskbar = false;
             };
             MenuItem compactPortraitItem = new MenuItem
             {
@@ -4263,10 +3143,11 @@ namespace Nanika
             };
             clipboardMonitorItem.Click += (s, args) =>
             {
-                memory.ClipboardMonitorEnabled = !memory.ClipboardMonitorEnabled;
+                if (!SaveSetting(() => memory.ClipboardMonitorEnabled,
+                    value => memory.ClipboardMonitorEnabled = value, !memory.ClipboardMonitorEnabled))
+                    return;
                 // 켤 때 이미 클립보드에 있던 글에는 반응하지 않도록 기준값으로 저장합니다.
                 lastClipboardText = memory.ClipboardMonitorEnabled ? ReadClipboardText() : "";
-                SaveMemory();
                 ShowDialogue(memory.ClipboardMonitorEnabled ? DialogueCatalog.Text("main.Window_PreviewMouseRightButtonDown.004") : DialogueCatalog.Text("main.Window_PreviewMouseRightButtonDown.005"));
             };
             MenuItem openAiSettingsItem = new MenuItem
@@ -4299,10 +3180,13 @@ namespace Nanika
             // 최종 메뉴 구성
             menu.Items.Add(historyItem);
             menu.Items.Add(reminderManagerItem);
+            menu.Items.Add(CreateFocusTimerMenu());
             menu.Items.Add(newConversationItem);
             menu.Items.Add(changeCharacterImagesItem);
             menu.Items.Add(dialogueStyleMenu);
             menu.Items.Add(compactViewItem);
+            menu.Items.Add(alwaysOnTopItem);
+            menu.Items.Add(CreatePositionMenu());
             menu.Items.Add(compactPortraitItem);
             menu.Items.Add(chooseCompactPortraitItem);
             menu.Items.Add(clipboardMonitorItem);
@@ -4323,13 +3207,19 @@ namespace Nanika
             };
             styleItem.Click += (sender, e) =>
             {
-                memory.DialogueStyle = styleId;
+                if (!SaveSetting(() => memory.DialogueStyle, value => memory.DialogueStyle = value, styleId))
+                {
+                    styleItem.IsChecked = string.Equals(memory.DialogueStyle, styleId, StringComparison.OrdinalIgnoreCase);
+                    return;
+                }
+                interactionReactions.Reset();
+                CancelChoiceConversation();
+                choiceQuestionRecall.Clear();
                 foreach (MenuItem item in styleMenu.Items.OfType<MenuItem>())
                 {
                     item.IsChecked = ReferenceEquals(item, styleItem);
                 }
 
-                SaveMemory();
                 ShowDialogue(DialogueCatalog.Text("main.AddDialogueStyleOption.001", menuText));
             };
             styleMenu.Items.Add(styleItem);
@@ -4369,9 +3259,9 @@ namespace Nanika
                     CharacterRow.Height = new GridLength(0);
                     InputPanel.Margin = new Thickness(0);
                     MinWidth = 320;
-                    MinHeight = 96;
+                    MinHeight = timerPanelVisible ? 134 : 96;
                     Width = memory.CompactPortraitEnabled ? 430 : 360;
-                    Height = 112;
+                    Height = timerPanelVisible ? 150 : 112;
                 }
                 else
                 {
@@ -4441,18 +3331,11 @@ namespace Nanika
             try
             {
                 ValidateCharacterImage(dialog.FileName);
-                string extension = Path.GetExtension(dialog.FileName).ToLowerInvariant();
                 string imageFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "DesktopSupporter");
-                Directory.CreateDirectory(imageFolder);
-                string destination = Path.Combine(imageFolder, "compact-portrait" + extension);
-                if (!string.Equals(Path.GetFullPath(dialog.FileName), Path.GetFullPath(destination), StringComparison.OrdinalIgnoreCase))
-                {
-                    File.Copy(dialog.FileName, destination, overwrite: true);
-                }
-
-                memory.CompactPortraitImagePath = destination;
+                if (!CharacterImageImporter.TryImportPortrait(dialog.FileName, imageFolder, memory,
+                    SaveMemoryCore, ValidateCharacterImage))
+                    return false;
                 LoadCompactPortraitImage();
-                SaveMemory();
                 return CompactPortraitImage.Source != null;
             }
             catch (Exception ex)
@@ -4464,21 +3347,7 @@ namespace Nanika
 
         private void LoadCompactPortraitImage()
         {
-            string path = memory.CompactPortraitImagePath ?? "";
-            if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))
-            {
-                CompactPortraitImage.Source = null;
-                UpdateCompactPortraitVisibility();
-                return;
-            }
-
-            var bitmap = new System.Windows.Media.Imaging.BitmapImage();
-            bitmap.BeginInit();
-            bitmap.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
-            bitmap.UriSource = new Uri(Path.GetFullPath(path), UriKind.Absolute);
-            bitmap.EndInit();
-            bitmap.Freeze();
-            CompactPortraitImage.Source = bitmap;
+            CompactPortraitImage.Source = CharacterBitmapLoader.LoadOrNull(memory.CompactPortraitImagePath);
             UpdateCompactPortraitVisibility();
         }
 
@@ -4514,158 +3383,6 @@ namespace Nanika
             catch (Exception ex)
             {
                 MessageBox.Show(this, DialogueCatalog.Text("main.ShowOpenAiSettings.003", ex.Message), DialogueCatalog.Text("main.ShowOpenAiSettings.004"), MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-        }
-
-        private void ClipboardMonitorTimer_Tick(object? sender, EventArgs e)
-        {
-            // 기능이 꺼져 있거나 말풍선이 열려 있으면 클립보드를 읽지 않습니다.
-            if (!memory.ClipboardMonitorEnabled || isDragging || SpeechBubblePopup.IsOpen)
-            {
-                return;
-            }
-
-            string copiedText = ReadClipboardText();
-            if (string.IsNullOrWhiteSpace(copiedText) || copiedText == lastClipboardText)
-            {
-                return;
-            }
-
-            lastClipboardText = copiedText;
-            // 너무 자주 반응하지 않도록 20초 간격을 둡니다.
-            if (DateTime.Now - lastClipboardReactionTime < TimeSpan.FromSeconds(20))
-            {
-                return;
-            }
-
-            string text = copiedText.Trim();
-            if (TryGetHttpUrl(text, out Uri? url) && url != null)
-            {
-                if (IsYouTubeUrl(url))
-                {
-                    ShowClipboardMessage(DialogueCatalog.Text("main.ClipboardMonitorTimer_Tick.001"), "유튜브 열기", () => OpenWebPage(url.AbsoluteUri));
-                }
-                else
-                {
-                    ShowClipboardMessage(DialogueCatalog.Text("main.ClipboardMonitorTimer_Tick.002"), "브라우저로 열기", () => OpenWebPage(url.AbsoluteUri));
-                }
-
-                return;
-            }
-
-            if (text.Length > 500)
-            {
-                ShowClipboardMessage(DialogueCatalog.Text("main.ClipboardMonitorTimer_Tick.003"));
-                return;
-            }
-
-            if (LooksLikeEnglishOrJapanese(text))
-            {
-                ShowClipboardMessage(DialogueCatalog.Text("main.ClipboardMonitorTimer_Tick.004"), DialogueCatalog.Text("main.ClipboardMonitorTimer_Tick.005"), () =>
-                {
-                    string translateUrl = "https://translate.google.com/?sl=auto&tl=ko&text=" + Uri.EscapeDataString(text) + "&op=translate";
-                    OpenWebPage(translateUrl);
-                });
-            }
-        }
-
-        private string ReadClipboardText()
-        {
-            try
-            {
-                if (Clipboard.ContainsText())
-                {
-                    return Clipboard.GetText();
-                }
-            }
-            catch
-            {
-                // 다른 프로그램이 클립보드를 사용 중이면 다음 확인 때 다시 시도합니다.
-            }
-
-            return "";
-        }
-
-        private bool TryGetHttpUrl(string text, out Uri? url)
-        {
-            url = null;
-            string candidate = text.Trim().TrimEnd('.', ',', '!', '?', '。', '！', '？', ')', ']', '}');
-            if (!Uri.TryCreate(candidate, UriKind.Absolute, out Uri? parsed))
-            {
-                return false;
-            }
-
-            if (parsed.Scheme != Uri.UriSchemeHttp && parsed.Scheme != Uri.UriSchemeHttps)
-            {
-                return false;
-            }
-
-            url = parsed;
-            return true;
-        }
-
-        private bool IsYouTubeUrl(Uri url)
-        {
-            return url.Host.Equals("youtu.be", StringComparison.OrdinalIgnoreCase) || url.Host.Equals("youtube.com", StringComparison.OrdinalIgnoreCase) || url.Host.EndsWith(".youtube.com", StringComparison.OrdinalIgnoreCase);
-        }
-
-        private bool LooksLikeEnglishOrJapanese(string text)
-        {
-            int letterCount = 0;
-            int latinLetterCount = 0;
-            int koreanLetterCount = 0;
-            int japaneseKanaCount = 0;
-            foreach (char c in text)
-            {
-                if (!char.IsLetter(c))
-                {
-                    continue;
-                }
-
-                letterCount++;
-                if (c <= '\u024F')
-                {
-                    latinLetterCount++;
-                }
-
-                if ((c >= '\uAC00' && c <= '\uD7A3') || (c >= '\u1100' && c <= '\u11FF'))
-                {
-                    koreanLetterCount++;
-                }
-
-                if ((c >= '\u3040' && c <= '\u30FF') || (c >= '\uFF66' && c <= '\uFF9D'))
-                {
-                    japaneseKanaCount++;
-                }
-            }
-
-            // 히라가나나 가타카나가 두 글자 이상 있으면 일본어로 판단합니다.
-            if (japaneseKanaCount >= 2)
-            {
-                return true;
-            }
-
-            // 한국어가 없고 영문자가 충분히 많으면 영어로 판단합니다.
-            return letterCount >= 8 && koreanLetterCount == 0 && latinLetterCount >= 8 && (double)latinLetterCount / letterCount >= 0.8;
-        }
-
-        private void ShowClipboardMessage(string dialogue, string? buttonText = null, Action? action = null)
-        {
-            DateTime now = DateTime.Now;
-            lastClipboardReactionTime = now;
-            lastInteractionTime = now;
-            memory.History.Add(new DialogueRecord { Time = now, EventName = "ClipboardReaction", Dialogue = dialogue, Expression = "normal" });
-            memory.LastDialogue = dialogue;
-            memory.InteractionCount++;
-            SaveMemory();
-            SetCharacterImage("normal");
-            if (buttonText != null && action != null)
-            {
-                ShowDialogueWithAction(dialogue, buttonText, action);
-            }
-            else
-            {
-                ShowDialogue(dialogue);
             }
         }
 
@@ -4718,6 +3435,26 @@ namespace Nanika
         private void ShowHelpWindow()
         {
             string helpText = string.Join("\n\n", new[] { "대화\n" + "평소처럼 말을 걸면 감정과 화제를 참고해 대답해요.", "AI 연결\n" + "우클릭 메뉴의 AI 연결에서 본인의 API 키와 모델을 설정하면 일반 대화를 AI가 답해요. " + "기본 모델은 gpt-6-luna이며, 답변이 도착하면 입력·출력 토큰과 요청 횟수 누적값을 입력창 아래에서 확인할 수 있어요. " + "API 키는 이 Windows 계정으로 보호해 저장하고, 입력·최근 대화 일부·선택한 MD 말투 설정·호감도·기분이 OpenAI로 전송됩니다. API 사용료는 별도로 발생할 수 있어요.", "창과 표시 방식\n" + "창 가장자리를 드래그하면 가로·세로 크기를 조절할 수 있어요. 우클릭 메뉴의 ‘입력창만 보기’는 캐릭터와 호감도를 접고 입력창만 남깁니다. " + "‘포트레이트 이미지 선택...’으로 작은 이미지를 고르면 입력창 옆에 표시돼요. 포트레이트를 드래그하면 간소화된 창을 옮길 수 있어요.", "말투와 대화 기록\n" + "우클릭 메뉴에서 쿨데레 메이드, 오빠 좋아 여동생, 존댓말 츤데레, 로리바바 말투를 고를 수 있어요. " + "대화 기록은 과거부터 최신 순서로 표시되고, 사용자 메시지는 회색, 서포터 메시지는 옅은 파란색이에요. 기록을 우클릭하면 대화 내용만 복사할 수 있어요. 대화 기록 창 하단의 ‘대화 기록 삭제’로 전체 기록을 지울 수 있어요.", "일정 관리\n" + BuildPlannerHelpText(), "날씨와 인터넷 정보\n" + "지역설정 서울\n" + "날씨 서울 / 날씨 내일 서울 / 주간 날씨 서울\n" + "미세먼지 서울\n" + "뉴스\n정보 제주도\n검색 제주도 여행 코스\n환율 100달러\n오늘 브리핑", "프로그램 실행과 반응\n" + "메모장 열어줘\n계산기 열어줘\n스팀 열어줘\n롤 경로 설정, 롤 켜줘\n" + "스팀, 롤, 문서·개발 프로그램을 새로 실행하면 상황에 맞춰 반응해요.", "표정 이미지 변경\n" + "우클릭 메뉴에서 이미지 변경을 누르고 기본, 행복, 한숨, 놀람, 부끄러움, 눈 감음 이미지를 차례로 선택하면 돼요. 눈 감음 이미지는 기본 이미지와 크기 및 캐릭터 위치를 맞춰 주세요.", "클립보드와 파일\n" + "우클릭 메뉴에서 클립보드 반응을 켜면 링크 열기, 유튜브 링크, 번역, 긴 글 복사에 반응해요.\n" + "캐릭터에게 .txt, .zip, .7z 파일을 끌어다 놓으면 내용을 미리 보거나 압축을 풀 수 있어요.", "음악과 컴퓨터 상태\n" + "음악 재생과 일시정지에 반응하고 곡 정보를 보여 줘요. 컴퓨터 사용량이 높아도 알려줘요.\n" + "오래 사용하면 물 마시기와 스트레칭도 알려줍니다. 시간대와 계절에 따른 인사도 해요." });
+            helpText = "짧은 선택 대화\n‘잠깐 수다’는 주제를 순환합니다. ‘이야기하자’, ‘수다 떨자’, ‘심심해’, ‘뭐 좋아해’로도 시작할 수 있습니다. " +
+                "‘같이 쉬자’, ‘집중하자’, ‘날씨 도와줘’, ‘일정 도와줘’는 기능 선택으로 이어집니다. 해당 선택 중에는 ‘5분’, ‘25분’, ‘50분’, ‘지금’, ‘내일’, ‘목록’으로 짧게 답할 수 있습니다. 날씨 지역은 저장된 기본 지역을 쓰며 미설정이면 서울을 표시합니다. " +
+                "‘타이머 도와줘’는 현재 타이머의 일시정지·재개·종료를 선택합니다. 진행 중인 타이머가 없으면 집중 시간 선택을 보여 줍니다. " +
+                "‘집중 40분’, ‘휴식 10분’처럼 1~1440분을 지정하면 시작·취소를 선택할 수 있습니다. " +
+                "‘아까 질문’, ‘선택지 다시’, ‘다시 물어봐’로 최근 10분 이내의 수다·취향·쉬기 선택지를 다시 열 수 있습니다. 기능 명령 선택은 제외되며 재실행하면 기억이 초기화됩니다. " +
+                "질문이 표시된 동안 버튼 문구나 ‘첫 번째’, ‘두 번째’를 입력해도 선택할 수 있습니다. 질문 출력 중에는 입력문이 유지되므로 출력 후 Enter를 눌러 주세요. " +
+                "자동 질문은 시작 후 최소 5분, 이후 최소 15분 간격이며 집중 타이머 중에는 생략합니다. 함께 쉬기·지쳤다는 답변 뒤에는 ‘5분 휴식 시작’을 추가로 선택할 수 있습니다. 기존 진행 중인 타이머는 덮어쓰지 않습니다.\n\n" + helpText;
+            helpText = "캐릭터와 상호작용\n머리를 쓰다듬거나 몸통을 톡 건드리면 현재 말투와 친밀도에 맞춰 반응합니다. " +
+                "짧은 시간 안에 같은 행동을 반복하면 반응이 달라지고, 잠시 뒤 그 일을 한 번 떠올리기도 해요. " +
+                "잠깐 쉬자는 반응 뒤에는 여운 대사를 보내지 않습니다. 말투를 바꾸거나 앱을 종료하면 이 짧은 기억은 초기화됩니다.\n\n" + helpText;
+            helpText = "날씨 명령 예시\n날씨 서울 / 서울 날씨 알려줘 / 내일 서울 날씨 / 서울 내일 날씨 / 이번 주 부산 날씨\n" +
+                "지역을 생략하면 설정한 지역을 사용합니다.\n\n" + helpText;
+            helpText = "집중·휴식 타이머\n우클릭 → 집중·휴식 타이머에서 25분/50분 집중 또는 5분 휴식을 시작하세요. " +
+                "‘시간 직접 지정...’에서는 1~1440분 중 원하는 시간과 집중·휴식을 선택할 수 있어요. 취소하면 기존 타이머를 유지합니다. " +
+                "시작한 집중·휴식 시간을 각각 기억해 다음 입력과 완료 버튼에 사용합니다. 기억한 시간은 앱을 종료하면 초기화됩니다. " +
+                "입력창 아래에서 남은 시간을 확인하고 일시정지·재개·종료할 수 있어요. 완료 말풍선의 버튼으로 다음 시간을 시작할 수 있습니다. " +
+                "새 타이머를 시작하면 기존 타이머를 대체하며, 앱을 종료하면 타이머도 종료됩니다.\n\n" + helpText;
+            helpText = "항상 위에 표시\n우클릭 메뉴에서 ‘항상 위에 표시’를 끄면 다른 프로그램을 나니카 위에 놓을 수 있습니다. " +
+                "가려진 나니카는 작업 표시줄에서 다시 열고, 우클릭 메뉴로 항상 위 표시를 다시 켤 수 있어요. " +
+                "이 선택은 현재 실행에만 적용되며 재실행하면 항상 위 표시가 켜집니다.\n\n" + helpText;
             Window helpWindow = new Window
             {
                 Title = "데스크톱 서포터 도움말",
@@ -4797,28 +3534,12 @@ namespace Nanika
             string customImageFolder = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "DesktopSupporter", "CharacterImages");
             try
             {
-                System.IO.Directory.CreateDirectory(customImageFolder);
-                Dictionary<string, string> savedPaths = new();
-                foreach (var choice in imageChoices)
+                if (!CharacterImageImporter.TryImport(selectedFiles, customImageFolder, memory,
+                    SaveMemoryCore, ValidateCharacterImage))
                 {
-                    string sourcePath = selectedFiles[choice.Expression];
-                    string extension = System.IO.Path.GetExtension(sourcePath);
-                    string destinationPath = System.IO.Path.Combine(customImageFolder, choice.Expression + extension);
-                    if (!string.Equals(System.IO.Path.GetFullPath(sourcePath), System.IO.Path.GetFullPath(destinationPath), StringComparison.OrdinalIgnoreCase))
-                    {
-                        System.IO.File.Copy(sourcePath, destinationPath, true);
-                    }
-
-                    savedPaths[choice.Expression] = destinationPath;
+                    ShowDialogue(DialogueCatalog.Text("main.ChangeCharacterImages.006"));
+                    return;
                 }
-
-                memory.CharacterImagePaths ??= new Dictionary<string, string>();
-                foreach (KeyValuePair<string, string> savedImage in savedPaths)
-                {
-                    memory.CharacterImagePaths[savedImage.Key] = savedImage.Value;
-                }
-
-                SaveMemory();
                 InitializeEyeBlinkAnimation();
                 SetCharacterImage("normal");
                 ShowDialogue(DialogueCatalog.Text("main.ChangeCharacterImages.005"));
@@ -4831,12 +3552,7 @@ namespace Nanika
 
         private static void ValidateCharacterImage(string imagePath)
         {
-            System.Windows.Media.Imaging.BitmapImage bitmap = new();
-            bitmap.BeginInit();
-            bitmap.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
-            bitmap.UriSource = new Uri(System.IO.Path.GetFullPath(imagePath), UriKind.Absolute);
-            bitmap.EndInit();
-            bitmap.Freeze();
+            _ = CharacterBitmapLoader.Load(imagePath);
         }
 
         // 캐릭터 이미지 설정
@@ -4882,12 +3598,8 @@ namespace Nanika
                 return;
             }
 
-            var bitmap = new System.Windows.Media.Imaging.BitmapImage();
-            bitmap.BeginInit();
-            bitmap.UriSource = new Uri(Path.GetFullPath(imagePath), UriKind.Absolute);
-            bitmap.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
-            bitmap.EndInit();
-            bitmap.Freeze();
+            var bitmap = CharacterBitmapLoader.LoadOrReuse(
+                currentImage.Source as System.Windows.Media.Imaging.BitmapImage, imagePath);
             PlaceholderCharacter.Visibility = Visibility.Collapsed;
             // 첫 이미지라면 바로 표시합니다.
             if (currentImage.Source == null)
@@ -4903,7 +3615,7 @@ namespace Nanika
             }
 
             // 이미 같은 표정이면 불필요한 전환을 하지 않습니다.
-            if (IsSameCharacterImage(currentImage, imagePath))
+            if (ReferenceEquals(currentImage.Source, bitmap))
             {
                 currentImage.Opacity = 1;
                 currentImage.Visibility = Visibility.Visible;
@@ -5039,16 +3751,6 @@ namespace Nanika
         {
             eyeBlinkRestoreTimer.Stop();
             CharacterBlinkImage.Visibility = Visibility.Collapsed;
-        }
-
-        private static bool IsSameCharacterImage(Image image, string imagePath)
-        {
-            if (image.Source is not System.Windows.Media.Imaging.BitmapImage bitmap || bitmap.UriSource == null || !bitmap.UriSource.IsFile)
-            {
-                return false;
-            }
-
-            return string.Equals(Path.GetFullPath(bitmap.UriSource.LocalPath), Path.GetFullPath(imagePath), StringComparison.OrdinalIgnoreCase);
         }
 
         private void StartBreathingAnimation()

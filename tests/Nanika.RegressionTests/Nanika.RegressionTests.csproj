@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../Nanika/MainWindow.xaml" Link="Preview/MainWindow.xaml" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../Nanika/Data/dialogue.json" Link="Preview/dialogue.json" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Include="../../Nanika/Character/InteractionReactionState.cs" Link="Production/InteractionReactionState.cs" />
+    <Compile Include="../../Nanika/Character/CharacterReactionMotion.cs" Link="Production/CharacterReactionMotion.cs" />
+    <Compile Include="../../Nanika/Character/ChoiceConversationState.cs" Link="Production/ChoiceConversationState.cs" />
+    <Compile Include="../../Nanika/Character/ConversationStarter.cs" Link="Production/ConversationStarter.cs" />
+    <Compile Include="../../Nanika/Character/ChoiceQuestionRecall.cs" Link="Production/ChoiceQuestionRecall.cs" />
+    <Compile Include="../../Nanika/Character/ChoiceConversationShortcut.cs" Link="Production/ChoiceConversationShortcut.cs" />
+    <Compile Include="../../Nanika/Services/AtomicFileWriter.cs" Link="Production/AtomicFileWriter.cs" />
+    <Compile Include="../../Nanika/Services/OpenAiSettingsStore.cs" Link="Production/OpenAiSettingsStore.cs" />
+    <Compile Include="../../Nanika/Services/DialogueMemoryStore.cs" Link="Production/DialogueMemoryStore.cs" />
+    <Compile Include="../../Nanika/Character/DialogueMemory.cs" Link="Production/DialogueMemory.cs" />
+    <Compile Include="../../Nanika/Character/CustomPersona.cs" Link="Production/CustomPersona.cs" />
+    <Compile Include="../../Nanika/Character/CustomChatRule.cs" Link="Production/CustomChatRule.cs" />
+    <Compile Include="../../Nanika/Services/DialogueCatalog.cs" Link="Production/DialogueCatalog.cs" />
+    <Compile Include="../../Nanika/Services/CustomPersonaFactory.cs" Link="Production/CustomPersonaFactory.cs" />
+    <Compile Include="../../Nanika/Services/PersonaFile.cs" Link="Production/PersonaFile.cs" />
+    <Compile Include="../../Nanika/Services/PersonaMarkdown.cs" Link="Production/PersonaMarkdown.cs" />
+    <Compile Include="../../Nanika/Services/PlannerPersistence.cs" Link="Production/PlannerPersistence.cs" />
+    <Compile Include="../../Nanika/Services/TextFilePreview.cs" Link="Production/TextFilePreview.cs" />
+    <Compile Include="../../Nanika/Services/CharacterImageImporter.cs" Link="Production/CharacterImageImporter.cs" />
+    <Compile Include="../../Nanika/Services/CharacterBitmapLoader.cs" Link="Production/CharacterBitmapLoader.cs" />
+    <Compile Include="../../Nanika/Services/SettingPersistence.cs" Link="Production/SettingPersistence.cs" />
+    <Compile Include="../../Nanika/Services/WindowPointerPolicy.cs" Link="Production/WindowPointerPolicy.cs" />
+    <Compile Include="../../Nanika/Services/WindowPositionPolicy.cs" Link="Production/WindowPositionPolicy.cs" />
+    <Compile Include="../../Nanika/Services/RunningAppSnapshot.cs" Link="Production/RunningAppSnapshot.cs" />
+    <Compile Include="../../Nanika/Services/FocusTimer.cs" Link="Production/FocusTimer.cs" />
+    <Compile Include="../../Nanika/Services/TimerChoiceContext.cs" Link="Production/TimerChoiceContext.cs" />
+    <Compile Include="../../Nanika/Services/TimerConversationRequest.cs" Link="Production/TimerConversationRequest.cs" />
+    <Compile Include="../../Nanika/Services/DueReminderSelector.cs" Link="Production/DueReminderSelector.cs" />
+    <Compile Include="../../Nanika/Services/GeocodingService.cs" Link="Production/GeocodingService.cs" />
+    <Compile Include="../../Nanika/Services/WeatherCommandParser.cs" Link="Production/WeatherCommandParser.cs" />
+    <Compile Include="../../Nanika/Services/PendingRequestGate.cs" Link="Production/PendingRequestGate.cs" />
+    <Compile Include="../../Nanika/Services/CurrencyRequestParser.cs" Link="Production/CurrencyRequestParser.cs" />
+    <Compile Include="../../Nanika/Services/DailyForecastParser.cs" Link="Production/DailyForecastParser.cs" />
+    <Compile Include="../../Nanika/Services/CurrentConditionsParser.cs" Link="Production/CurrentConditionsParser.cs" />
+  </ItemGroup>
+</Project>

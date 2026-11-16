@@ -13,6 +13,7 @@ namespace Nanika.Services
         private static JsonDocument? document;
         private static readonly object SyncRoot = new();
         public static Func<string> StyleProvider { get; set; } = () => "tsundere";
+        public static Func<string, string?>? CustomTextProvider { get; set; }
         public static string FilePath { get; private set; } = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Data", "dialogue.json");
 
         public static void Initialize(string? filePath = null)
@@ -105,6 +106,8 @@ namespace Nanika.Services
 
         public static string Text(string key, params object? [] values)
         {
+            // Custom authored lines are literal text, never format templates.
+            if (values.Length == 0 && CustomTextProvider?.Invoke(key) is string custom) return custom;
             JsonElement messages = ReadSection("messages");
             if (!messages.TryGetProperty(key, out JsonElement entry))
                 throw new InvalidDataException($"dialogue.json: missing message '{key}'.");

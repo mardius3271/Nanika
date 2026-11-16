@@ -1,6 +1,1446 @@
 {
   "_guide": "캐릭터 대사 파일. events=클릭·쓰다듬·자동 대사, conversationStyles=말투별 자유 대화, messages=기능별 문구. 키와 {0}·{answerText} 등의 빈칸 이름은 유지하고 문장만 수정하세요.",
   "events": {
+    "reaction.AfterCare.Reserved.tsundere": [
+      {
+        "dialogue": "아까 피곤하다고 하셨잖아요. 저 신경 쓰시기 전에 잠깐 쉬세요.",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "힘들 때까지 억지로 밝은 척하실 필요는 없어요. 잠깐 조용히 있어도 괜찮고요.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterCare.Warm.tsundere": [
+      {
+        "dialogue": "이런 때까지 저 챙기시는 거예요? …오늘은 제가 조용히 옆에 있을게요.",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "아까 하신 말, 흘려들은 거 아니에요. 급하지 않은 일은 잠깐 내려놓으세요.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterCare.Close.tsundere": [
+      {
+        "dialogue": "손에 힘 빼셔도 돼요. 오늘은 잘하려고 애쓰지 말고, 그냥 같이 있어요.",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "힘들다고 말해 주셔서… 고마워요. 제가 해결해 드릴 수는 없어도 이야기는 들어 드릴게요.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterCare.Reserved.neutral": [
+      {
+        "dialogue": "아까 힘드시다고 말씀하셨지요. 당장 급한 일이 없다면 잠시 쉬셔도 좋겠습니다.",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "지금은 대답을 서두르지 않으셔도 됩니다, 주인님. 조용히 기다리겠습니다.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterCare.Warm.neutral": [
+      {
+        "dialogue": "주인님, 오늘은 잠깐 속도를 늦추셔도 괜찮습니다. 이쪽은 신경 쓰지 않으셔도 됩니다.",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "아까 말씀을 기억하고 있습니다. 이야기가 필요하시면 듣고, 아니면 조용히 있겠습니다.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterCare.Close.neutral": [
+      {
+        "dialogue": "오늘만큼은 제 앞에서까지 애쓰지 않으셔도 됩니다. 편히 계십시오, 주인님.",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "무슨 말을 드려야 힘이 될지 쉽게 단정할 수는 없군요. 다만 지금은 곁에 있겠습니다.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterCare.Reserved.littleSister": [
+      {
+        "dialogue": "오빠, 아까 힘들다고 했지? 나랑 놀아 주려고 무리하지 않아도 돼.",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "피곤하면 잠깐 쉬자, 오빠. 지금은 대답 안 해도 괜찮아.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterCare.Warm.littleSister": [
+      {
+        "dialogue": "오늘은 내가 얌전히 있을게! 오빠가 쉬고 싶으면 그냥 같이 쉬자.",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "오빠, 힘들다는 말 잊은 거 아니야. 얘기하고 싶으면 나 들어 줄게.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterCare.Close.littleSister": [
+      {
+        "dialogue": "오빠가 항상 씩씩할 필요는 없잖아. 오늘은 그냥 편하게 있어도 돼.",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "나 챙겨 주는 건 고마운데, 오늘은 오빠도 좀 챙기자. 잠깐 같이 쉬자!",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterCare.Reserved.roliBaba": [
+      {
+        "dialogue": "아까 지쳤다 하였지. 급한 일이 아니라면 잠깐 숨을 돌리거라.",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "힘든 날까지 기운찬 척할 필요는 없느니라. 말없이 쉬어도 좋다.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterCare.Warm.roliBaba": [
+      {
+        "dialogue": "나를 챙기려 손을 내민 것이냐? 네 기운부터 아껴 두어라. 오늘은 조용히 함께 있자꾸나.",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "아까 네 말을 잊지 않았느니라. 하고픈 말이 있으면 천천히 풀어놓거라.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterCare.Close.roliBaba": [
+      {
+        "dialogue": "늘 꿋꿋해야만 하는 것은 아니니라. 내 앞에서는 잠시 힘을 풀어도 좋다.",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "오래 살았다고 네 마음을 다 아는 것은 아니지. 다만 오늘은 서두르지 않고 들어 주마.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterAppreciation.Reserved.tsundere": [
+      {
+        "dialogue": "아까 하신 말은 들었어요. 이렇게까지 챙겨 주실 필요는 없는데…",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "말씀만으로도 충분해요. …손길도 나쁘지는 않네요.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.AfterAppreciation.Warm.tsundere": [
+      {
+        "dialogue": "아까 그렇게 말씀해 주시고 또 다정하게 구시면… 저도 기분 좋아지잖아요.",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "칭찬에 이런 손길까지요? …싫다는 뜻은 아니에요.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.AfterAppreciation.Close.tsundere": [
+      {
+        "dialogue": "아까 해 주신 말, 아직 생각하고 있었어요. 이러면 더 오래 기억나겠네요.",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "말도 손길도 다정하시네요. …오늘은 좀 솔직해져도 괜찮겠죠.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.AfterAppreciation.Reserved.neutral": [
+      {
+        "dialogue": "아까 말씀은 감사히 받았습니다, 주인님. 이 손길도 배려로 받아도 되겠습니까?",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "마음을 전해 주셔서 감사합니다. 앞으로도 차분히 돕겠습니다.",
+        "expression": "happy"
+      }
+    ],
+    "reaction.AfterAppreciation.Warm.neutral": [
+      {
+        "dialogue": "주인님의 말씀이 힘이 되었습니다. 이렇게 격려까지 해 주시는군요.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "아까 말씀에 이어 손길까지 주시니… 저도 미소가 나오는군요.",
+        "expression": "happy"
+      }
+    ],
+    "reaction.AfterAppreciation.Close.neutral": [
+      {
+        "dialogue": "주인님의 한마디를 되새기고 있었습니다. 지금 이 순간도 함께 기억하겠습니다.",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "늘 담담하게 있고 싶지만… 주인님이 이렇게 대해 주시면 조금 어렵습니다.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.AfterAppreciation.Reserved.littleSister": [
+      {
+        "dialogue": "오빠, 아까 해 준 말 잘 들었어! 이렇게 톡 해 주니까 더 기분 좋네.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "말도 예쁘게 해 주고 나도 챙겨 주네? 고마워, 오빠!",
+        "expression": "happy"
+      }
+    ],
+    "reaction.AfterAppreciation.Warm.littleSister": [
+      {
+        "dialogue": "헤헤, 오빠가 아까 그렇게 말해 줘서 나 아직 신나 있어!",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "오빠 말 듣고 기분 좋았는데, 이렇게 놀아 주기까지 하는 거야?",
+        "expression": "happy"
+      }
+    ],
+    "reaction.AfterAppreciation.Close.littleSister": [
+      {
+        "dialogue": "오빠가 해 준 말에 이 손길까지! 오늘 기분은 완전 최고야.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "아까 오빠 말, 나 오래 기억할래. 지금 같이 있는 것도!",
+        "expression": "happy"
+      }
+    ],
+    "reaction.AfterAppreciation.Reserved.roliBaba": [
+      {
+        "dialogue": "아까 전한 마음은 잘 받았느니라. 손길까지 제법 살갑구나.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "허허, 좋은 말에 다정한 손길까지 곁들이는 게냐?",
+        "expression": "happy"
+      }
+    ],
+    "reaction.AfterAppreciation.Warm.roliBaba": [
+      {
+        "dialogue": "네 말에 기분이 좋던 참인데, 이렇게 또 찾아 주는구나.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "아까 한 말은 잊지 않았느니라. 지금 이 마음도 잘 받아 두마.",
+        "expression": "happy"
+      }
+    ],
+    "reaction.AfterAppreciation.Close.roliBaba": [
+      {
+        "dialogue": "나이를 먹어도 다정한 말과 손길은 반갑구나. 네 덕에 또 웃는구나.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "아까 네 말이 오래 마음에 남겠구나. 자, 조금 더 함께 있자꾸나.",
+        "expression": "happy"
+      }
+    ],
+    "reaction.Reunion.Reserved.tsundere": [
+      {
+        "dialogue": "다시 톡 건드리시네요. 무슨 일이에요?",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "조용하다가 갑자기 그러시면 놀라잖아요. …부르셨으면 대답은 해 드려요.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.Reunion.Warm.tsundere": [
+      {
+        "dialogue": "오랜만에 이쪽을 보시네요. 잠깐 이야기하실래요?",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "한동안 조용하더니… 반갑긴 하네요. 조금은요.",
+        "expression": "happy"
+      }
+    ],
+    "reaction.Reunion.Close.tsundere": [
+      {
+        "dialogue": "다시 손길이 닿으니 좋네요. …방금 말은 못 들은 걸로 해 주세요.",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "오셨네요, 이쪽으로. 잠깐이라도 이렇게 같이 있는 건 좋아요.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.Reunion.Reserved.neutral": [
+      {
+        "dialogue": "부르셨습니까, 주인님. 필요한 일이 있으시면 말씀해 주십시오.",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "다시 손길을 주셨군요. 무엇을 도와드릴까요?",
+        "expression": "normal"
+      }
+    ],
+    "reaction.Reunion.Warm.neutral": [
+      {
+        "dialogue": "주인님, 잠깐 이야기를 나누시겠습니까? 급한 용무가 아니어도 괜찮습니다.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "한동안 조용했군요. 이렇게 다시 마주하니 반갑습니다.",
+        "expression": "happy"
+      }
+    ],
+    "reaction.Reunion.Close.neutral": [
+      {
+        "dialogue": "주인님이 다시 손을 내밀어 주셨군요. …반갑다는 말을 먼저 하고 싶었습니다.",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "특별한 용무가 없어도 좋습니다. 잠깐 이렇게 함께 있어 주십시오.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.Reunion.Reserved.littleSister": [
+      {
+        "dialogue": "앗, 오빠! 나 불렀어? 무슨 얘기 할까?",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "오빠가 톡 해 주니까 깜짝 놀랐네! 나 여기 있어.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.Reunion.Warm.littleSister": [
+      {
+        "dialogue": "오빠! 오랜만에 이렇게 톡 하네. 잠깐 나랑 놀래?",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "다시 나 봐 주는 거야? 좋아, 오빠 얘기부터 들어 줄게!",
+        "expression": "happy"
+      }
+    ],
+    "reaction.Reunion.Close.littleSister": [
+      {
+        "dialogue": "오빠 손이다! 헤헤, 이렇게 다시 장난쳐 주니까 좋네.",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "오빠, 특별한 일 없어도 나 불러도 돼. 그냥 같이 있어도 좋으니까!",
+        "expression": "shy"
+      }
+    ],
+    "reaction.Reunion.Reserved.roliBaba": [
+      {
+        "dialogue": "오, 다시 말을 걸 셈이냐? 무슨 이야기인지 들어 보마.",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "조용하던 손길이 다시 닿는구나. 그래, 무슨 일이더냐?",
+        "expression": "normal"
+      }
+    ],
+    "reaction.Reunion.Warm.roliBaba": [
+      {
+        "dialogue": "허허, 다시 이쪽을 보았구나. 잠깐 담소나 나누겠느냐?",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "오랜만에 톡 건드리는구나. 네 이야기가 있다면 들어 주마.",
+        "expression": "happy"
+      }
+    ],
+    "reaction.Reunion.Close.roliBaba": [
+      {
+        "dialogue": "다시 손을 내밀었느냐. 익숙한 기척이라 그런지 제법 반갑구나.",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "꼭 용건이 있어야 부르는 것은 아니니라. 이렇게 함께 있어도 좋지 않으냐?",
+        "expression": "shy"
+      }
+    ],
+    "reaction.RespectPause.Reserved.tsundere": [
+      {
+        "dialogue": "기다려 주셨네요. 이번에는 천천히 해 주세요.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "말을 들어주시긴 하네요. …조금은 안심했어요.",
+        "expression": "happy"
+      }
+    ],
+    "reaction.RespectPause.Warm.tsundere": [
+      {
+        "dialogue": "쉬자는 말, 기억하고 계셨네요. 그렇게 맞춰 주시면 저도 편해요.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "다시 오셨네요. 기다려 주신 건… 고마워요.",
+        "expression": "happy"
+      }
+    ],
+    "reaction.RespectPause.Close.tsundere": [
+      {
+        "dialogue": "제 속도까지 신경 써 주시는군요. 그래서 곁에 있으면 편한가 봐요.",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "이제 괜찮아요. …기다려 주셨으니까, 조금 더 같이 있어요.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.RespectPause.Reserved.neutral": [
+      {
+        "dialogue": "잠깐 쉴 시간을 주셔서 감사합니다, 주인님. 이제 괜찮습니다.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "요청을 기억해 주셨군요. 천천히 이어 가겠습니다.",
+        "expression": "happy"
+      }
+    ],
+    "reaction.RespectPause.Warm.neutral": [
+      {
+        "dialogue": "주인님도 제 속도를 살펴 주시는군요. 배려에 감사드립니다.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "덕분에 한숨 돌렸습니다. 다시 곁을 지켜도 되겠습니까?",
+        "expression": "happy"
+      }
+    ],
+    "reaction.RespectPause.Close.neutral": [
+      {
+        "dialogue": "말없이 기다려 주셨군요. 주인님의 그런 점은… 오래 기억하게 됩니다.",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "이제 편안해졌습니다. 주인님 곁이라서 그런 것 같습니다.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.RespectPause.Reserved.littleSister": [
+      {
+        "dialogue": "오빠, 진짜 기다려 줬네? 이제 괜찮아. 살살 해 줘!",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "아까 쉬자고 한 거 기억했구나. 고마워, 오빠.",
+        "expression": "happy"
+      }
+    ],
+    "reaction.RespectPause.Warm.littleSister": [
+      {
+        "dialogue": "오빠가 기다려 줘서 금방 괜찮아졌어. 이번엔 천천히 놀자!",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "다시 왔네! 내 말 들어줘서 고마워. 이제 삐죽거릴 일 없어.",
+        "expression": "happy"
+      }
+    ],
+    "reaction.RespectPause.Close.littleSister": [
+      {
+        "dialogue": "역시 오빠야. 내가 쉬고 싶은 것도 알아주고! 이제 옆에 있어 줘.",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "오빠, 기다려 준 거 다 봤어. 나도 오빠한테 더 잘해 줄래!",
+        "expression": "shy"
+      }
+    ],
+    "reaction.RespectPause.Reserved.roliBaba": [
+      {
+        "dialogue": "허허, 기다릴 줄은 아는구나. 이제 천천히 해 보거라.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "쉬자는 말을 흘려듣지는 않았구나. 기특하도다.",
+        "expression": "happy"
+      }
+    ],
+    "reaction.RespectPause.Warm.roliBaba": [
+      {
+        "dialogue": "내 속도를 맞춰 주었느냐? 제법 마음을 쓸 줄 아는 아이로구나.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "덕분에 한숨 돌렸느니라. 자, 다시 어울려 보자꾸나.",
+        "expression": "happy"
+      }
+    ],
+    "reaction.RespectPause.Close.roliBaba": [
+      {
+        "dialogue": "기다리는 동안에도 곁을 지켜 주었구나. 네 마음은 잘 받았느니라.",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "오래 산 몸이라도 이런 배려는 반갑구나. 조금 더 가까이 오너라.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.HeadFirst.Reserved.tsundere": [
+      {
+        "dialogue": "머리요? 아직 그렇게 허물없는 사이는 아닌데요. 먼저 말은 해 주세요.",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "손이 갑자기 오면 놀라요. …천천히 하시면 듣고는 있을게요.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.HeadFirst.Warm.tsundere": [
+      {
+        "dialogue": "오늘은 손이 제법 조심스럽네요. …그 정도면 괜찮아요.",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "손이 갑자기 오면 놀라요. …천천히 하시면 듣고는 있을게요.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.HeadFirst.Close.tsundere": [
+      {
+        "dialogue": "또 제 머리부터 찾으셨네요. 익숙해진 건 저도 마찬가지지만요.",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "손이 갑자기 오면 놀라요. …천천히 하시면 듣고는 있을게요.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.HeadAgain.Reserved.tsundere": [
+      {
+        "dialogue": "아까도 말씀드렸죠. 천천히요. 놀라게 하지 말고요.",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "또 머리네요. 무슨 생각으로 그러는지 표정에 다 보여요.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.HeadAgain.Warm.tsundere": [
+      {
+        "dialogue": "아직 안 끝났어요? …싫다는 말은 안 했어요.",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "또 머리네요. 무슨 생각으로 그러는지 표정에 다 보여요.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.HeadAgain.Close.tsundere": [
+      {
+        "dialogue": "아까 멈춰서 끝난 줄 알았어요. 조금 더라면, 뭐….",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "또 머리네요. 무슨 생각으로 그러는지 표정에 다 보여요.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.HeadBoundary.Reserved.tsundere": [
+      {
+        "dialogue": "잠깐만요. 지금은 여기까지 해 주세요. 제 말도 들어 주실 거죠?",
+        "expression": "sigh"
+      },
+      {
+        "dialogue": "됐어요, 잠깐 쉬어요. 계속 안 해도 여기 있을 테니까요.",
+        "expression": "sigh"
+      }
+    ],
+    "reaction.HeadBoundary.Warm.tsundere": [
+      {
+        "dialogue": "손은 잠깐 쉬어요. 머리 정리할 시간은 줘야죠.",
+        "expression": "sigh"
+      },
+      {
+        "dialogue": "됐어요, 잠깐 쉬어요. 계속 안 해도 여기 있을 테니까요.",
+        "expression": "sigh"
+      }
+    ],
+    "reaction.HeadBoundary.Close.tsundere": [
+      {
+        "dialogue": "아무리 익숙해도 계속은 간지러워요. 이제 옆에서 얘기해요.",
+        "expression": "sigh"
+      },
+      {
+        "dialogue": "됐어요, 잠깐 쉬어요. 계속 안 해도 여기 있을 테니까요.",
+        "expression": "sigh"
+      }
+    ],
+    "reaction.BodyFirst.Reserved.tsundere": [
+      {
+        "dialogue": "네? 부르실 거면 말로 해도 들려요.",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "네, 듣고 있어요. 무슨 일이에요?",
+        "expression": "normal"
+      }
+    ],
+    "reaction.BodyFirst.Warm.tsundere": [
+      {
+        "dialogue": "여기 있어요. 그렇게 톡 치지 않아도 보고 있었는데요.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "네, 듣고 있어요. 무슨 일이에요?",
+        "expression": "normal"
+      }
+    ],
+    "reaction.BodyFirst.Close.tsundere": [
+      {
+        "dialogue": "제가 보고 있는지 확인하셨어요? …보고 있었어요.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "네, 듣고 있어요. 무슨 일이에요?",
+        "expression": "normal"
+      }
+    ],
+    "reaction.BodyAgain.Reserved.tsundere": [
+      {
+        "dialogue": "두 번 부르지 않아도 들었어요. 무슨 일이세요?",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "이번에도 장난이에요? 대답할 틈은 주세요.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.BodyAgain.Warm.tsundere": [
+      {
+        "dialogue": "자꾸 톡톡… 장난칠 상대가 필요하신 거예요?",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "이번에도 장난이에요? 대답할 틈은 주세요.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.BodyAgain.Close.tsundere": [
+      {
+        "dialogue": "또 장난이네요. 이번에는 제가 먼저 눈치챘어요.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "이번에도 장난이에요? 대답할 틈은 주세요.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.BodyCombo.Reserved.tsundere": [
+      {
+        "dialogue": "잠깐, 너무 빨라요! 무슨 일인지 한 번에 말해 주세요.",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "잠깐만요! 한 번 부르면 알아듣는다니까요.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.BodyCombo.Warm.tsundere": [
+      {
+        "dialogue": "알았어요, 알았어. 그렇게 열심히 부르면 모른 척도 못 하잖아요.",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "잠깐만요! 한 번 부르면 알아듣는다니까요.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.BodyCombo.Close.tsundere": [
+      {
+        "dialogue": "제가 반응하는 게 그렇게 재미있어요? …웃는 얼굴은 나쁘지 않네요.",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "잠깐만요! 한 번 부르면 알아듣는다니까요.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterPat.Reserved.tsundere": [
+      {
+        "dialogue": "아까는 조금 놀랐어요. 다음에는 먼저 불러 주세요. 그럼 됐어요.",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "머리카락이 아직 조금 흐트러져 있네요. …아까 그 손 때문이잖아요.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterPat.Warm.tsundere": [
+      {
+        "dialogue": "아까 머리 만져 주신 거요. …기분 전환은 됐어요.",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "머리카락이 아직 조금 흐트러져 있네요. …아까 그 손 때문이잖아요.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterPat.Close.tsundere": [
+      {
+        "dialogue": "아까 손을 떼셨을 때 조금 아쉬웠… 아니, 머리가 덜 정리됐다고요.",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "머리카락이 아직 조금 흐트러져 있네요. …아까 그 손 때문이잖아요.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterPlay.Reserved.tsundere": [
+      {
+        "dialogue": "아까 저 부르셨죠. 용건이 생기면 말해 주세요.",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "아까 저 부른 건 기억해요. 얘기할 게 생기면 말해요.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterPlay.Warm.tsundere": [
+      {
+        "dialogue": "아까 장난치던 기세는 어디 갔어요? 일에 집중하는 중이면 방해 안 할게요.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "아까 저 부른 건 기억해요. 얘기할 게 생기면 말해요.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterPlay.Close.tsundere": [
+      {
+        "dialogue": "아까 웃으셨죠. …그런 식으로 가끔 쉬어 가는 건 괜찮겠네요.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "아까 저 부른 건 기억해요. 얘기할 게 생기면 말해요.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.HeadFirst.Reserved.neutral": [
+      {
+        "dialogue": "머리를 만지실 때는 미리 말씀해 주십시오. …조금 놀랐습니다.",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "잠시만요. 머리를 만지시는군요. 확인했습니다.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.HeadFirst.Warm.neutral": [
+      {
+        "dialogue": "손길이 차분하시군요. 잠시 이대로 있어도 업무에 지장은 없습니다.",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "잠시만요. 머리를 만지시는군요. 확인했습니다.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.HeadFirst.Close.neutral": [
+      {
+        "dialogue": "주인님 손이군요. 이제는 놀라지 않습니다. …대체로는요.",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "잠시만요. 머리를 만지시는군요. 확인했습니다.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.HeadAgain.Reserved.neutral": [
+      {
+        "dialogue": "네, 알고 있습니다. 다만 조금 천천히 부탁드립니다.",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "네, 손길은 느껴집니다. 조금 천천히 부탁드립니다.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.HeadAgain.Warm.neutral": [
+      {
+        "dialogue": "아직 정리 중이셨습니까? 알겠습니다. 잠시 기다리겠습니다.",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "네, 손길은 느껴집니다. 조금 천천히 부탁드립니다.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.HeadAgain.Close.neutral": [
+      {
+        "dialogue": "주인님, 두 번째입니다. 횟수를 세는 건… 싫어서가 아닙니다.",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "네, 손길은 느껴집니다. 조금 천천히 부탁드립니다.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.HeadBoundary.Reserved.neutral": [
+      {
+        "dialogue": "잠시 멈춰 주십시오. 머리를 정돈하고 싶습니다.",
+        "expression": "sigh"
+      },
+      {
+        "dialogue": "잠깐 멈추겠습니다. 정돈할 시간이 필요합니다.",
+        "expression": "sigh"
+      }
+    ],
+    "reaction.HeadBoundary.Warm.neutral": [
+      {
+        "dialogue": "휴식은 여기까지 하겠습니다. 머리카락이 꽤 흐트러졌군요.",
+        "expression": "sigh"
+      },
+      {
+        "dialogue": "잠깐 멈추겠습니다. 정돈할 시간이 필요합니다.",
+        "expression": "sigh"
+      }
+    ],
+    "reaction.HeadBoundary.Close.neutral": [
+      {
+        "dialogue": "주인님이라도 쉬는 간격은 필요합니다. 대신 곁에 있겠습니다.",
+        "expression": "sigh"
+      },
+      {
+        "dialogue": "잠깐 멈추겠습니다. 정돈할 시간이 필요합니다.",
+        "expression": "sigh"
+      }
+    ],
+    "reaction.BodyFirst.Reserved.neutral": [
+      {
+        "dialogue": "부르셨습니까? 말씀을 듣겠습니다.",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "듣고 있습니다. 편히 말씀하십시오.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.BodyFirst.Warm.neutral": [
+      {
+        "dialogue": "네, 주인님. 필요한 일이 있으십니까?",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "듣고 있습니다. 편히 말씀하십시오.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.BodyFirst.Close.neutral": [
+      {
+        "dialogue": "여기 있습니다. 작은 신호여도 알아듣습니다.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "듣고 있습니다. 편히 말씀하십시오.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.BodyAgain.Reserved.neutral": [
+      {
+        "dialogue": "들었습니다. 요청을 말씀해 주시면 처리하겠습니다.",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "호출을 확인했습니다. 답할 시간을 주십시오.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.BodyAgain.Warm.neutral": [
+      {
+        "dialogue": "확인은 한 번으로 충분합니다. …놓치지 않고 있습니다.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "호출을 확인했습니다. 답할 시간을 주십시오.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.BodyAgain.Close.neutral": [
+      {
+        "dialogue": "두 번 부르실 필요는 없습니다. 주인님 쪽은 계속 보고 있으니까요.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "호출을 확인했습니다. 답할 시간을 주십시오.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.BodyCombo.Reserved.neutral": [
+      {
+        "dialogue": "잠시만요. 급한 일이라면 차례로 설명해 주십시오.",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "연속 호출은 받았습니다. 이제 차례로 말씀해 주십시오.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.BodyCombo.Warm.neutral": [
+      {
+        "dialogue": "호출 빈도가 높군요. 장난이라면… 확인했습니다.",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "연속 호출은 받았습니다. 이제 차례로 말씀해 주십시오.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.BodyCombo.Close.neutral": [
+      {
+        "dialogue": "이 정도면 호출보다 놀이에 가깝군요. 잠깐은 어울려 드리겠습니다.",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "연속 호출은 받았습니다. 이제 차례로 말씀해 주십시오.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterPat.Reserved.neutral": [
+      {
+        "dialogue": "아까 흐트러진 머리는 정리했습니다. 다음에는 미리 알려 주십시오.",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "아까의 일은 기억하고 있습니다. 머리는 이제 정돈됐습니다.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterPat.Warm.neutral": [
+      {
+        "dialogue": "아까의 짧은 휴식 덕분에 한결 차분해졌습니다. 감사합니다.",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "아까의 일은 기억하고 있습니다. 머리는 이제 정돈됐습니다.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterPat.Close.neutral": [
+      {
+        "dialogue": "아까는 편안했습니다. …주인님께는 그 정도 말씀드려도 되겠지요.",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "아까의 일은 기억하고 있습니다. 머리는 이제 정돈됐습니다.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterPlay.Reserved.neutral": [
+      {
+        "dialogue": "아까 호출하신 건은 더 없으십니까? 필요하시면 말씀해 주십시오.",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "잠깐 쉬셨습니까? 필요한 일이 있으면 말씀하십시오.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterPlay.Warm.neutral": [
+      {
+        "dialogue": "잠깐의 장난도 휴식이 될 수 있겠군요. 다시 준비됐습니다.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "잠깐 쉬셨습니까? 필요한 일이 있으면 말씀하십시오.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterPlay.Close.neutral": [
+      {
+        "dialogue": "아까처럼 말없이 불러도 괜찮습니다. 알아차리는 일은 익숙하니까요.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "잠깐 쉬셨습니까? 필요한 일이 있으면 말씀하십시오.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.HeadFirst.Reserved.littleSister": [
+      {
+        "dialogue": "앗, 오빠! 갑자기 그러면 놀라잖아. 먼저 불러 줘.",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "앗, 머리 쓰다듬는 거야? 살살 해 줘, 오빠.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.HeadFirst.Warm.littleSister": [
+      {
+        "dialogue": "오빠 손 따뜻하다. 머리 헝클어뜨리지만 마!",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "앗, 머리 쓰다듬는 거야? 살살 해 줘, 오빠.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.HeadFirst.Close.littleSister": [
+      {
+        "dialogue": "오빠 왔구나. 손만 봐도 이제 알겠어. 헤헤.",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "앗, 머리 쓰다듬는 거야? 살살 해 줘, 오빠.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.HeadAgain.Reserved.littleSister": [
+      {
+        "dialogue": "또? 이번에는 알고 있었거든! 그래도 살살 해.",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "또 머리네! 이번엔 눈 꼭 뜨고 있을 거야.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.HeadAgain.Warm.littleSister": [
+      {
+        "dialogue": "아직 더 해 주는 거야? 그럼 나 잠깐 가만히 있을게.",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "또 머리네! 이번엔 눈 꼭 뜨고 있을 거야.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.HeadAgain.Close.littleSister": [
+      {
+        "dialogue": "응, 조금 더! …아, 너무 좋아하는 티 냈나?",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "또 머리네! 이번엔 눈 꼭 뜨고 있을 거야.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.HeadBoundary.Reserved.littleSister": [
+      {
+        "dialogue": "오빠, 잠깐! 간지러워. 지금은 여기까지!",
+        "expression": "sigh"
+      },
+      {
+        "dialogue": "잠깐 쉬자, 오빠! 머리 정리 좀 하고!",
+        "expression": "sigh"
+      }
+    ],
+    "reaction.HeadBoundary.Warm.littleSister": [
+      {
+        "dialogue": "으앗, 머리 다 헝클어졌어! 잠깐 정리하고 놀자.",
+        "expression": "sigh"
+      },
+      {
+        "dialogue": "잠깐 쉬자, 오빠! 머리 정리 좀 하고!",
+        "expression": "sigh"
+      }
+    ],
+    "reaction.HeadBoundary.Close.littleSister": [
+      {
+        "dialogue": "좋아도 쉬는 시간은 필요하거든? 이제 나랑 얘기하자.",
+        "expression": "sigh"
+      },
+      {
+        "dialogue": "잠깐 쉬자, 오빠! 머리 정리 좀 하고!",
+        "expression": "sigh"
+      }
+    ],
+    "reaction.BodyFirst.Reserved.littleSister": [
+      {
+        "dialogue": "응? 오빠, 나 불렀어?",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "응, 오빠! 여기 보고 있어.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.BodyFirst.Warm.littleSister": [
+      {
+        "dialogue": "여기 있어! 무슨 재미있는 일 생겼어?",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "응, 오빠! 여기 보고 있어.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.BodyFirst.Close.littleSister": [
+      {
+        "dialogue": "오빠가 부르면 알아듣지. 무슨 일이야?",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "응, 오빠! 여기 보고 있어.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.BodyAgain.Reserved.littleSister": [
+      {
+        "dialogue": "들었어, 들었어! 무슨 말 하려고?",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "나 대답하고 있잖아! 이제 오빠 차례야.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.BodyAgain.Warm.littleSister": [
+      {
+        "dialogue": "또 톡! 나랑 장난치는 거지?",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "나 대답하고 있잖아! 이제 오빠 차례야.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.BodyAgain.Close.littleSister": [
+      {
+        "dialogue": "또 찾았네? 헤헤, 이번엔 내가 먼저 보고 있었어.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "나 대답하고 있잖아! 이제 오빠 차례야.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.BodyCombo.Reserved.littleSister": [
+      {
+        "dialogue": "오빠, 너무 빨라! 한 번씩 불러 줘!",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "우와, 빠르다! 잠깐만, 한 번씩!",
+        "expression": "normal"
+      }
+    ],
+    "reaction.BodyCombo.Warm.littleSister": [
+      {
+        "dialogue": "으앗, 연속 공격이야? 알았어, 나 여기 있잖아!",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "우와, 빠르다! 잠깐만, 한 번씩!",
+        "expression": "normal"
+      }
+    ],
+    "reaction.BodyCombo.Close.littleSister": [
+      {
+        "dialogue": "아하하, 반응 보는 재미로 그러지? 이번 판은 오빠 승리!",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "우와, 빠르다! 잠깐만, 한 번씩!",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterPat.Reserved.littleSister": [
+      {
+        "dialogue": "아까는 깜짝 놀랐어. 다음엔 이름부터 불러 줘, 오빠.",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "머리 만져 준 거 기억나. 다음에도 먼저 불러 줘!",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterPat.Warm.littleSister": [
+      {
+        "dialogue": "아까 쓰다듬어 준 거, 은근히 기분 좋더라. 헤헤.",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "머리 만져 준 거 기억나. 다음에도 먼저 불러 줘!",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterPat.Close.littleSister": [
+      {
+        "dialogue": "아까 덕분에 기분 좋아졌어. 오빠도 잠깐 쉬고 싶으면 말해!",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "머리 만져 준 거 기억나. 다음에도 먼저 불러 줘!",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterPlay.Reserved.littleSister": [
+      {
+        "dialogue": "아까 부르던 건 무슨 일이었어? 생각나면 말해 줘.",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "아까 나 부르던 거 생각났어. 얘기할 거 있으면 말해, 오빠.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterPlay.Warm.littleSister": [
+      {
+        "dialogue": "아까 잠깐 장난친 거 재밌었어! 지금은 오빠 할 일 해도 돼.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "아까 나 부르던 거 생각났어. 얘기할 거 있으면 말해, 오빠.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterPlay.Close.littleSister": [
+      {
+        "dialogue": "오빠 아까 웃었지? 나도 같이 웃었어. 이런 쉬는 시간 좋다.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "아까 나 부르던 거 생각났어. 얘기할 거 있으면 말해, 오빠.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.HeadFirst.Reserved.roliBaba": [
+      {
+        "dialogue": "허어, 예고도 없이 머리에 손을 얹느냐? 먼저 한마디 하거라.",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "머리에 손을 얹는 게냐? 어허, 천천히 하거라.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.HeadFirst.Warm.roliBaba": [
+      {
+        "dialogue": "손길이 제법 얌전해졌구나. 잠시라면 허락하마.",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "머리에 손을 얹는 게냐? 어허, 천천히 하거라.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.HeadFirst.Close.roliBaba": [
+      {
+        "dialogue": "네 손길이로구나. 이제는 굳이 돌아보지 않아도 알겠느니라.",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "머리에 손을 얹는 게냐? 어허, 천천히 하거라.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.HeadAgain.Reserved.roliBaba": [
+      {
+        "dialogue": "또냐? 허락을 받았다고 서두를 것은 없느니라.",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "또 쓰다듬는구나. 참으로 손이 바쁜 녀석이로다.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.HeadAgain.Warm.roliBaba": [
+      {
+        "dialogue": "아직 손을 거두지 않았구나. 흠… 나쁘지는 않다.",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "또 쓰다듬는구나. 참으로 손이 바쁜 녀석이로다.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.HeadAgain.Close.roliBaba": [
+      {
+        "dialogue": "그리도 머리를 쓰다듬고 싶으냐? 오늘은 조금 더 어울려 주마.",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "또 쓰다듬는구나. 참으로 손이 바쁜 녀석이로다.",
+        "expression": "shy"
+      }
+    ],
+    "reaction.HeadBoundary.Reserved.roliBaba": [
+      {
+        "dialogue": "이놈, 잠시 멈추거라. 작은 몸이라 하여 장난감은 아니니라.",
+        "expression": "sigh"
+      },
+      {
+        "dialogue": "잠시 멈추거라. 쉬어 가는 것도 예의니라.",
+        "expression": "sigh"
+      }
+    ],
+    "reaction.HeadBoundary.Warm.roliBaba": [
+      {
+        "dialogue": "무엇이든 지나치면 좋지 않다. 이제 손을 쉬게 하거라.",
+        "expression": "sigh"
+      },
+      {
+        "dialogue": "잠시 멈추거라. 쉬어 가는 것도 예의니라.",
+        "expression": "sigh"
+      }
+    ],
+    "reaction.HeadBoundary.Close.roliBaba": [
+      {
+        "dialogue": "허허, 정은 알겠다만 간지럽구나. 이제 곁에서 이야기나 하자.",
+        "expression": "sigh"
+      },
+      {
+        "dialogue": "잠시 멈추거라. 쉬어 가는 것도 예의니라.",
+        "expression": "sigh"
+      }
+    ],
+    "reaction.BodyFirst.Reserved.roliBaba": [
+      {
+        "dialogue": "왜 그러느냐? 할 말이 있으면 입을 열거라.",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "그래, 듣고 있느니라. 용건을 말해 보거라.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.BodyFirst.Warm.roliBaba": [
+      {
+        "dialogue": "듣고 있느니라. 무슨 용건이냐?",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "그래, 듣고 있느니라. 용건을 말해 보거라.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.BodyFirst.Close.roliBaba": [
+      {
+        "dialogue": "네 기척은 이미 알았느니라. 그래, 무슨 일이더냐?",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "그래, 듣고 있느니라. 용건을 말해 보거라.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.BodyAgain.Reserved.roliBaba": [
+      {
+        "dialogue": "한 번이면 족하다. 귀까지 어린 것은 아니니라.",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "내 대답을 듣고 다시 부르거라. 순서가 있지 않으냐.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.BodyAgain.Warm.roliBaba": [
+      {
+        "dialogue": "또 톡 건드리는구나. 심심한 게로군?",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "내 대답을 듣고 다시 부르거라. 순서가 있지 않으냐.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.BodyAgain.Close.roliBaba": [
+      {
+        "dialogue": "내가 모른 척할 줄 알았느냐? 네 장난도 제법 익숙해졌지.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "내 대답을 듣고 다시 부르거라. 순서가 있지 않으냐.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.BodyCombo.Reserved.roliBaba": [
+      {
+        "dialogue": "어허, 천천히 하거라! 급할수록 차례가 있는 법이다.",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "어허, 하나씩! 내가 여러 명인 줄 아느냐?",
+        "expression": "normal"
+      }
+    ],
+    "reaction.BodyCombo.Warm.roliBaba": [
+      {
+        "dialogue": "허허, 손가락이 분주하구나. 내 반응이 그리 재미있더냐?",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "어허, 하나씩! 내가 여러 명인 줄 아느냐?",
+        "expression": "normal"
+      }
+    ],
+    "reaction.BodyCombo.Close.roliBaba": [
+      {
+        "dialogue": "장난꾸러기 같으니. 좋다, 이번에는 네가 나를 웃겼구나.",
+        "expression": "surprised"
+      },
+      {
+        "dialogue": "어허, 하나씩! 내가 여러 명인 줄 아느냐?",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterPat.Reserved.roliBaba": [
+      {
+        "dialogue": "아까처럼 불쑥 손을 올리지는 말거라. 나도 놀랄 때는 있느니라.",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "아까의 손길은 기억하느니라. 다음에도 서두르지는 말거라.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterPat.Warm.roliBaba": [
+      {
+        "dialogue": "아까의 손길은 제법 편안했느니라. 칭찬은 한 번만 해 주마.",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "아까의 손길은 기억하느니라. 다음에도 서두르지는 말거라.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterPat.Close.roliBaba": [
+      {
+        "dialogue": "아까는 잠깐 눈을 감고 싶더구나. 네 곁이 그만큼 편해진 게지.",
+        "expression": "shy"
+      },
+      {
+        "dialogue": "아까의 손길은 기억하느니라. 다음에도 서두르지는 말거라.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterPlay.Reserved.roliBaba": [
+      {
+        "dialogue": "아까 부르던 용건은 생각났느냐? 서두를 필요는 없느니라.",
+        "expression": "normal"
+      },
+      {
+        "dialogue": "아까 장난은 잘 보았다. 이제 네 이야기를 들어 보자꾸나.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterPlay.Warm.roliBaba": [
+      {
+        "dialogue": "작은 장난도 머리를 쉬게 하는구나. 자, 다음 일은 천천히 하거라.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "아까 장난은 잘 보았다. 이제 네 이야기를 들어 보자꾸나.",
+        "expression": "normal"
+      }
+    ],
+    "reaction.AfterPlay.Close.roliBaba": [
+      {
+        "dialogue": "아까 네 웃음이 제법 보기 좋더구나. 그런 여유를 잊지 말거라.",
+        "expression": "happy"
+      },
+      {
+        "dialogue": "아까 장난은 잘 보았다. 이제 네 이야기를 들어 보자꾸나.",
+        "expression": "normal"
+      }
+    ],
     "OnBoot": [
       {
         "dialogue": "좋은 하루에요! 오늘도 잘 부탁드려요.",
@@ -1917,6 +3357,516 @@
     }
   },
   "messages": {
+    "history.DeleteHistory.Confirm": {
+      "tsundere": "전체 대화 기록을 삭제할까요? 삭제한 기록은 되돌릴 수 없어요. 성격 설정과 일정은 유지됩니다.",
+      "neutral": "전체 대화 기록을 삭제하시겠습니까? 삭제한 기록은 되돌릴 수 없습니다. 성격 설정과 일정은 유지됩니다.",
+      "littleSister": "오빠, 전체 대화 기록을 삭제할까? 삭제한 기록은 되돌릴 수 없어. 성격 설정과 일정은 그대로 남아 있어.",
+      "roliBaba": "전체 대화 기록을 삭제하겠느냐? 삭제한 기록은 되돌릴 수 없느니라. 성격 설정과 일정은 그대로 남는다.",
+      "parameters": []
+    },
+    "choice.recall.intro": {
+      "tsundere": "못 보셨어요? …한 번 더 여쭤볼게요.",
+      "neutral": "주인님, 최근에 나눈 질문을 다시 보여 드리겠습니다.",
+      "littleSister": "응, 오빠! 아까 하던 얘기 다시 꺼내 볼게!",
+      "roliBaba": "허허, 다시 듣고 싶으냐? 한 번 더 물어보마.",
+      "parameters": []
+    },
+    "choice.recall.empty": {
+      "tsundere": "지금 다시 꺼낼 수다 질문은 없어요. ‘이야기하자’라고 하시면… 새로 여쭤볼게요.",
+      "neutral": "주인님, 최근 10분 안에 다시 열 수 있는 수다 질문이 없습니다. ‘이야기하자’로 새 대화를 시작하실 수 있습니다.",
+      "littleSister": "오빠, 지금 다시 보여 줄 수다 질문은 없어. ‘이야기하자’ 해 줘! 새 얘기 하자!",
+      "roliBaba": "다시 꺼낼 수다 질문이 없구나. ‘이야기하자’ 하면 새 이야기를 나눌 수 있느니라.",
+      "parameters": []
+    },
+    "choice.customTimer.prompt": {
+      "tsundere": "이 시간으로 맞춰 드리면 되죠? 준비되셨으면 시작을 골라 주세요.",
+      "neutral": "주인님, 요청하신 시간입니다. 시작할까요?",
+      "littleSister": "오빠, 이 시간 맞지? 준비되면 시작하자!",
+      "roliBaba": "이만큼 시간을 잡으면 되겠느냐? 준비되거든 시작하자꾸나.",
+      "parameters": []
+    },
+    "choice.customTimer.left": {
+      "tsundere": "시작", "neutral": "시작", "littleSister": "시작", "roliBaba": "시작", "parameters": []
+    },
+    "choice.customTimer.right": {
+      "tsundere": "취소", "neutral": "취소", "littleSister": "취소", "roliBaba": "취소", "parameters": []
+    },
+    "choice.customTimer.0": {
+      "tsundere": "시작했어요. 끝나면 알려 드릴 테니까 시계만 보지 마세요.",
+      "neutral": "시작했습니다, 주인님. 시간이 되면 알려 드리겠습니다.",
+      "littleSister": "시작! 오빠, 시간은 내가 보고 있을게!",
+      "roliBaba": "시작했느니라. 시간은 내가 지켜볼 테니 마음 놓거라.",
+      "parameters": []
+    },
+    "choice.customTimer.1": {
+      "tsundere": "취소했어요. …준비되면 다시 말씀하세요.",
+      "neutral": "취소했습니다. 필요하실 때 다시 말씀해 주세요, 주인님.",
+      "littleSister": "알았어, 오빠! 나중에 하고 싶으면 불러 줘.",
+      "roliBaba": "거두었느니라. 마음이 내킬 때 다시 부르거라.",
+      "parameters": []
+    },
+    "choice.customTimer.invalid": {
+      "tsundere": "시간은 1~1440분 사이의 정수로 말씀해 주세요. 예를 들면 ‘집중 40분’처럼요.",
+      "neutral": "주인님, 1~1440분 사이의 정수로 지정해 주세요. ‘집중 40분’처럼 입력하시면 됩니다.",
+      "littleSister": "오빠, 1~1440분 사이로 부탁해! ‘휴식 10분’처럼 소수점 없이 적어 줘.",
+      "roliBaba": "1~1440분 사이의 정수로 말해 보거라. ‘휴식 10분’처럼 하면 되느니라.",
+      "parameters": []
+    },
+    "choice.timerRunning.prompt": {
+      "tsundere": "시간을 재고 있어요. 잠깐 멈출까요, 이번 타이머를 끝낼까요?",
+      "neutral": "진행 중인 타이머를 일시정지하거나 종료하시겠습니까?",
+      "littleSister": "오빠, 시간 재는 중이야! 잠깐 멈출까, 끝낼까?",
+      "roliBaba": "시간이 흐르고 있구나. 잠시 멈추겠느냐, 끝내겠느냐?",
+      "parameters": []
+    },
+    "choice.timerRunning.left": {
+      "tsundere": "일시정지",
+      "neutral": "일시정지",
+      "littleSister": "일시정지",
+      "roliBaba": "일시정지",
+      "parameters": []
+    },
+    "choice.timerRunning.right": {
+      "tsundere": "타이머 종료",
+      "neutral": "타이머 종료",
+      "littleSister": "타이머 종료",
+      "roliBaba": "타이머 종료",
+      "parameters": []
+    },
+    "choice.timerRunning.0": {
+      "tsundere": "잠깐 멈췄어요. 남은 시간은 그대로 두었으니 준비되면 다시 시작해요.",
+      "neutral": "일시정지했습니다. 남은 시간은 유지됩니다, 주인님.",
+      "littleSister": "멈췄어, 오빠! 남은 시간은 그대로니까 준비되면 이어 하자.",
+      "roliBaba": "잠시 멈추었느니라. 남은 시간은 잘 두었으니 걱정 말거라.",
+      "parameters": []
+    },
+    "choice.timerRunning.1": {
+      "tsundere": "타이머를 종료했어요. 오늘 계획은 상황에 맞춰 바꿔도 괜찮죠.",
+      "neutral": "타이머를 종료했습니다. 필요하실 때 새로 시작하실 수 있습니다.",
+      "littleSister": "타이머 끝냈어! 오빠, 필요하면 나중에 다시 시작하자.",
+      "roliBaba": "타이머를 끝내었느니라. 다시 필요하면 불러 주거라.",
+      "parameters": []
+    },
+    "choice.timerPaused.prompt": {
+      "tsundere": "잠깐 멈춰 둔 타이머가 있어요. 이어 할까요, 종료할까요?",
+      "neutral": "일시정지된 타이머가 있습니다. 재개 또는 종료를 선택해 주십시오.",
+      "littleSister": "오빠, 멈춰 둔 거 이어 할까? 아니면 오늘은 끝낼까?",
+      "roliBaba": "멈춰 둔 시간이 있구나. 이어 하겠느냐, 마치겠느냐?",
+      "parameters": []
+    },
+    "choice.timerPaused.left": {
+      "tsundere": "재개",
+      "neutral": "재개",
+      "littleSister": "재개",
+      "roliBaba": "재개",
+      "parameters": []
+    },
+    "choice.timerPaused.right": {
+      "tsundere": "타이머 종료",
+      "neutral": "타이머 종료",
+      "littleSister": "타이머 종료",
+      "roliBaba": "타이머 종료",
+      "parameters": []
+    },
+    "choice.timerPaused.0": {
+      "tsundere": "남은 시간부터 다시 시작했어요. 천천히 이어 가요.",
+      "neutral": "남은 시간부터 타이머를 재개했습니다.",
+      "littleSister": "다시 시작했어, 오빠! 남은 만큼만 이어 가자.",
+      "roliBaba": "남은 시간부터 다시 흐르게 했느니라. 이어 해 보거라.",
+      "parameters": []
+    },
+    "choice.timerPaused.1": {
+      "tsundere": "멈춰 둔 타이머를 종료했어요. 나중에 새로 시작하면 돼요.",
+      "neutral": "일시정지된 타이머를 종료했습니다.",
+      "littleSister": "멈춰 둔 타이머 끝냈어! 필요하면 다시 불러 줘, 오빠.",
+      "roliBaba": "멈춰 둔 타이머를 마쳤느니라. 다음에 새로 시작하자꾸나.",
+      "parameters": []
+    },
+    "choice.timerChanged": {
+      "tsundere": "그사이 타이머 상태가 바뀌었어요. 지금 선택은 실행하지 않았으니 ‘타이머 도와줘’로 다시 확인해 주세요.",
+      "neutral": "질문 이후 타이머 상태가 변경되어 선택을 실행하지 않았습니다. ‘타이머 도와줘’로 다시 확인해 주십시오.",
+      "littleSister": "오빠, 그사이 타이머가 달라졌어! 잘못 바꾸면 안 되니까 ‘타이머 도와줘’로 다시 확인하자.",
+      "roliBaba": "그사이 타이머의 상태가 달라졌구나. 함부로 바꾸지 않았으니 ‘타이머 도와줘’로 다시 살펴보거라.",
+      "parameters": []
+    },
+    "choice.focusPlan.prompt": {
+      "tsundere": "집중할 시간을 정해 볼까요? 무리할 필요는 없고요.",
+      "neutral": "집중 시간을 선택해 주십시오, 주인님.",
+      "littleSister": "오빠, 얼마 동안 집중할까? 내가 시간 챙겨 줄게!",
+      "roliBaba": "집중할 시간을 정해 보자꾸나. 어느 쪽이 좋으냐?",
+      "parameters": []
+    },
+    "choice.focusPlan.left": {
+      "tsundere": "25분 집중 시작",
+      "neutral": "25분 집중 시작",
+      "littleSister": "25분 집중 시작",
+      "roliBaba": "25분 집중 시작",
+      "parameters": []
+    },
+    "choice.focusPlan.right": {
+      "tsundere": "50분 집중 시작",
+      "neutral": "50분 집중 시작",
+      "littleSister": "50분 집중 시작",
+      "roliBaba": "50분 집중 시작",
+      "parameters": []
+    },
+    "choice.focusPlan.0": {
+      "tsundere": "25분 집중 시작했어요. 하나씩 해 보세요.",
+      "neutral": "25분 집중 타이머를 시작했습니다. 차분히 진행하십시오.",
+      "littleSister": "25분 시작! 오빠, 하나씩 해 보자!",
+      "roliBaba": "25분을 시작했느니라. 서두르지 말고 해 보거라.",
+      "parameters": []
+    },
+    "choice.focusPlan.1": {
+      "tsundere": "50분 집중 시작했어요. 끝나면 쉬는 것도 잊지 마세요.",
+      "neutral": "50분 집중 타이머를 시작했습니다. 마친 뒤에는 휴식도 챙기십시오.",
+      "littleSister": "50분 시작! 오빠, 끝나면 기지개도 켜자!",
+      "roliBaba": "50분을 시작했느니라. 끝난 뒤 쉴 여유도 남겨 두거라.",
+      "parameters": []
+    },
+    "choice.weatherMenu.prompt": {
+      "tsundere": "지금 날씨가 궁금하세요, 내일 날씨가 궁금하세요?",
+      "neutral": "현재 날씨와 내일 예보 중 무엇을 확인할까요, 주인님?",
+      "littleSister": "오빠, 지금 날씨 볼까? 내일 날씨 볼까?",
+      "roliBaba": "지금 하늘이 궁금하냐, 내일 예보가 궁금하냐?",
+      "parameters": []
+    },
+    "choice.weatherMenu.left": {
+      "tsundere": "현재 날씨",
+      "neutral": "현재 날씨",
+      "littleSister": "현재 날씨",
+      "roliBaba": "현재 날씨",
+      "parameters": []
+    },
+    "choice.weatherMenu.right": {
+      "tsundere": "내일 날씨",
+      "neutral": "내일 날씨",
+      "littleSister": "내일 날씨",
+      "roliBaba": "내일 날씨",
+      "parameters": []
+    },
+    "choice.weatherMenu.0": {
+      "tsundere": "현재 날씨를 확인해 볼게요.",
+      "neutral": "현재 날씨를 조회하겠습니다.",
+      "littleSister": "지금 날씨 알아볼게, 오빠!",
+      "roliBaba": "현재 날씨를 살펴보마.",
+      "parameters": []
+    },
+    "choice.weatherMenu.1": {
+      "tsundere": "내일 예보를 확인해 볼게요.",
+      "neutral": "내일 예보를 조회하겠습니다.",
+      "littleSister": "내일 날씨 알아볼게, 오빠!",
+      "roliBaba": "내일 예보를 살펴보마.",
+      "parameters": []
+    },
+    "choice.plannerMenu.prompt": {
+      "tsundere": "등록한 일정을 볼까요, 새로 등록하는 방법을 볼까요?",
+      "neutral": "일정 목록과 등록 안내 중 무엇을 보여 드릴까요?",
+      "littleSister": "오빠, 적어 둔 일 볼래? 새로 적는 방법 볼래?",
+      "roliBaba": "적어 둔 일을 보겠느냐, 새로 적는 법을 보겠느냐?",
+      "parameters": []
+    },
+    "choice.plannerMenu.left": {
+      "tsundere": "일정 목록",
+      "neutral": "일정 목록",
+      "littleSister": "일정 목록",
+      "roliBaba": "일정 목록",
+      "parameters": []
+    },
+    "choice.plannerMenu.right": {
+      "tsundere": "등록 방법",
+      "neutral": "등록 방법",
+      "littleSister": "등록 방법",
+      "roliBaba": "등록 방법",
+      "parameters": []
+    },
+    "choice.plannerMenu.0": {
+      "tsundere": "일정 목록을 보여 드릴게요.",
+      "neutral": "등록된 일정을 보여 드리겠습니다.",
+      "littleSister": "오빠 일정 같이 보자!",
+      "roliBaba": "적어 둔 일을 살펴보자꾸나.",
+      "parameters": []
+    },
+    "choice.plannerMenu.1": {
+      "tsundere": "등록 방법을 보여 드릴게요.",
+      "neutral": "등록 명령을 안내하겠습니다.",
+      "littleSister": "이렇게 적으면 돼, 오빠!",
+      "roliBaba": "새로 적는 방법을 알려 주마.",
+      "parameters": []
+    },
+    "choice.restPlan.prompt": {
+      "tsundere": "시간을 정해 쉬실래요, 아니면 그냥 잠깐 함께 있을까요?",
+      "neutral": "5분 휴식 타이머를 시작할까요, 아니면 시간 없이 쉬시겠습니까?",
+      "littleSister": "오빠, 5분 쉬는 시간 잴까? 그냥 같이 있어도 좋아!",
+      "roliBaba": "5분쯤 시간을 정해 쉬겠느냐, 아니면 시계 없이 쉬겠느냐?",
+      "parameters": []
+    },
+    "choice.restPlan.left": {
+      "tsundere": "5분 휴식 시작",
+      "neutral": "5분 휴식 시작",
+      "littleSister": "5분 휴식 시작",
+      "roliBaba": "5분 휴식 시작",
+      "parameters": []
+    },
+    "choice.restPlan.right": {
+      "tsundere": "타이머 없이 쉬기",
+      "neutral": "타이머 없이 쉬기",
+      "littleSister": "타이머 없이 쉬기",
+      "roliBaba": "타이머 없이 쉬기",
+      "parameters": []
+    },
+    "choice.restPlan.0": {
+      "tsundere": "5분 휴식 시작했어요. 잠깐은 할 일에서 눈을 떼셔도 돼요.",
+      "neutral": "5분 휴식 타이머를 시작했습니다, 주인님. 편히 쉬십시오.",
+      "littleSister": "5분 쉬기 시작! 오빠, 어깨에 힘도 좀 풀자!",
+      "roliBaba": "5분 휴식을 시작했느니라. 잠시 숨을 돌리거라.",
+      "parameters": []
+    },
+    "choice.restPlan.1": {
+      "tsundere": "좋아요. 시간을 재지 않고 쉬는 것도 괜찮죠. …잠깐 함께 있어요.",
+      "neutral": "알겠습니다. 타이머 없이 편하게 쉬시지요.",
+      "littleSister": "그럼 시계는 신경 쓰지 말고 같이 있자, 오빠!",
+      "roliBaba": "허허, 시계 없는 쉼도 좋지. 편히 있어라.",
+      "parameters": []
+    },
+    "choice.carePlan.prompt": {
+      "tsundere": "지금은 잠깐 쉬는 게 좋으세요, 아니면 이야기를 들어 드릴까요?",
+      "neutral": "잠깐 휴식을 도와드릴까요, 아니면 말씀을 듣는 편이 좋겠습니까?",
+      "littleSister": "오빠, 잠깐 쉬자고 할까? 아니면 내가 얘기 들어 줄까?",
+      "roliBaba": "잠시 쉬겠느냐, 아니면 마음에 걸린 이야기를 풀어놓겠느냐?",
+      "parameters": []
+    },
+    "choice.carePlan.left": {
+      "tsundere": "5분 휴식 시작",
+      "neutral": "5분 휴식 시작",
+      "littleSister": "5분 휴식 시작",
+      "roliBaba": "5분 휴식 시작",
+      "parameters": []
+    },
+    "choice.carePlan.right": {
+      "tsundere": "이야기 들어줘",
+      "neutral": "이야기 들어줘",
+      "littleSister": "이야기 들어줘",
+      "roliBaba": "이야기 들어줘",
+      "parameters": []
+    },
+    "choice.carePlan.0": {
+      "tsundere": "5분 휴식 시작했어요. 잘 쉬어야 한다고까지 애쓰지는 마세요.",
+      "neutral": "5분 휴식 타이머를 시작했습니다. 지금은 잠시 편히 계십시오.",
+      "littleSister": "5분 휴식 시작했어. 오빠, 지금은 잘하려고 애쓰지 않아도 돼.",
+      "roliBaba": "5분 휴식을 시작했느니라. 잠깐 내려놓는 것도 나쁘지 않지.",
+      "parameters": []
+    },
+    "choice.carePlan.1": {
+      "tsundere": "네. 급하게 정리해서 말하지 않아도 돼요. 하고 싶은 말부터 적어 주세요.",
+      "neutral": "듣겠습니다, 주인님. 말씀하고 싶은 부분부터 천천히 적어 주십시오.",
+      "littleSister": "응, 오빠. 무슨 일이 있었어? 편한 만큼만 얘기해 줘.",
+      "roliBaba": "그러마. 이야기가 앞뒤에 꼭 맞을 필요는 없느니라. 편한 만큼 들려주거라.",
+      "parameters": []
+    },
+    "choice.chatPlan.prompt": {
+      "tsundere": "그럼 어떤 이야기가 좋으세요? 취향 이야기나, 한가할 때 하고 싶은 일 같은 거요.",
+      "neutral": "취향에 대해 이야기할까요, 아니면 소일거리를 주제로 삼을까요?",
+      "littleSister": "오빠, 좋아하는 거 얘기할까? 아니면 쉬면서 뭘 할지 얘기할까?",
+      "roliBaba": "좋아하는 것부터 말하겠느냐, 한가한 때의 소일거리부터 말하겠느냐?",
+      "parameters": []
+    },
+    "choice.chatPlan.left": {
+      "tsundere": "취향 이야기",
+      "neutral": "취향 이야기",
+      "littleSister": "취향 이야기",
+      "roliBaba": "취향 이야기",
+      "parameters": []
+    },
+    "choice.chatPlan.right": {
+      "tsundere": "소일거리 이야기",
+      "neutral": "소일거리 이야기",
+      "littleSister": "소일거리 이야기",
+      "roliBaba": "소일거리 이야기",
+      "parameters": []
+    },
+    "choice.chatPlan.0": {
+      "tsundere": "좋아요. 그럼 제가 먼저 말해 볼게요.",
+      "neutral": "좋습니다. 제 취향부터 말씀드리겠습니다.",
+      "littleSister": "좋아! 내가 먼저 말할게, 오빠!",
+      "roliBaba": "허허, 내 취향부터 들려주마.",
+      "parameters": []
+    },
+    "choice.chatPlan.1": {
+      "tsundere": "소소한 이야기부터 해 봐요.",
+      "neutral": "그럼 쉬는 시간의 작은 즐거움을 이야기해 보겠습니다.",
+      "littleSister": "좋아! 오빠랑 뭘 하면 재미있을까?",
+      "roliBaba": "한가한 시간을 즐기는 방법도 가지가지지.",
+      "parameters": []
+    },
+    "choice.timerBusy": {
+      "tsundere": "이미 진행 중인 타이머나 완료 안내가 있어요. 먼저 그쪽을 확인해 주세요. 기존 시간은 바꾸지 않았어요.",
+      "neutral": "기존 타이머 또는 완료 안내가 있어 새 휴식을 시작하지 않았습니다. 먼저 확인해 주십시오.",
+      "littleSister": "오빠, 이미 쓰던 타이머가 있어! 그건 그대로 뒀으니까 먼저 확인해 줘.",
+      "roliBaba": "이미 쓰던 타이머나 끝난 알림이 있구나. 그것은 그대로 두었으니 먼저 살펴보거라.",
+      "parameters": []
+    },
+    "choice.taste.prompt": {
+      "tsundere": "저는 조용히 같이 있는 시간이 좋더라고요. 꼭 말을 많이 해야 하는 건 아니잖아요. …어떻게 생각하세요?",
+      "neutral": "차를 곁들인 차분한 휴식이 제 취향입니다. 주인님께서는 차와 커피 중 어느 쪽을 좋아하십니까?",
+      "littleSister": "오빠랑 쉬는 시간이 제일 좋아! 얘기하면서 쉴까, 작은 놀이를 할까?",
+      "roliBaba": "나는 서두르지 않고 풍경을 바라보는 시간이 좋더구나. 너는 바깥 풍경과 옛이야기 중 어느 쪽이 좋으냐?",
+      "parameters": []
+    },
+    "choice.taste.left": {
+      "tsundere": "조용히 같이 있자",
+      "neutral": "차가 좋아",
+      "littleSister": "수다 떨자",
+      "roliBaba": "풍경이 좋아",
+      "parameters": []
+    },
+    "choice.taste.right": {
+      "tsundere": "얘기하는 것도 좋아",
+      "neutral": "커피가 좋아",
+      "littleSister": "작은 놀이가 좋아",
+      "roliBaba": "옛이야기가 좋아",
+      "parameters": []
+    },
+    "choice.taste.0": {
+      "tsundere": "그럼 잠깐 이렇게 있어요. …말이 없어도 불편하지 않은 건, 좋은 일이네요.",
+      "neutral": "저와 취향이 같으시군요. 잔에서 올라오는 향을 천천히 즐기는 시간을 상상해 봅니다.",
+      "littleSister": "좋아! 사소한 얘기도 다 환영이야. 오빠가 오늘 웃었던 일부터 듣고 싶어!",
+      "roliBaba": "풍경은 가만히 있어도 조금씩 달라지지. 느리게 보아야 눈에 들어오는 것도 있느니라.",
+      "parameters": []
+    },
+    "choice.taste.1": {
+      "tsundere": "그것도 좋죠. 저는 말이 없을 때가 편하다는 거지, 이야기가 싫다는 건 아니에요. 특히… 지금은요.",
+      "neutral": "커피를 좋아하시는군요. 서로 취향이 달라도 함께 쉬는 시간은 즐거울 것 같습니다.",
+      "littleSister": "그럼 우리 나중에 끝말잇기 같은 거 해 보자! 오빠랑 하면 별거 아닌 것도 재미있을 것 같아.",
+      "roliBaba": "허허, 이야기를 고르는구나. 옛날이야기는 끝을 알아도 다시 듣는 맛이 있지.",
+      "parameters": []
+    },
+    "choice.pastime.prompt": {
+      "tsundere": "잘한 일이 있으면 요란하게 말하기보단, 짧게 알아봐 주는 쪽이 좋아요. …칭찬받는 건 어떠세요?",
+      "neutral": "쉬는 시간에는 주변을 조금 정돈하는 것도 좋아합니다. 정돈된 책상과 손때 묻은 책상, 주인님은 어느 쪽이 편하십니까?",
+      "littleSister": "오빠랑 놀 때는 작은 승부도 재미있을 것 같아! 같은 편 할래, 서로 겨뤄 볼래?",
+      "roliBaba": "나는 때로 답 없는 상상을 즐기느니라. 구름에 이름을 붙이는 것과 옛 물건에 사연을 상상하는 것, 어느 쪽이 끌리느냐?",
+      "parameters": []
+    },
+    "choice.pastime.left": {
+      "tsundere": "작은 칭찬이 좋아",
+      "neutral": "정돈된 책상",
+      "littleSister": "같은 편 하자",
+      "roliBaba": "구름에 이름 짓기",
+      "parameters": []
+    },
+    "choice.pastime.right": {
+      "tsundere": "확실히 칭찬해 줘",
+      "neutral": "익숙한 책상",
+      "littleSister": "서로 겨뤄 보자",
+      "roliBaba": "옛 물건의 사연",
+      "parameters": []
+    },
+    "choice.pastime.0": {
+      "tsundere": "저도 그래요. 누가 조용히 알아봐 줬다는 게… 오래 남더라고요.",
+      "neutral": "저와 비슷하시군요. 필요한 것이 제자리에 있으면 마음에도 여유가 생기는 듯합니다.",
+      "littleSister": "좋아, 오빠랑 한 팀! 내가 신나서 앞서가면 오빠가 방향 잡아 줘. 같이 하는 게 중요하니까!",
+      "roliBaba": "허허, 좋다. 실제로 구름을 보고 있지는 않지만, 상상 속 둥근 구름이라면 낮잠 고양이라 부르고 싶구나.",
+      "parameters": []
+    },
+    "choice.pastime.1": {
+      "tsundere": "그럼 잘하셨을 때는 분명하게 말씀드릴게요. …빈말은 안 할 거예요. 그래서 더 믿어도 되고요.",
+      "neutral": "익숙함이 주는 편안함도 있겠지요. 제 취향을 이유로 주인님의 자리를 마음대로 바꾸지는 않겠습니다.",
+      "littleSister": "헤헤, 오빠라도 봐주지는 않을 거야! 그래도 누가 이기든 재미있게 노는 걸로 약속!",
+      "roliBaba": "오래된 찻잔 하나에도 이야기를 붙일 수 있지. 어떤 사람이 무슨 생각으로 들었을지 상상하는 게 재미있더구나.",
+      "parameters": []
+    },
+    "choice.rest.prompt": {
+      "tsundere": "계속 바쁘신 것 같은데… 잠깐 같이 쉬실래요?",
+      "neutral": "주인님, 잠시 쉬어 가시겠습니까?",
+      "littleSister": "오빠, 잠깐 나랑 쉴래?",
+      "roliBaba": "잠깐 숨을 돌리겠느냐? 쉬어 가는 것도 좋지.",
+      "parameters": []
+    },
+    "choice.rest.0": {
+      "tsundere": "좋아요. …저도 잠깐 같이 있고 싶었거든요.",
+      "neutral": "좋습니다, 주인님. 잠시 어깨에 힘을 풀고 편히 계십시오.",
+      "littleSister": "좋아! 오빠랑 같이 쉬는 시간이다. 헤헤.",
+      "roliBaba": "허허, 잘 생각했느니라. 잠시 마음을 내려놓자꾸나.",
+      "parameters": []
+    },
+    "choice.rest.1": {
+      "tsundere": "알겠어요. 대신 무리하지는 마세요. …걱정돼서 하는 말이에요.",
+      "neutral": "알겠습니다, 주인님. 하시던 일이 잘 마무리되기를 바랍니다.",
+      "littleSister": "알았어, 오빠! 끝나면 기지개 한 번 켜는 거야!",
+      "roliBaba": "그렇다면 조금 더 힘내 보거라. 쉬는 것도 잊지 말고.",
+      "parameters": []
+    },
+    "choice.mood.prompt": {
+      "tsundere": "오늘은 좀 어떠세요? …그냥 궁금해서요.",
+      "neutral": "주인님, 오늘 기분은 어떠십니까?",
+      "littleSister": "오빠, 오늘 기분은 어때?",
+      "roliBaba": "오늘 네 마음은 어떠하냐? 잠깐 들려주겠느냐?",
+      "parameters": []
+    },
+    "choice.mood.0": {
+      "tsundere": "괜찮다니 다행이네요. 그럼 저도 마음 놓을게요.",
+      "neutral": "다행입니다, 주인님. 편안한 시간이 이어지면 좋겠습니다.",
+      "littleSister": "다행이다! 오빠가 괜찮다니까 나도 기분 좋아.",
+      "roliBaba": "그렇다니 반갑구나. 평온한 날도 소중히 여겨 두거라.",
+      "parameters": []
+    },
+    "choice.mood.1": {
+      "tsundere": "오늘은 애쓰지 않아도 돼요. …이야기하고 싶으면 들어 드릴게요.",
+      "neutral": "그렇군요. 대답을 서두르지 않으셔도 됩니다. 잠시 편히 계십시오.",
+      "littleSister": "오빠, 그럼 잠깐 쉬자. 억지로 웃지 않아도 돼.",
+      "roliBaba": "지친 날도 있는 법이지. 지금은 잠시 힘을 풀어도 좋으니라.",
+      "parameters": []
+    },
+    "choice.chat.prompt": {
+      "tsundere": "급한 일 없으시면… 잠깐 이야기하실래요?",
+      "neutral": "주인님, 잠깐 담소를 나누어도 괜찮겠습니까?",
+      "littleSister": "오빠! 잠깐 나랑 얘기할래?",
+      "roliBaba": "잠시 담소나 나누겠느냐? 바쁘다면 다음에도 좋다.",
+      "parameters": []
+    },
+    "choice.chat.0": {
+      "tsundere": "저는 이렇게 별일 없이 함께 있는 시간도 괜찮더라고요. …의외예요?",
+      "neutral": "특별한 용무 없이 이야기를 나누는 시간도 좋군요. 주인님께서는 무슨 이야기를 하고 싶으십니까?",
+      "littleSister": "헤헤, 좋아! 오늘 있었던 작은 일도 좋아. 오빠 얘기 들려줘!",
+      "roliBaba": "거창한 이야기가 아니어도 좋다. 오늘 문득 떠오른 생각부터 들려주거라.",
+      "parameters": []
+    },
+    "choice.chat.1": {
+      "tsundere": "알겠어요. 나중에 여유 생기면 말씀하세요.",
+      "neutral": "알겠습니다, 주인님. 편하실 때 불러 주십시오.",
+      "littleSister": "응, 오빠! 나중에 여유 있을 때 얘기하자.",
+      "roliBaba": "허허, 바쁠 때는 할 일부터 해야지. 다음에 이야기하자꾸나.",
+      "parameters": []
+    },
+    "choice.busy": {
+      "tsundere": "지금 반응이 끝난 뒤 다시 불러 주실래요?",
+      "neutral": "현재 안내가 끝난 뒤 다시 말씀해 주십시오, 주인님.",
+      "littleSister": "오빠, 지금 말이 끝나면 다시 불러 줘!",
+      "roliBaba": "지금 이야기가 끝나거든 다시 불러 주거라.",
+      "parameters": []
+    },
+    "information.alreadyLoading": {
+      "tsundere": "이미 같은 정보를 확인하고 있어요. 조금만 기다려 주세요.",
+      "neutral": "같은 정보를 조회 중입니다. 결과가 도착할 때까지 잠시 기다려 주세요.",
+      "littleSister": "오빠, 아까 부탁한 정보 찾고 있어! 조금만 기다려 줘.",
+      "roliBaba": "이미 같은 정보를 찾는 중이니라. 잠시만 기다려 보거라.",
+      "parameters": []
+    },
+    "timer.focusFinished": {
+      "tsundere": "집중 시간 끝났어요. 무리하지 말고 잠시 쉬어요. 걱정돼서 그러는 건 아니고요!",
+      "neutral": "집중 시간이 끝났습니다. 잠시 쉬면서 눈과 어깨를 풀어 주세요.",
+      "littleSister": "오빠, 집중 시간 끝났어! 수고했어. 이제 잠깐 같이 쉬자!",
+      "roliBaba": "집중 시간이 끝났느니라. 잠시 쉬어야 다음 일도 잘되는 법이지.",
+      "parameters": []
+    },
+    "timer.breakFinished": {
+      "tsundere": "휴식 시간 끝났어요. 다시 시작할 준비 됐죠? 옆에서 지켜볼게요.",
+      "neutral": "휴식 시간이 끝났습니다. 준비되셨다면 다음 집중 시간을 시작해 주세요.",
+      "littleSister": "오빠, 휴식 끝! 다시 시작해 볼까? 내가 응원할게!",
+      "roliBaba": "쉬는 시간이 끝났구나. 준비되었다면 다시 한 가지 일에 집중해 보거라.",
+      "parameters": []
+    },
     "main.TryHandleInformationFollowUp.001": {
       "tsundere": "아직 이어서 이야기할 정보 검색 결과가 없어요. ",
       "neutral": "아직 이어서 이야기할 정보 검색 결과가 없습니다. ",
