@@ -92,6 +92,11 @@ internal static class Program
         Run("Forecast: empty and invalid required data", TestDailyForecastFailures);
         Run("Current conditions: normal values and unknown weather code", TestCurrentConditions);
         Run("Current conditions: malformed and invalid numeric data", TestCurrentConditionsFailures);
+        Run("Text tools: Unicode, whitespace and line endings", TestTextStatistics);
+        Run("Programs: aliases, validation and persistence", TestRegisteredPrograms);
+        Run("Reference images: bounded decode, unlock, recent paths and compatibility", TestReferenceImages);
+        Run("Colors: format, channels, legacy storage and rollback", TestSavedColors);
+        Run("Work notes: legacy, roundtrip, completion, rollback and invalid data", TestWorkNotes);
         Console.WriteLine($"Failures: {failures}");
         return failures == 0 ? 0 : 1;
     }
@@ -561,6 +566,114 @@ internal static class Program
             }
         }
         finally { DialogueCatalog.StyleProvider = previousStyle; DialogueCatalog.CustomTextProvider = previousCustom; }
+    }
+
+    private static void TestTextStatistics(string directory)
+    {
+        Check(TextStatistics.Count("") == new TextStatistics(0, 0, 0, 0), "Empty input");
+        Check(TextStatistics.Count("안녕 세계") == new TextStatistics(5, 4, 2, 1), "Korean spaces");
+        Check(TextStatistics.Count("a\r\nb\rc\n") == new TextStatistics(6, 3, 3, 4), "Mixed newlines");
+        Check(TextStatistics.Count("👨‍👩‍👧‍👦 e\u0301") == new TextStatistics(3, 2, 2, 1), "Grapheme clusters");
+        Check(TextStatistics.Count(" \t\n") == new TextStatistics(3, 0, 0, 2), "Whitespace");
+        Check(TextStatistics.Count(new string('가', 100000)).Characters == 100000, "Input limit");
+    }
+
+    private static void TestReferenceImages(string directory)
+    {
+        string path = Path.Combine(directory, "reference.png");
+        var pixels = new byte[3000 * 100 * 4];
+        var bitmap = BitmapSource.Create(3000, 100, 96, 96, PixelFormats.Bgra32, null, pixels, 3000 * 4);
+        var encoder = new PngBitmapEncoder(); encoder.Frames.Add(BitmapFrame.Create(bitmap));
+        using (var output = File.Create(path)) encoder.Save(output);
+        var loaded = ReferenceImageLoader.Load(path);
+        Check(loaded.IsFrozen && loaded.PixelWidth == 2048 && loaded.PixelHeight <= 69, "Bounded aspect-ratio decode");
+        using (File.Open(path, FileMode.Open, FileAccess.ReadWrite, FileShare.None)) { }
+        var recent = ReferenceImageLoader.Remember(Enumerable.Range(0, 15).Select(i => Path.Combine(directory, i + ".png")), path);
+        recent = ReferenceImageLoader.Remember(recent, path.ToUpperInvariant());
+        Check(recent.Count == 10 && recent.Count(p => p.Equals(path, StringComparison.OrdinalIgnoreCase)) == 1, "Recent cap and case insensitive deduplication");
+        string memoryPath = Path.Combine(directory, "memory.json");
+        File.WriteAllText(memoryPath, "{}");
+        Check(DialogueMemoryStore.Load(memoryPath).RecentReferenceImages.Count == 0, "Legacy compatibility");
+        AtomicFileWriter.WriteAllText(memoryPath, JsonSerializer.Serialize(new DialogueMemory { RecentReferenceImages = recent }));
+        Check(DialogueMemoryStore.Load(memoryPath).RecentReferenceImages.SequenceEqual(recent), "Recent paths persist");
+        File.WriteAllText(path, "broken");
+        bool rejected = false;
+        try { ReferenceImageLoader.Load(path); } catch (Exception ex) when (ex is NotSupportedException or FileFormatException) { rejected = true; }
+        Check(rejected, "Corrupt image rejected");
+    }
+
+    private static void TestSavedColors(string directory)
+    {
+        Check(SavedColor.FromColorRef(0x00332211) == "#112233" && SavedColor.FromColorRef(0) == "#000000", "COLORREF channel order");
+        Check(SavedColor.IsHex("#abcdef") && !SavedColor.IsHex("#12345") && !SavedColor.IsHex("#123456\n") && !SavedColor.IsHex(null), "Strict RGB format");
+        string path = Path.Combine(directory, "colors.json");
+        File.WriteAllText(path, "{}");
+        Check(DialogueMemoryStore.Load(path).SavedColors.Count == 0, "Legacy color defaults");
+        var color = new SavedColor { Name = "피부 기본", Group = "피부", Hex = "#EFA080" };
+        var memory = new DialogueMemory { SavedColors = new() { color } };
+        SavedColor.ValidateAll(memory.SavedColors);
+        AtomicFileWriter.WriteAllText(path, JsonSerializer.Serialize(memory));
+        var loaded = DialogueMemoryStore.Load(path).SavedColors.Single();
+        Check(loaded.Id == color.Id && loaded.Hex == color.Hex && loaded.Group == color.Group, "Palette roundtrip");
+        Check(!SettingPersistence.TrySet(() => memory.SavedColors, value => memory.SavedColors = value,
+            new List<SavedColor>(), () => false) && memory.SavedColors.Single() == color, "Failed deletion rolls back");
+        bool rejected = false;
+        try { SavedColor.ValidateAll(new() { color, color }); } catch (InvalidDataException) { rejected = true; }
+        Check(rejected, "Duplicate color IDs rejected");
+        color.Hex = "red";
+        string invalid = JsonSerializer.Serialize(memory);
+        File.WriteAllText(path, invalid);
+        rejected = false;
+        try { DialogueMemoryStore.Load(path); } catch (InvalidDataException) { rejected = true; }
+        Check(rejected && File.ReadAllText(path) == invalid, "Invalid palette preserves original file");
+    }
+
+    private static void TestWorkNotes(string directory)
+    {
+        string path = Path.Combine(directory, "work-memory.json");
+        File.WriteAllText(path, "{}");
+        Check(DialogueMemoryStore.Load(path).WorkNotes.Count == 0, "Legacy memory defaults to no notes");
+        var note = new WorkNote { Title = "그림 작업", Progress = "선화 완료", NextStep = "머리카락 채색",
+            ProgramPath = Path.Combine(directory, "paint.exe") };
+        var memory = new DialogueMemory { WorkNotes = new() { note } };
+        WorkNote.ValidateAll(memory.WorkNotes);
+        AtomicFileWriter.WriteAllText(path, JsonSerializer.Serialize(memory));
+        var loaded = DialogueMemoryStore.Load(path).WorkNotes.Single();
+        Check(loaded.Id == note.Id && loaded.Progress == note.Progress && loaded.NextStep == note.NextStep &&
+            loaded.ProgramPath == note.ProgramPath && !loaded.Completed, "Note and missing program link survive reload");
+        var completed = new WorkNote { Id = note.Id, Title = note.Title, Progress = note.Progress,
+            NextStep = note.NextStep, ProgramPath = note.ProgramPath, Completed = true };
+        var updated = new List<WorkNote> { completed };
+        Check(!SettingPersistence.TrySet(() => memory.WorkNotes, value => memory.WorkNotes = value, updated, () => false)
+            && ReferenceEquals(memory.WorkNotes[0], note) && !note.Completed, "Failed completion preserves original note");
+        Check(SettingPersistence.TrySet(() => memory.WorkNotes, value => memory.WorkNotes = value, updated,
+            () => { AtomicFileWriter.WriteAllText(path, JsonSerializer.Serialize(memory)); return true; }), "Completion saved");
+        Check(DialogueMemoryStore.Load(path).WorkNotes.Single().Completed, "Completion survives restart");
+        bool rejected = false;
+        try { WorkNote.ValidateAll(new() { note, note }); } catch (InvalidDataException) { rejected = true; }
+        Check(rejected, "Duplicate IDs rejected");
+        note.NextStep = new string('x', 2001);
+        string invalid = JsonSerializer.Serialize(new DialogueMemory { WorkNotes = new() { note } });
+        File.WriteAllText(path, invalid);
+        rejected = false;
+        try { DialogueMemoryStore.Load(path); } catch (InvalidDataException) { rejected = true; }
+        Check(rejected && File.ReadAllText(path) == invalid, "Invalid notes do not overwrite original file");
+    }
+
+    private static void TestRegisteredPrograms(string directory)
+    {
+        var program = new RegisteredProgram { Name = "PAINT", Path = Path.Combine(directory, "paint.exe"), Commands = new() { "클튜 켜줘", "그림 그리자" } };
+        RegisteredProgram.ValidateAll(new() { program });
+        Check(program.Matches("클튜켜줘!") && program.Matches("그림 그리자") && !program.Matches("그림 그리자 말고"), "Exact launch aliases");
+        bool rejected = false;
+        try { RegisteredProgram.ValidateAll(new() { program, program }); } catch (InvalidDataException) { rejected = true; }
+        Check(rejected, "Duplicate commands rejected");
+        string path = Path.Combine(directory, "memory.json");
+        AtomicFileWriter.WriteAllText(path, JsonSerializer.Serialize(new DialogueMemory { Programs = new() { program } }));
+        Check(DialogueMemoryStore.Load(path).Programs[0].Matches("클튜 켜줘"), "Program settings roundtrip without launching");
+        program.Path = "https://example.com";
+        rejected = false; try { program.Validate(); } catch (InvalidDataException) { rejected = true; }
+        Check(rejected, "Non-file target rejected");
     }
 
     private static void Run(string name, Action<string> test)

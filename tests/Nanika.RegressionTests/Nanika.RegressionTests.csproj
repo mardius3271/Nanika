@@ -7,6 +7,11 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../../Nanika/Services/ReferenceImageLoader.cs" Link="Production/ReferenceImageLoader.cs" />
+    <Compile Include="../../Nanika/Character/SavedColor.cs" Link="Production/SavedColor.cs" />
+    <Compile Include="../../Nanika/Character/WorkNote.cs" Link="Production/WorkNote.cs" />
+    <Compile Include="../../Nanika/Character/RegisteredProgram.cs" Link="Production/RegisteredProgram.cs" />
+    <Compile Include="../../Nanika/Services/TextStatistics.cs" Link="Production/TextStatistics.cs" />
     <None Include="../../Nanika/MainWindow.xaml" Link="Preview/MainWindow.xaml" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../Nanika/Data/dialogue.json" Link="Preview/dialogue.json" CopyToOutputDirectory="PreserveNewest" />
     <Compile Include="../../Nanika/Character/InteractionReactionState.cs" Link="Production/InteractionReactionState.cs" />

@@ -34,6 +34,19 @@ namespace Nanika.Services
                 memory.History ??= new();
                 memory.PlannerItems ??= new();
                 memory.CharacterImagePaths ??= new();
+                memory.Programs ??= new();
+                memory.WorkNotes ??= new();
+                memory.SavedColors ??= new();
+                memory.RecentReferenceImages ??= new();
+                if (memory.RecentReferenceImages.Count > 10 || memory.RecentReferenceImages.Exists(p => string.IsNullOrWhiteSpace(p)))
+                    throw new JsonException("최근 참고 이미지 목록이 올바르지 않습니다.");
+                try { SavedColor.ValidateAll(memory.SavedColors); }
+                catch (InvalidDataException ex) { throw new JsonException(ex.Message, ex); }
+                try { WorkNote.ValidateAll(memory.WorkNotes); }
+                catch (InvalidDataException ex) { throw new JsonException(ex.Message, ex); }
+                try { RegisteredProgram.ValidateAll(memory.Programs); }
+                catch (ArgumentException ex) { throw new JsonException(ex.Message, ex); }
+                catch (InvalidDataException ex) { throw new JsonException(ex.Message, ex); }
                 memory.CustomPersonas ??= new();
                 if (memory.CustomPersonas.Count > 20) throw new JsonException("사용자 성격은 최대 20개입니다.");
                 var ids = new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);

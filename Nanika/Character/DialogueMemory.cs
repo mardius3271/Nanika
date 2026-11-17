@@ -77,6 +77,11 @@ namespace Nanika.Character
         public double? WindowLeft { get; set; } = null;
         public double? WindowTop { get; set; } = null;
         public bool PositionLocked { get; set; } = false;
+        public List<RegisteredProgram> Programs { get; set; } = new();
+        public List<WorkNote> WorkNotes { get; set; } = new();
+        public List<SavedColor> SavedColors { get; set; } = new();
+        public List<string> RecentReferenceImages { get; set; } = new();
+        public string RecommendationItems { get; set; } = "";
         public double? HomeLeft { get; set; }
         public double? HomeTop { get; set; }
 

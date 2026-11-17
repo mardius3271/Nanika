@@ -527,6 +527,7 @@ namespace Nanika
             interactionReactions.RecordConversation(EffectiveDialogueStyle, userMessage);
             CancelChoiceConversation();
             if (TryHandleTimerConversation(userMessage)) return;
+            if (TryHandleWorkNoteCommand(userMessage)) return;
             string? starterTopic = ConversationStarter.FindTopic(userMessage);
             if (starterTopic != null)
             {
@@ -695,6 +696,7 @@ namespace Nanika
                 return;
             }
 
+            if (TryLaunchRegisteredProgram(originalUserMessage)) return;
             // 이번 대화에서 아직 보상을 받지 않았다면 호감도 +3
             if (!hasReceivedConversationAffinity)
             {
@@ -3181,6 +3183,12 @@ namespace Nanika
             menu.Items.Add(historyItem);
             menu.Items.Add(reminderManagerItem);
             menu.Items.Add(CreateFocusTimerMenu());
+            menu.Items.Add(CreateRecommendationMenu());
+            menu.Items.Add(CreateTextToolsMenu());
+            menu.Items.Add(CreateProgramMenu());
+            menu.Items.Add(CreateWorkNotesMenu());
+            menu.Items.Add(CreateColorPaletteMenu());
+            menu.Items.Add(CreateReferenceImageMenu());
             menu.Items.Add(newConversationItem);
             menu.Items.Add(changeCharacterImagesItem);
             menu.Items.Add(dialogueStyleMenu);
